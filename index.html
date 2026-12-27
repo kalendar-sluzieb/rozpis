@@ -914,6 +914,11 @@ button.stg-r:active{background:rgba(255,255,255,.05)}
 .stg-pl.on{background:var(--accs);border-color:var(--acc);color:var(--acc)}
 .stg-col{display:block;cursor:default}
 .plnk{display:block;margin:6px auto 2px;border:0;background:none;color:var(--acc);font-weight:500;font-size:13px;font-family:inherit;padding:8px 12px;cursor:pointer}
+/* klasické zobrazenie: zoznam dní je o pár pixelov širší a bunky majú menšie vnútorné okraje, aby sa dlhé mená vošli v pôvodnom písme */
+html body #days{margin-left:-8px;margin-right:-8px}
+html body #days .day{padding-left:8px;padding-right:8px}
+html body #days .day .s:not(.off){padding-left:6px;padding-right:6px;column-gap:4px}
+html body #days .day .s .tm{font-size:10px}
 </style>
 <div class="app">
 <div class="hb"><div class="hcard"><div class="mnav"><button class="nb" id="prev" aria-label="Predchádzajúci mesiac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="mt" id="mtitle" aria-label="Vybrať mesiac"><h1 id="h1">Kalendár služieb</h1><span class="car"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><button class="nb" id="next" aria-label="Nasledujúci mesiac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
@@ -1064,6 +1069,21 @@ function setAct(a){closeSet();setTimeout(()=>{if(a==='pin')changePin();else if(a
  document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
  document.addEventListener('click',e=>{if(Date.now()-blk<500&&e.target.closest&&e.target.closest('#snv,#fab')){e.stopPropagation();e.preventDefault()}},true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#snv,#fab'))e.preventDefault()},true)})();
+// ---- Dlhé mená v klasickom zobrazení: namiesto "…" sa písmo zmenší tak, aby sa meno vošlo (len tým, ktorým by inak niečo chýbalo)
+(function(){
+ const MIN=11.5,SEL='#days .day .s:not(.off) .n';let raf=0;
+ function fit(){raf=0;const els=[...document.querySelectorAll(SEL)];
+  // najprv všetko čítame, potom meníme, aby sa rozloženie nepočítalo zbytočne veľakrát
+  const todo=els.filter(e=>e.textContent.trim()&&(e.dataset.fit?e.scrollWidth>e.clientWidth+0.5||false:e.scrollWidth>e.clientWidth+0.5));
+  const base=todo.map(e=>{const cs=getComputedStyle(e);return{e,fs:parseFloat(cs.fontSize),lh:parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.25,w:e.clientWidth,sw:e.scrollWidth}});
+  base.forEach(b=>{if(!b.e.dataset.fit){b.e.dataset.fit='1';b.e.style.lineHeight=b.lh+'px'}
+   let f=Math.max(MIN,Math.floor(b.fs*b.w/b.sw*10)/10);b.e.style.fontSize=f+'px'});
+  // kontrola a prípadné ďalšie zmenšenie o malý krok
+  base.forEach(b=>{let f=parseFloat(b.e.style.fontSize),n=0;while(b.e.scrollWidth>b.e.clientWidth+0.5&&f>MIN&&n<8){f=Math.max(MIN,f-0.3);b.e.style.fontSize=f+'px';n++}if(b.e.scrollWidth>b.e.clientWidth+0.5)b.e.style.letterSpacing='-.03em'})}
+ const q=()=>{if(!raf)raf=requestAnimationFrame(fit)};
+ const d=document.getElementById('days');if(d)new MutationObserver(q).observe(d,{childList:true,subtree:true});
+ addEventListener('resize',q);addEventListener('load',q);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(q);setTimeout(q,300)})();
+
 function setExm(k){window.EXM=k;hap(6);renderSet()}
 const SHARE_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;color:var(--acc)" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
 function shareText(K){const D=ALL[K];if(!D||!D.rows||!ja)return '';const dn=['Ne','Po','Ut','St','Št','Pi','So'],p2=x=>String(x).padStart(2,'0'),t24=t=>{const m=String(t).match(/(\d+):(\d+)\D+(\d+):(\d+)/);return m?p2(m[1])+':'+p2(m[2])+'–'+p2(m[3])+':'+p2(m[4]):String(t)};let n=0,hs=0;const L=[];
