@@ -963,7 +963,9 @@ async function vaultOpen(raw,cached){cfgApply(await openData(raw));KEY=raw;if(!c
 async function loadVault(){if(VAULT)return;const r=await fetch('vault.json',{cache:'no-store'});if(!r.ok)throw new Error('vault');VAULT=await r.json()}
 function startApp(){if(STARTED)return;STARTED=1;initApp();updPinBtn()}
 // appka sa spustí hneď aj bez prihlásenia; prihlásenie PIN-om odomkne 24ku, kontakty a moje služby
-async function boot(){startApp();try{await loadVault()}catch(e){return}
+// zoznam hárkov hlavnej tabuľky, ktorý raz denne dopĺňa automatická úloha na GitHube (súbor sheets.json); keď chýba, appka funguje ďalej s vlastným zoznamom
+async function loadSheets(){try{const r=await fetch('sheets.json',{cache:'no-store'});if(!r.ok)return;const o=await r.json();if(o&&Array.isArray(o.sheets))GVS.more(DOC_DEFAULT,o.sheets)}catch(e){}}
+async function boot(){await Promise.race([loadSheets(),new Promise(r=>setTimeout(r,900))]);startApp();try{await loadVault()}catch(e){return}
  const k=LS('kal_vk');if(k&&ja&&isUnl(ja)){try{await vaultOpen(u8(k),true)}catch(e){LS('kal_vk','')}}}
 
 function unlList(){try{return JSON.parse(LS('kal_unl')||'[]')}catch(e){return []}}
@@ -1696,7 +1698,7 @@ const GVS=(()=>{
   const isD=/^\s*dispo/i.test(title);let last=null;
   for(const v of [title,title+' ',' '+title,title.replace(/Ó/g,'O'),title.replace(/Ó/g,'O')+' ']){try{const V=await grid(doc,{sheet:v},range);if(!isD||okDispo(V))return V}catch(e){last=e}}
   throw last||new Error('hárok sa nenašiel')}
- return{grid,vals,find,okMonth,okDispo,guess,addSheets:o=>{Object.assign(SHEETS,o||{})},
+ return{grid,vals,find,okMonth,okDispo,guess,addSheets:o=>{Object.assign(SHEETS,o||{})},more:(doc,l)=>{const a=(SHEETS[doc]=SHEETS[doc]||[]),s=new Set(a.map(x=>String(x[1])));(l||[]).forEach(x=>{if(x&&x[0]&&x[1]&&!s.has(String(x[1]))){a.push([String(x[0]),Number(x[1])]);s.add(String(x[1]))}})},
   titles:doc=>all(doc).map(x=>x[0]).concat(guess(doc,false).map(x=>x[0]))}})();
 const STANDALONE=(()=>{
  const need=()=>{if(DOC_ID!==DOC_DEFAULT)throw new Error('Iný dokument sa v tejto verzii nedá načítať')};
