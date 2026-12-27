@@ -1812,9 +1812,26 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;updInst()});
 function closeInst(){const s=document.getElementById('ish');if(!s)return;s.classList.remove('on');document.body.style.overflow='';setTimeout(()=>s.remove(),RM?0:260)}
 function installApp(){if(dip){const d=dip;dip=null;d.prompt();d.userChoice.catch(()=>{}).finally(updInst);return}
  if(document.getElementById('ish'))return;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const st=ios?['Klepni na <b>Zdieľať</b> (štvorec so šípkou nahor) v lište prehliadača.','Posuň sa nižšie a vyber <b>Pridať na plochu</b>.','Potvrď tlačidlom <b>Pridať</b>.']:['Otvor menu prehliadača <b>⋮</b> (vpravo hore).','Vyber <b>Inštalovať aplikáciu</b> alebo <b>Pridať na plochu</b>.','Potvrď tlačidlom <b>Inštalovať</b>.'];
+ const ua=navigator.userAgent,and=/android/i.test(ua),B=/crios/i.test(ua)?'ci':/fxios/i.test(ua)?'fi':/edgios/i.test(ua)?'ei':/samsungbrowser/i.test(ua)?'sam':/edga?\//i.test(ua)?'edge':/opr\/|opera/i.test(ua)?'opera':/firefox/i.test(ua)?'ff':/chrome|chromium/i.test(ua)?'chr':/safari/i.test(ua)?'saf':'x';
+ const NM={ci:'Chrome',fi:'Firefox',ei:'Edge',sam:'Samsung Internet',edge:'Edge',opera:'Opera',ff:'Firefox',chr:'Chrome',saf:'Safari'}[B]||'prehliadač';
+ const SH='Klepni na <b>Zdieľať</b> (štvorec so šípkou nahor)';
+ let st;
+ if(ios){st=B==='saf'?[SH+' v dolnej lište.','Posuň zoznam nižšie a vyber <b>Pridať na plochu</b>.','Potvrď tlačidlom <b>Pridať</b>.']
+  :B==='ci'?[SH+' vpravo hore v adresnom riadku, alebo cez menu <b>⋯</b>.','Vyber <b>Pridať na plochu</b>.','Potvrď tlačidlom <b>Pridať</b>.']
+  :B==='fi'?['Otvor menu <b>☰</b> (dole vpravo).','Vyber <b>Zdieľať</b> a potom <b>Pridať na plochu</b>.','Potvrď tlačidlom <b>Pridať</b>.']
+  :B==='ei'?['Otvor menu <b>⋯</b> (dole v strede).','Vyber <b>Zdieľať</b> a potom <b>Pridať na plochu</b>.','Potvrď tlačidlom <b>Pridať</b>.']
+  :[SH+'.','Vyber <b>Pridať na plochu</b>.','Potvrď tlačidlom <b>Pridať</b>.']}
+ else if(and){st=B==='ff'?['Otvor menu <b>⋮</b> (vpravo hore alebo dole).','Vyber <b>Inštalovať</b> (prípadne <b>Pridať na plochu</b>).','Potvrď.']
+  :B==='sam'?['Otvor menu <b>☰</b> (dole vpravo).','Vyber <b>Pridať stránku na</b> a potom <b>Plocha</b>.','Potvrď tlačidlom <b>Pridať</b>.']
+  :B==='edge'?['Otvor menu <b>⋯</b> (dole v strede).','Vyber <b>Pridať na telefón</b>.','Potvrď.']
+  :B==='opera'?['Otvor menu <b>⋮</b>.','Vyber <b>Pridať na plochu</b> (prípadne <b>Domovská obrazovka</b>).','Potvrď.']
+  :['Otvor menu <b>⋮</b> (vpravo hore).','Vyber <b>Inštalovať aplikáciu</b> alebo <b>Pridať na plochu</b>.','Potvrď tlačidlom <b>Inštalovať</b>.']}
+ else st=B==='saf'?['V menu zvoľ <b>Súbor</b>.','Vyber <b>Pridať do Docku</b>.','Potvrď.']
+  :B==='ff'?['Firefox na počítači appky neinštaluje.','Otvor stránku v Chrome alebo Edge a použi ikonu inštalácie v adresnom riadku.']
+  :['Klikni na ikonu inštalácie vpravo v adresnom riadku (monitor so šípkou).','Alebo menu <b>⋮</b> → <b>Inštalovať</b> / <b>Uložiť a zdieľať</b> → <b>Inštalovať</b>.','Potvrď.'];
+ const nt=ios?'Detekovaný prehliadač: '+NM+'. Na iPhone to prehliadač nedovolí spraviť jedným klikom, preto treba tieto kroky.':'Detekovaný prehliadač: '+NM+'. Tento prehliadač nevie ponúknuť inštaláciu priamo, preto treba tieto kroky.';
  const s=document.createElement('div');s.id='ish';s.className='psh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Pridať na plochu');
- s.innerHTML=`<div class="pbd" onclick="closeInst()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3>Pridať na plochu</h3><p>Appka sa otvorí na celú obrazovku</p></div><button class="pcl" aria-label="Zavrieť" onclick="closeInst()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ol class="ist">${st.map(x=>'<li>'+x+'</li>').join('')}</ol><p class="inote">${ios?'Na iPhone to prehliadač nedovolí spraviť jedným klikom, preto treba tieto kroky.':'Tento prehliadač nevie ponúknuť inštaláciu priamo, preto treba tieto kroky.'}</p></div>`;
+ s.innerHTML=`<div class="pbd" onclick="closeInst()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3>Pridať na plochu</h3><p>Appka sa otvorí na celú obrazovku</p></div><button class="pcl" aria-label="Zavrieť" onclick="closeInst()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ol class="ist">${st.map(x=>'<li>'+x+'</li>').join('')}</ol><p class="inote">${nt}</p></div>`;
  document.body.appendChild(s);document.body.style.overflow='hidden';requestAnimationFrame(()=>s.classList.add('on'));s.addEventListener('keydown',e=>{if(e.key==='Escape')closeInst()})}
 updInst();
 if(typeof STANDALONE!=='undefined'&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
