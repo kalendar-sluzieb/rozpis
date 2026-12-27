@@ -933,9 +933,9 @@ const CAL_SVG='<svg class="ci" viewBox="0 0 24 24" width="22" height="22" fill="
 const CAL_PLUS='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4.5"/><path d="M3 10.5h18M8 3v4M16 3v4M12 13.5v5M9.5 16h5"/></svg>';
 const EMPTY_SVG='<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="7"/><path d="M6 20h36M15 5v9M33 5v9"/><path d="M19 29l10 8M29 29l-10 8" opacity=".7"/></svg>';
 const dayFill=r=>{const a=r.items.filter(s=>!s.off);return a.length?a.filter(s=>s.n).length/a.length:0};
-function showEmpty(){$('hero').innerHTML='';$('who').innerHTML='';$('me').style.display='none';$('days').innerHTML='<div class="empty"><div class="ei">'+EMPTY_SVG+'</div><h3>'+(cur<todayKey?'Mesiac sa nedá dohľadať.':'Tento mesiac zatiaľ neni vytvorený.')+'</h3></div>'}
+function showEmpty(){$('hero').innerHTML='';$('who').innerHTML='';$('me').style.display='none';$('days').innerHTML='<div class="empty"><div class="ei">'+EMPTY_SVG+'</div><h3>'+(cur<todayKey?'Mesiac sa nedá dohľadať.':'Tento mesiac zatiaľ nebol vytvorený.')+'</h3></div>'}
 const RM=typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-let heroSig='',nxSig=null,pendingDir=0,pendingScroll=null,scrolledToday=false,LAST=0;const shown={};
+let heroSig='',nxSig=null,pendingDir=0,pendingScroll=null,scrolledToday=false,TODAYGO=1,LAST=0;const shown={};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){return ''}};
 let ja=LS('kal_ja');
 const PINS={"Bagin": 1, "Benkovská": 1, "Božík": 1, "Farský": 1, "Hanulík": 1, "Jurkovičová": 1, "Kamoďa": 1, "Kimličková": 1, "Kubinec": 1, "Kuzma": 1, "Macháň": 1, "Pevný": 1, "Prachár": 1, "Sliusar": 1, "Sobota": 1, "Čeliga": 1, "Škultéty": 1};
@@ -965,7 +965,9 @@ function startApp(){if(STARTED)return;STARTED=1;initApp();updPinBtn()}
 // appka sa spustí hneď aj bez prihlásenia; prihlásenie PIN-om odomkne 24ku, kontakty a moje služby
 // zoznam hárkov hlavnej tabuľky, ktorý raz denne dopĺňa automatická úloha na GitHube (súbor sheets.json); keď chýba, appka funguje ďalej s vlastným zoznamom
 async function loadSheets(){try{const r=await fetch('sheets.json',{cache:'no-store'});if(!r.ok)return;const o=await r.json();if(o&&Array.isArray(o.sheets))GVS.more(DOC_DEFAULT,o.sheets)}catch(e){}}
-async function boot(){await Promise.race([loadSheets(),new Promise(r=>setTimeout(r,900))]);startApp();try{await loadVault()}catch(e){return}
+// verejný výťah 24ky (desk.json): denná úloha na GitHube z neho robí zoznam funkcií po dňoch bez ID tabuľky; po prihlásení appka číta tabuľku naživo
+async function loadDeskPub(){try{const r=await fetch('desk.json',{cache:'no-store'});if(!r.ok)return;const o=await r.json();if(!o||!o.months||DOC2)return;Object.keys(o.months).forEach(k=>{DK[k]=o.months[k];DKS[k]=2});try{deskFill(cur)}catch(e){}}catch(e){}}
+async function boot(){try{history.scrollRestoration='manual'}catch(e){}await Promise.race([Promise.all([loadSheets(),loadDeskPub()]),new Promise(r=>setTimeout(r,900))]);startApp();try{await loadVault()}catch(e){return}
  const k=LS('kal_vk');if(k&&ja&&isUnl(ja)){try{await vaultOpen(u8(k),true)}catch(e){LS('kal_vk','')}}}
 
 function unlList(){try{return JSON.parse(LS('kal_unl')||'[]')}catch(e){return []}}
@@ -1498,7 +1500,7 @@ function openPick(){if(document.getElementById('psh'))return;const PL=peopleList
  const q=s.querySelector('#pq');if(q)q.oninput=()=>{const v=foldS(q.value.trim());s.querySelectorAll('.pit').forEach(b=>b.hidden=!!v&&!b.dataset.q.includes(v))};
  s.addEventListener('keydown',e=>{if(e.key==='Escape')closePick()})}
 function goShift(k,d){if(SET.view==='cal'&&ja){MC={k,sel:d,req:{}};if(k!==cur)setMonth(k);else draw();return}pendingScroll={k,d};if(k!==cur)setMonth(k);else tryScroll()}
-function scrollToDay(d,delay){const el=$('d-'+d);if(!el)return;setTimeout(()=>{const hb=document.querySelector('.hb');const hr=hb?hb.getBoundingClientRect():null;const off=(hr?Math.max(hr.height,hr.bottom):90)+(hb&&hb.classList.contains('hcol')?30:24);scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off),behavior:RM?'auto':'smooth'})},delay||0)}
+function scrollToDay(d,delay){if(!$('d-'+d))return;setTimeout(()=>{const el=$('d-'+d);if(!el)return;const hb=document.querySelector('.hb');const hr=hb?hb.getBoundingClientRect():null;const off=(hr?Math.max(hr.height,hr.bottom):90)+(hb&&hb.classList.contains('hcol')?30:24);scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off),behavior:RM?'auto':'smooth'})},delay||0)}
 function goFree(){if(SET.view==='cal'){SET.view='list';setSave();draw()}const D=ALL[cur];if(!D||!D.rows)return;const L=[];D.rows.filter(r=>dayFill(r)>=0.2).forEach(r=>{let j=0;r.items.forEach(s=>{if(!s.off&&!s.n){L.push({d:r.d,i:j});j++}})});if(!L.length)return;
  const t=new Date().getDate();let n;if(!window.FRI||FRI.k!==cur||FRI.n==null){const f=cur===todayKey?L.findIndex(x=>x.d>=t):0;n=f<0?0:f}else n=(FRI.n+1)%L.length;window.FRI={k:cur,n};const pick=L[n];scrollToDay(pick.d,0);const day=$('d-'+pick.d);const el=day&&day.querySelectorAll('.s.free')[pick.i];if(el){setTimeout(()=>{el.classList.remove('fpulse');void el.offsetWidth;el.classList.add('fpulse');bnc(el)},RM?0:350)}}
 function tryScroll(){if(!pendingScroll||pendingScroll.k!==cur||!ALL[cur])return;const d=pendingScroll.d;pendingScroll=null;scrollToDay(d,60);pulseMine(d)}
@@ -1532,7 +1534,7 @@ function renderHero(D){if(!D||!D.rows)return;const free=D.total-D.filled,pct=Mat
  hr.innerHTML=`<div class="hq"><div class="rg"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="t" cx="28" cy="28" r="23"/><circle class="v" cx="28" cy="28" r="23" pathLength="100" style="stroke-dasharray:${RM?pct:0} 100" data-p="${pct}"/></svg><b><u class="cu" data-to="${pct}">${RM?pct:0}</u><i>%</i></b></div><div class="hl2"><b><u class="cu" data-to="${D.filled}">${RM?D.filled:0}</u><em>/${D.total}</em></b><span>vyplnených služieb</span></div><button class="hf2${free?' on':''}" type="button" onclick="goFree()" aria-label="Preskočiť na najbližšiu voľnú službu">${free?'<i class="fd"></i>':''}<b class="cu" data-to="${free}">${RM?free:0}</b><span>voľných</span></button></div>`;
  hr.querySelectorAll('.cu').forEach(countUp);growBars(hr);const rv=hr.querySelector('.rg .v');if(rv)requestAnimationFrame(()=>requestAnimationFrame(()=>{rv.style.strokeDasharray=rv.dataset.p+' 100'}))}
 function draw(){const D=ALL[cur];updHead();
- if(!D){if(failed[cur]){showEmpty();$('days').innerHTML='<div class="empty bad" role="img" aria-label="Údaje sa nepodarilo načítať"><div class="ei">'+SAD_SVG+'</div></div>'}else if(API&&MLIST.some(m=>m.key===cur&&!m.title))showEmpty();else{showEmpty();$('days').innerHTML=LOADER}heroSig='';renderNext();return}
+ if(!D){if(failed[cur]){showEmpty();$('days').innerHTML='<div class="empty bad"><div class="ei">'+SAD_SVG+'</div><h3>'+(cur>todayKey&&navigator.onLine!==false?'Tento mesiac zatiaľ nebol vytvorený.':'Údaje sa nepodarilo načítať.')+'</h3></div>'}else if(API&&MLIST.some(m=>m.key===cur&&!m.title))showEmpty();else{showEmpty();$('days').innerHTML=LOADER}heroSig='';renderNext();return}
  const VR=D.rows.filter(r=>dayFill(r)>=0.2);if(!VR.length){showEmpty();heroSig='';renderNext();return}
  if(who&&!D.people.includes(who))who=null;
  const first=!shown[cur]||pendingDir;let mode='';if(!shown[cur]&&!pendingDir)mode='anim';else if(pendingDir)mode=pendingDir>0?'slr':'sll';shown[cur]=true;pendingDir=0;
@@ -1541,7 +1543,7 @@ function draw(){const D=ALL[cur];updHead();
  renderWho(D);renderMe(D);renderDays(D,VR,first?mode:'');
  renderDetail(D);
  renderNext();
- setTimeout(()=>{window.updTdb&&updTdb();window.updNav&&updNav()},80);if(pendingScroll)tryScroll();else if(!scrolledToday&&cur===todayKey&&!who&&scrollY<60){scrolledToday=true;scrollToDay(new Date().getDate(),first?420:60)}}
+ setTimeout(()=>{window.updTdb&&updTdb();window.updNav&&updNav()},80);if(pendingScroll)tryScroll();else if(!scrolledToday&&cur===todayKey&&!who&&(scrollY<60||TODAYGO)){scrolledToday=true;scrollToDay(new Date().getDate(),first?420:60)}}
 (function(){const b=document.createElement('button');b.id='tdb';b.hidden=true;b.type='button';b.setAttribute('aria-label','Skok na dnešok');
  b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>Dnes</span>';const w=document.createElement('div');w.id='fab';const u=document.createElement('button');u.id='upb';u.hidden=true;u.type='button';u.setAttribute('aria-label','Hore');u.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Hore</span>';w.appendChild(u);w.appendChild(b);document.body.appendChild(w);u.onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
  let tk=0;function upd(){tk=0;u.hidden=scrollY<500;if(!ALL[cur]&&cur===todayKey){b.hidden=true;return}
@@ -1768,13 +1770,13 @@ function ackChg(){let S={};try{S=JSON.parse(localStorage.getItem(seenKey())||'{}
 async function initApp(){
  Object.keys(ALL).forEach(k=>delete ALL[k]);
  MLIST=[{key:todayKey,m:+todayKey.slice(5)-1,y:+todayKey.slice(0,4)}];
- const hk=(location.hash||'').slice(1);const pick=l=>/^\d{4}-\d{2}$/.test(hk)&&l.some(m=>m.key===hk)?hk:(l.some(m=>m.key===todayKey)?todayKey:l[l.length-1].key);
+ const hk=(location.hash||'').slice(1);const pick=l=>l.some(m=>m.key===todayKey)?todayKey:l[l.length-1].key;setTimeout(()=>{try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}},2500)
  cur=pick(MLIST);
  try{const c=JSON.parse(localStorage.getItem('kal_cache')||'null');if(c&&c.doc===DOC_ID&&c.m&&Object.keys(c.m).length){Object.keys(c.m).forEach(k=>{ALL[k]=c.m[k]});CACHE_T=c.t;MLIST=fillCal(Object.values(c.m).map(x=>({key:x.key,m:x.m,y:x.y})).sort((a,b)=>a.key<b.key?-1:1));cur=pick(MLIST)}}catch(e){}
  $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('mtitle').onclick=()=>{const ml=$('mlist');ml.hidden=!ml.hidden;updHead()};
  addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(MLIST.some(m=>m.key===h)&&h!==cur)goMonth(h)});
  draw();
- document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('bgp',document.hidden);if(!document.hidden)refresh()});setInterval(()=>refresh(),300000);
+ let HIDT=0;document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('bgp',document.hidden);if(document.hidden){HIDT=Date.now();return}if(HIDT&&Date.now()-HIDT>900000){HIDT=0;const d=new Date(),nk=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');if(nk!==todayKey){location.reload();return}TODAYGO=1;scrolledToday=false;if(cur!==todayKey&&MLIST.some(m=>m.key===todayKey))goMonth(todayKey);else scrollToDay(d.getDate(),60)}refresh()});setInterval(()=>refresh(),300000);
  $('src').onclick=()=>refresh(true);
  let tx=0,ty=0,tok=false;addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tok=e.touches.length===1&&!e.target.closest('.who,.mlist,.who2,.st2,.psh')},{passive:true});
  addEventListener('touchend',e=>{if(!tok)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>80&&Math.abs(dy)<45&&Math.abs(dx)>Math.abs(dy)*2){step(dx<0?1:-1)}},{passive:true});
