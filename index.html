@@ -1007,7 +1007,8 @@ async function login(n){if(!(n in PINS)){pinAsk('Meno bez PIN',n);pinMsg('Pre to
    failPin();pinShake();const l2=lockLeft();pinMsg(l2?'Príliš veľa pokusov. Skús znova o '+l2+' s.':'Nesprávny PIN');continue}
   okPin();
   if(!KEY){try{await vaultOpen(raw)}catch(e){pinShake();pinMsg('Dáta sa nepodarilo odomknúť. Skús to znova.');continue}}
-  closePin();markUnl(n);setMe(n);return}}
+  closePin();markUnl(n);setMe(n);firstHide();return}}
+function firstHide(){if(SET.hc===undefined&&!SET.hcf){SET.hcf=1;const b=document.getElementById('hbt');if(b)b.click();else{SET.hc=1;setSave()}}}
 const weakPin=p=>/^(\d)\1{5}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p);
 async function changePin(){const n=ja;if(!n||!(n in PINS))return;
  for(;;){const cur=await pinAsk('Zmena PIN','Zadaj terajší PIN');if(cur===null)return;
