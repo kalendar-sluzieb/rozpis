@@ -723,10 +723,32 @@ a.stg-r{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transpare
 .hb .hcard .mnav{transition:height .3s ease,opacity .25s ease,margin-bottom .3s ease,padding .3s ease,border-color .3s ease}
 .hb.hcol .hcard .mnav{height:0;min-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-bottom:-8px;overflow:hidden;pointer-events:none;border-color:transparent;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.hb .hcard .mnav{transition:none}}
-/* 0.8.130 zatočenie výberu mien */
-.psh.on .wlb{animation:wspin 1s cubic-bezier(.17,.84,.3,1) both}
-@keyframes wspin{0%{transform:rotate(-260deg) scale(.5);opacity:0}25%{opacity:1}100%{transform:rotate(0) scale(1);opacity:1}}
-@media(prefers-reduced-motion:reduce){.psh.on .wlb{animation:none}}
+/* prihlásenie: koleso mien a prechod na PIN */
+.psh .pcd{margin:8px 0 0;padding:0 8px;background:none;border:0;border-radius:0;font-size:13.5px;line-height:1.45}
+.wl{margin:4px -10px 0}
+.psh.on .wlb{animation:wspin .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wspin{from{transform:rotate(-38deg)}to{transform:none}}
+.wlb .pit{padding:0;text-align:center;font-family:inherit;font-weight:500;font-size:var(--fs,13px);color:var(--fg);background:color-mix(in srgb,var(--fg) 5%,var(--card));border-color:hsl(var(--h) 60% 60%/.6);transform-origin:0 50%;transform:translateX(-26px) scale(.4)}
+.wlb .fl .pit{transform-origin:100% 50%;transform:translateX(26px) scale(.4)}
+.wlb .pit.sel{color:hsl(var(--h) 85% 88%);background:hsl(var(--h) 50% 32%);border-color:hsl(var(--h) 65% 62%)}
+.wc::before,.wc::after{content:"";position:absolute;inset:-1px;border-radius:50%;pointer-events:none}
+.wc::before{box-shadow:0 0 46px 4px color-mix(in srgb,var(--acc) 42%,transparent);opacity:.25;animation:wbr 3.6s ease-in-out infinite}
+@keyframes wbr{50%{opacity:1}}
+.wc::after,.lga{background:radial-gradient(circle at 35% 30%,hsl(var(--h) 46% 36%),hsl(var(--h) 44% 20%));border:1px solid hsl(var(--h) 60% 58%/.7)}
+.wc::after{opacity:0;transition:opacity .28s}.wc.go::after{opacity:1}.wc svg{width:27%;height:27%;transition:opacity .16s}.wc.go svg{opacity:0}
+.lgh{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin:6px 0 12px}.plnk[hidden]{display:none}.lgh .pcl{position:absolute;top:-6px;right:-2px;margin:0}
+.lga{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px;color:hsl(var(--h) 85% 88%)}
+.lga b{font-size:30px;font-weight:600;line-height:1;transition:opacity .15s,transform .2s}
+.lga svg{position:absolute;left:-7px;top:-7px;width:84px;height:84px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lga circle,.lga path{stroke:var(--g);stroke-dasharray:100;stroke-dashoffset:100;opacity:0;transition:stroke-dashoffset .4s cubic-bezier(.4,0,.2,1)}
+.lga path{transition:stroke-dashoffset .24s ease-out .24s}
+.lga.ok b{opacity:0;transform:scale(.6)}.lga.ok circle,.lga.ok path{opacity:1;stroke-dashoffset:0}
+.lgt{display:flex;flex-direction:column}.lgt h3{margin:0;font-size:22px;letter-spacing:-.02em}.lgt p{margin:4px 0 0;color:var(--mut);font-size:13.5px}
+.lgn .lgt{flex-direction:column-reverse}.lgn .lgt h3{margin:4px 0 0;font-size:13.5px;font-weight:400;letter-spacing:0;color:var(--mut)}.lgn .lgt p{align-self:center;margin:0;color:var(--fg);font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.lgg{position:absolute;z-index:3;left:0;top:0;white-space:nowrap;font-weight:600;color:hsl(var(--h) 85% 90%);pointer-events:none}
+@media(max-height:720px){.lga{width:56px;height:56px;margin-bottom:6px}.lga b{font-size:24px}.lga svg{width:68px;height:68px}.lgh{margin:0 0 6px}.pkp{gap:9px 20px;grid-template-columns:repeat(3,64px)}.pkp button{width:64px;height:64px;font-size:25px}}
+@media(max-height:600px){.psh .pcd{font-size:12.5px;margin-top:4px}.lga{width:44px;height:44px;margin-bottom:4px}.lga b{font-size:19px}.lga svg{width:56px;height:56px}.lgn .lgt p{font-size:20px}.dpn .pdots{margin:6px 0 4px}.dpn .pmsg{margin-bottom:4px}.pkp{gap:6px 18px;grid-template-columns:repeat(3,56px)}.pkp button{width:56px;height:56px;font-size:23px}}
+@media(prefers-reduced-motion:reduce){.psh.on .wlb,.wc::before{animation:none}}
 /* 0.8.129 čas v riadku s menom */
 .day .s{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:6px}
 .day .s>small,.day .s>.tl,.day .s.off>.n{grid-column:1/-1}
@@ -1076,24 +1098,27 @@ function pinKey(k){if(!pinRes)return;if(k==='b'){pinBuf=pinBuf.slice(0,-1);pinDo
  if(pinBuf.length===6){const r=pinRes,v=pinBuf;pinRes=null;setTimeout(()=>{pinBuf='';pinDots();r(v)},140)}}
 function closePin(){const s=document.getElementById('pin');if(pinRes){const r=pinRes;pinRes=null;r(null)}if(!s)return;s.classList.remove('on');document.body.style.overflow='';document.removeEventListener('keydown',pinKbd);setTimeout(()=>s.remove(),RM?0:260)}
 function pinKbd(e){if(e.key>='0'&&e.key<='9')pinKey(e.key);else if(e.key==='Backspace')pinKey('b');else if(e.key==='Escape')closePin()}
+const pinBody=()=>`<div class="pdots"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pmsg" id="pm"></div><div class="pkp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" onclick="pinKey('${n}')">${n}</button>`).join('')}<span></span><button type="button" onclick="pinKey('0')">0</button><button type="button" class="bk" aria-label="Zmazať" onclick="pinKey('b')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M13 9l4 6M17 9l-4 6"/></svg></button></div><button type="button" id="prs" class="plnk" hidden onclick="pinReset()">Obnoviť pôvodný PIN</button>`;
 function pinAsk(title,sub){let s=document.getElementById('pin');
  if(!s){s=document.createElement('div');s.id='pin';s.className='psh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');
-  s.innerHTML=`<div class="pbd" onclick="closePin()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3 id="pt"></h3><p id="ps"></p></div><button class="pcl" aria-label="Zavrieť" onclick="closePin()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pdots"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pmsg" id="pm"></div><div class="pkp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" onclick="pinKey('${n}')">${n}</button>`).join('')}<span></span><button type="button" onclick="pinKey('0')">0</button><button type="button" class="bk" aria-label="Zmazať" onclick="pinKey('b')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M13 9l4 6M17 9l-4 6"/></svg></button></div><button type="button" id="prs" class="plnk" hidden onclick="pinReset()">Obnoviť pôvodný PIN</button></div>`;
+  s.innerHTML=`<div class="pbd" onclick="closePin()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3 id="pt"></h3><p id="ps"></p></div><button class="pcl" aria-label="Zavrieť" onclick="closePin()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${pinBody()}</div>`;
   document.body.appendChild(s);document.body.style.overflow='hidden';requestAnimationFrame(()=>s.classList.add('on'));document.addEventListener('keydown',pinKbd)}
- {const pb=document.getElementById('prs');if(pb)pb.hidden=true}document.getElementById('pt').textContent=title;document.getElementById('ps').textContent=sub||'';pinBuf='';pinDots();
+ s.classList.toggle('lgn',!!s.dataset.n&&s.dataset.n===sub);{const pb=document.getElementById('prs');if(pb)pb.hidden=true}document.getElementById('pt').textContent=title;document.getElementById('ps').textContent=sub||'';pinBuf='';pinDots();
  return new Promise(r=>{pinRes=r})}
 let pinFor='';
 function showPrs(n){const b=document.getElementById('prs');if(b)b.hidden=!getOv(n)}
 function pinReset(){const n=pinFor;if(!n)return;LS(slotKey(n),'');const b=document.getElementById('prs');if(b)b.hidden=true;pinMsg('Znova platí pôvodný PIN',true)}
 async function login(n){if(!(n in PINS)){pinAsk('Meno bez PIN',n);pinMsg('Pre toto meno nie je nastavený PIN.');return}
- try{await loadVault()}catch(e){pinAsk('Prihlásenie','Appku sa nepodarilo načítať.');pinMsg('Skontroluj pripojenie a skús znova.');return}
+ const ms=document.getElementById('pin');try{await loadVault()}catch(e){pinAsk('Prihlásenie','Appku sa nepodarilo načítať.');pinMsg('Skontroluj pripojenie a skús znova.');return}
+ if(ms&&!ms.classList.contains('on'))return;
  for(;;){const pr=pinAsk('Zadaj PIN',n);pinFor=n;showPrs(n);const p=await pr;if(p===null)return;
   const lk=lockLeft();if(lk){pinMsg('Príliš veľa pokusov. Skús znova o '+lk+' s.');pinShake();continue}
   let raw;try{raw=await unlockRaw(n,p)}catch(e){if(e&&e.message==='nosubtle'){pinMsg('PIN vyžaduje zabezpečené pripojenie (https).');return}
    failPin();pinShake();const l2=lockLeft();pinMsg(l2?'Príliš veľa pokusov. Skús znova o '+l2+' s.':'Nesprávny PIN');continue}
   okPin();
   if(!KEY){try{await vaultOpen(raw)}catch(e){pinShake();pinMsg('Dáta sa nepodarilo odomknúť. Skús to znova.');continue}}
-  closePin();markUnl(n);setMe(n);firstHide();return}}
+  await pinWin();closePin();markUnl(n);setMe(n);firstHide();return}}
+async function pinWin(){const a=document.querySelector('#pin .lga');if(!a)return;pinMsg('');a.classList.add('ok');hap(12);if(!RM)await new Promise(r=>setTimeout(r,620))}
 function firstHide(){if(SET.hc===undefined&&!SET.hcf){SET.hcf=1;const b=document.getElementById('hbt');if(b)b.click();else{SET.hc=1;setSave()}}}
 const weakPin=p=>/^(\d)\1{5}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p);
 async function changePin(){const n=ja;if(!n||!(n in PINS))return;
@@ -1605,18 +1630,45 @@ const USER_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
 function peopleList(){const s=new Set(PEOPLE_CANON);for(const k of Object.keys(ALL)){const x=ALL[k];if(x&&x.people&&(k>='2026-01'||k===cur))x.people.forEach(n=>s.add(n))}if(!s.size)Object.values(ALL).forEach(x=>x&&x.people&&x.people.forEach(n=>s.add(n)));return [...s].sort((a,b)=>a.localeCompare(b,'sk'))}
 const foldS=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function avHue(n){let x=0;for(const c of n)x=(x*31+c.charCodeAt(0))%360;return x}
-function wheelHTML(PL){const N=PL.length,W=Math.min(innerWidth-32,400,innerHeight-300),S=Math.max(250,W),r0=Math.round(S*0.2),L=Math.floor(S/2-r0-3),ph=Math.max(22,Math.min(30,Math.floor(2*Math.PI*r0/N)-3));
- return `<div class="wlb" style="width:${S}px;height:${S}px;--ph:${ph}px"><div class="wc" style="width:${2*r0-18}px;height:${2*r0-18}px">${USER_SVG}</div>`+PL.map((n,i)=>{const th=-90+i*360/N,a=((th%360)+360)%360,fl=a>90&&a<270;
-  const tr=fl?`rotate(${th}deg) translateX(${r0+L}px) rotate(180deg)`:`rotate(${th}deg) translateX(${r0}px)`;
-  return `<div class="sp${fl?' fl':''}" style="width:${L}px;height:${ph}px;margin-top:${-ph/2}px;transform:${tr}"><button class="pit" style="--h:${avHue(n)};--d:${i*22}ms;max-width:${L}px">${n}</button></div>`}).join('')+'</div>'}
+// najväčšie písmo, pri ktorom sa všetky mená zmestia na šírku aj výšku displeja
+function wheelHTML(PL){const N=PL.length,X=wheelHTML.c=wheelHTML.c||document.createElement('canvas').getContext('2d'),W=Math.min(innerWidth,520)/2-9,V=(innerHeight-205)/2,th=i=>-90+i*360/N;let fs=16.5,ph,r0,L,mx;
+ for(;;fs-=.5){X.font=`500 ${fs}px ${getComputedStyle(document.body).fontFamily}`;ph=Math.round(fs*1.95);r0=Math.max(58,Math.round((ph+3)*N/6.283));L=PL.map(n=>Math.ceil(X.measureText(n).width+fs*1.15+4));
+  const e=PL.map((n,i)=>{const t=th(i)*Math.PI/180;return[Math.abs(Math.cos(t))*(r0+L[i])+Math.abs(Math.sin(t))*ph/2,Math.abs(Math.sin(t))*(r0+L[i])+Math.abs(Math.cos(t))*ph/2]});mx=Math.max(...e.map(x=>x[1]));if(fs<=10||(mx<=V&&Math.max(...e.map(x=>x[0]))<=W))break}
+ return `<div class="wlb" style="width:${2*W}px;height:${Math.ceil(2*mx)}px;--ph:${ph}px;--fs:${fs}px"><div class="wc" style="width:${2*r0-18}px;height:${2*r0-18}px">${USER_SVG}</div>`+PL.map((n,i)=>{const t=th(i),a=(t+360)%360,fl=a>90&&a<270,l=L[i],
+  tr=fl?`rotate(${t}deg) translateX(${r0+l}px) rotate(180deg)`:`rotate(${t}deg) translateX(${r0}px)`;
+  return `<div class="sp${fl?' fl':''}" style="width:${l}px;height:${ph}px;margin-top:${-ph/2}px;transform:${tr}"><button class="pit" style="--h:${avHue(n)};width:${l}px">${n}</button></div>`}).join('')+'</div>'}
 function closePick(){const s=document.getElementById('psh');if(!s)return;s.classList.remove('on');document.body.style.overflow='';setTimeout(()=>s.remove(),RM?0:260)}
 function openPick(){if(document.getElementById('psh'))return;const PL=peopleList();if(!PL.length)return;
  const s=document.createElement('div');s.id='psh';s.className='psh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Vyber svoje meno');
- s.innerHTML=`<div class="pbd" onclick="closePick()"></div><div class="ppn"><div class="pgr"></div><div class="pth"><h3>Vyber svoje meno</h3><div class="pcd">Ukážem ti kedy najbližšie robíš, zvýrazním tvoje služby, spočítam ti hodiny, alebo si môžeš služby preniesť do svojho kalendára.</div><button class="pcl" aria-label="Zavrieť" onclick="closePick()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wl" id="wl">${wheelHTML(PL)}</div></div></div>`;
+ s.innerHTML=`<div class="pbd" onclick="closePick()"></div><div class="ppn"><div class="pgr"></div><div class="pth"><h3>Vyber svoje meno</h3><div class="pcd">Ukážem ti, kedy najbližšie robíš, spočítam hodiny a služby prenesiem do kalendára.</div><button class="pcl" aria-label="Zavrieť" onclick="closePick()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wl" id="wl">${wheelHTML(PL)}</div></div></div>`;
  document.body.appendChild(s);document.body.style.overflow='hidden';requestAnimationFrame(()=>s.classList.add('on'));
- s.querySelectorAll('.pit').forEach((b,ix)=>{b.style.setProperty('--d',Math.min(ix,12)*18+'ms');b.onclick=()=>{const n=PL[ix];b.classList.add('sel');setTimeout(()=>{closePick();setMe(n)},RM?0:140)}});
+ s.querySelectorAll('.pit').forEach((b,ix)=>{b.style.setProperty('--d',ix*14+'ms');b.onclick=()=>pickGo(s,b,PL[ix])});
  const q=s.querySelector('#pq');if(q)q.oninput=()=>{const v=foldS(q.value.trim());s.querySelectorAll('.pit').forEach(b=>b.hidden=!!v&&!b.dataset.q.includes(v))};
  s.addEventListener('keydown',e=>{if(e.key==='Escape')closePick()})}
+// vybrané meno priletí do stredu kolesa, kruh sa presunie hore a v tom istom okne sa otvorí PIN
+const EZ='cubic-bezier(.2,.8,.2,1)',midOf=(e,o)=>{const a=e.getBoundingClientRect(),b=o.getBoundingClientRect();return{x:a.left+a.width/2-b.left,y:a.top+a.height/2-b.top,w:a.width}};
+function pickGo(s,b,n){if(s.dataset.go)return;s.dataset.go=1;hap(8);b.classList.add('sel');if(isUnl(n)){closePick();setMe(n);return}
+ const P=s.querySelector('.ppn'),wc=s.querySelector('.wc'),h=avHue(n);if(RM||!P.animate){pickPin(s,P,n,h);return}
+ s.style.pointerEvents='none';P.style.overflow='hidden';wc.style.setProperty('--h',h);
+ s.querySelectorAll('.pit').forEach(e=>{if(e!==b)e.animate({transform:['none',`translateX(${e.parentNode.classList.contains('fl')?-34:34}px) scale(.8)`],opacity:[1,0]},{duration:240,easing:'ease-in',fill:'both'})});
+ s.querySelector('.pth').animate({opacity:[1,0]},{duration:220,fill:'both'});
+ const f=midOf(b,P),c=midOf(wc,P),sp=b.parentNode,fl=sp.classList.contains('fl'),m=/rotate\((-?[\d.]+)deg/.exec(sp.style.transform),a=m?+m[1]-(fl?180:0):0,g=document.createElement('span');
+ g.className='lgg';g.textContent=n;g.style.cssText=`--h:${h};font-size:15px`;P.appendChild(g);
+ const at=(p,q)=>`translate(${p.x}px,${p.y}px) translate(-50%,-50%) ${q}`;
+ b.animate({opacity:[1,0]},{duration:140,fill:'both'});
+ g.animate({transform:[at(f,`rotate(${a}deg) scale(.87)`),at(c,'rotate(0deg) scale(1)')]},{duration:340,easing:EZ,fill:'both'});
+ setTimeout(()=>wc.classList.add('go'),90);
+ setTimeout(()=>{if(s.id==='psh'&&s.classList.contains('on'))pickPin(s,P,n,h,midOf(wc,P))},390)}
+function pickPin(s,P,n,h,c){const H=P.offsetHeight;s.id='pin';s.dataset.n=n;s.setAttribute('aria-label','Zadaj PIN');s.querySelector('.pbd').setAttribute('onclick','closePin()');
+ P.classList.add('dpn');P.innerHTML=`<div class="pgr"></div><div class="lgh"><div class="lga" style="--h:${h}"><b>${n[0]}</b><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" pathLength="100" transform="rotate(-90 42 42)"/><path d="M29 43l9 9 18-19" pathLength="100"/></svg></div><div class="lgt"><h3 id="pt">Zadaj PIN</h3><p id="ps">${n}</p></div><button class="pcl" aria-label="Zavrieť" onclick="closePin()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${pinBody()}`;
+ s.classList.add('lgn');s.style.pointerEvents='';document.addEventListener('keydown',pinKbd);
+ if(c){P.scrollTop=0;const q=(e,k,o)=>e.animate(k,{duration:420,easing:EZ,fill:'backwards',...o}),A=P.querySelector('.lga'),N=P.querySelector('#ps'),a=midOf(A,P),t=midOf(N,P),H2=P.offsetHeight;
+  q(P,{height:[H+'px',H2+'px']}).onfinish=()=>P.style.overflow='';
+  q(A,{transform:[`translate(${c.x-a.x}px,${c.y-a.y}px) scale(${c.w/a.w})`,'none']});q(A.firstChild,{opacity:[0,1]},{duration:200,delay:200});
+  q(N,{transform:[`translate(${c.x-t.x}px,${c.y-t.y}px) scale(${15/parseFloat(getComputedStyle(N).fontSize)})`,'none']});
+  [P.querySelector('#pt'),P.querySelector('.lgh .pcl'),P.querySelector('.pdots')].forEach(e=>q(e,{opacity:[0,1]},{duration:240,delay:180}));
+  P.querySelectorAll('.pkp button').forEach((e,i)=>q(e,{opacity:[0,1],transform:['translateY(26px) scale(.8)','none']},{duration:300,delay:90+Math.floor(i/3)*45}))}
+ setMe(n)}
 function goShift(k,d){if(SET.view==='cal'&&ja){MC={k,sel:d,req:{}};if(k!==cur)setMonth(k);else draw();return}pendingScroll={k,d};if(k!==cur)setMonth(k);else tryScroll()}
 function scrollToDay(d,delay){if(!$('d-'+d))return;setTimeout(()=>{const el=$('d-'+d);if(!el)return;const hb=document.querySelector('.hb');const hr=hb?hb.getBoundingClientRect():null;const off=(hr?Math.max(hr.height,hr.bottom):90)+(hb&&hb.classList.contains('hcol')?30:24);scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off),behavior:RM?'auto':'smooth'})},delay||0)}
 function goFree(){if(SET.view==='cal'){SET.view='list';setSave();draw()}const D=ALL[cur];if(!D||!D.rows)return;const L=[];D.rows.filter(r=>dayFill(r)>=0.2).forEach(r=>{let j=0;r.items.forEach(s=>{if(!s.off&&!s.n){L.push({d:r.d,i:j});j++}})});if(!L.length)return;
