@@ -2,6 +2,10 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.249 – 28. 12. 2026
+- Nové: tabuľka dispozícií na celý mesiac v rovnakom rozložení ako pôvodný hárok. Je v Nastaveniach v sekcii Rozpis pre všetkých prihlásených, mesiace sa prepínajú šípkami alebo potiahnutím prsta.
+- Z karty dispozícií dňa zmizla veta o farbách v starších mesiacoch.
+
 ## 0.8.248 – 28. 12. 2026
 - Mini kalendár: po ťuknutí zapulzuje len vybraný deň, ostatné dni sa už nevykresľujú odznova.
 - Mini kalendár: „Zobraziť v rozpise" je ikona v riadku služby vedľa pridania do kalendára, veľké tlačidlo zmizlo.
