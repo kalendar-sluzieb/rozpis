@@ -1,0 +1,104 @@
+# Rozpis služieb – kontext projektu
+
+Pokyny pre prácu na tejto appke. Repozitár je **verejný**, preto tu nie sú osobné ani prístupové údaje. Ak niečo také potrebuješ, spýtaj sa vlastníka.
+
+## 1. Čo to je
+
+Webová appka s mesačným rozpisom služieb. Číta rozpis z Google tabuľky, ukazuje služby po dňoch, moje služby, 24ku, dispozície a adminom porovnanie s plánovacou tabuľkou. Statická stránka na GitHub Pages bez servera: https://kalendar-sluzieb.github.io/rozpis/
+
+Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
+
+## 2. Spolupráca
+
+- Všetko po slovensky, stručne a k veci. Krátke zhrnutie výsledku, žiadne rozprávanie krokov.
+- Pokyny sú často diktované hlasom. Čítaj zámer, nie doslovné slová. Ak je zmena lacná, urob najrozumnejšiu verziu a povedz, čo si zvolil. Pýtaj sa len pri nevratných rozhodnutiach.
+- Radšej odporúčanie než séria otázok.
+- **Každú zmenu appky daj najprv do interaktívneho náhľadu** (súkromný artifact „Náhľad rozpisu služieb" v účte vlastníka, stále ten istý odkaz). Screenshot nestačí.
+- **Nahrávaj až po výslovnom „nahraj"**, pri každej verzii zvlášť. Všeobecný súhlas sa neráta.
+- Pred odovzdaním otestuj v reálnom prehliadači a povedz, čo si overil a čo nie.
+- Pri artifactoch hovor „vytvorený/aktualizovaný", nie „publikovaný".
+
+## 3. Tvrdé obmedzenia
+
+1. Google tabuľky sú **len na čítanie**. Neupravovať ich ani nemeniť ich zdieľanie.
+2. Do repozitára, commitov, náhľadu ani chatu nepatria: PIN-y, heslá, tokeny, telefóny, e-maily ani ID neverejných tabuliek.
+3. Kontakty sa nikdy nekódujú pevne. Appka ich číta naživo a ukazuje až po prihlásení. V náhľade a testoch musia byť vymyslené.
+4. ID neverejných tabuliek patria len do šifrovaného `vault.json` a do GitHub secrets.
+5. Prihlásenia a zadávanie secretov robí vlastník. Testovací PIN si vypýtaj od neho.
+6. Bezpečnostné zistenia hlás vlastníkovi, nepíš ich do tohto súboru, issues ani commitov.
+
+## 4. Súbory
+
+| Súbor | Účel |
+|---|---|
+| `index.html` | Celá appka (HTML + CSS + JS), bez buildu. Upravuje sa priamo. |
+| `vault.json` | Šifrovaná konfigurácia. |
+| `sw.js` | Service worker, network-first. |
+| `manifest.webmanifest`, `icons/` | PWA. |
+| `desk.json` | Verejný výťah 24ky, generuje bot. |
+| `sheets.json`, `plan-sheets.json` | Zoznamy hárkov (názov + gid), generuje bot. |
+| `tools/*.mjs` | Skripty pre GitHub Actions. |
+| `.github/workflows/` | `desk.yml` a `plan-sheets.yml` každých 30 min, `sheets.yml` denne. |
+
+- `tools/desk-lib.mjs` je generovaný z funkcií v `index.html` (`fold, MONTH_KEYS, lev, monthIdx, parseMonthTitle, dkClean, dkTok, dkTeam, dkMatch, dkCell, dkIni, dkBuild`). Pri zmene parsovania 24ky ho vygeneruj znova.
+- Boty commitujú do `main`, preto pred každým pushom `git pull --rebase`.
+
+## 5. Dáta a načítavanie
+
+- Každý mesiac je samostatný hárok, dispozície sú hárky „Dispo M/RRRR". Číta sa cez read-only gviz endpoint (CSV, záloha JSONP).
+- `GVS` číta hárky a skladá ich zoznam: `sheets.json` + pevný zoznam v kóde + hádané názvy na 14 mesiacov dopredu (`guess`, overí `okMonth`).
+- `STANDALONE` dáva `months()` a `month(t,d)` pre hlavný dokument aj plán.
+- Názvy mesiacov sa rozpoznávajú tolerantne (`parseMonthTitle`, `parseDispoTitle`): emoji, medzery, krátky rok. Plánovacie hárky čítaj podľa `gid`, nie podľa názvu.
+- Mesiace sú v `localStorage` (`kal_cache`): najprv sa ukáže uložená verzia, potom živá. Export si vždy vypýta živý mesiac (`liveFor`).
+- Obnova: každých 5 min pri otvorenej appke, po návrate z pozadia najviac raz za minútu, ručne cez Zdroje údajov.
+- Samoaktualizácia: appka porovnáva `BUILD` na konci `index.html` a pri rozdiele sa načíta znova.
+
+## 6. Prihlásenie
+
+- Tok: `openPick` → `setMe` → `login` → `pinAsk` → `unlockRaw` → `vaultOpen` → `cfgApply`.
+- Bez prihlásenia appka funguje, ale bez kontaktov. 24ka je vtedy z `desk.json`.
+- Zmena PIN-u platí len na danom zariadení.
+- Admini sú v konštante `ADMINS`, admin funkcie stráži `canDetail()`.
+
+## 7. Funkcie
+
+- **Otvorenie:** vždy dnešný mesiac a deň. Neexistujúci mesiac má vlastnú hlášku.
+- **Zobrazenia:** kalendár a zoznam dní, pripnutá hlavička, mini kalendár.
+- **Karta dňa:** sloty RN/TS, SP1–SP3, SP/RN, TS/SP/RN, 24R #1, 24R #2, 24S, 24P a riadky 24ky.
+- **Dispozície:** guličky pri dni, vždy v dvoch riadkoch, zarovnané doprava, `ceil(n/2)` v prvom.
+- **Export:** kalendár (ICS), text do schránky, obrázok.
+- **Admin panel:** Detail mesiaca, Zdroj dokumentu, Porovnávať s plánom (`cmp*` funkcie, `CMP`, `CMPT`, `CMPK`).
+- **Nastavenia, poradie:** Účet → Admin panel → Zobrazenie a odozva → Export → Aplikácia (Zdroje údajov) → verzia.
+- **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), hlavička obnoví všetko (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
+- **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
+
+Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, detail dispozícií po ťuknutí na guličky, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke.
+
+## 8. Štýl
+
+- Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
+- Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
+- Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `prefers-reduced-motion` (`RM`).
+
+## 9. Testovanie
+
+- `python3 -m http.server 8765` v koreni a Playwright s Chromium, viewport 390×844.
+- Živé dáta vyžadujú prístup na `docs.google.com`. Bez neho podstrč fixtúry pre gviz URL.
+- Skontroluj: žiadne chyby v konzole, vzhľad, prepnutie a obnovu zdroja, stav odhlásený / prihlásený / admin.
+- Dotyk na reálnom telefóne sa tu otestovať nedá, treba to povedať.
+
+## 10. Nahrávanie appky (po „nahraj")
+
+1. `git pull --rebase origin main`
+2. V `index.html` zvýš `VERSION` (posledné číslo +1) a nastav `BUILD='YYYYMMDDTHHMMSS'` na aktuálny čas. Bez zmeny `BUILD` sa zariadenia neaktualizujú.
+3. Rýchly test v prehliadači.
+4. Pridaj zmenené súbory po jednom, commit `0.8.NNN: stručný popis po slovensky`, `git push origin HEAD:main`.
+5. Napíš číslo verzie a čo je v nej. Pages nasadí do 1–2 minút.
+
+Pri zmene, ktorá sa netýka appky (napr. tento súbor), sa verzia nezvyšuje.
+
+## 11. Pasce
+
+- ID plánu je známe až po `vaultOpen`, prvé porovnanie môže zlyhať. Preto `cfgApply` volá `cmpPaint()` znova. Pri chybách typu „funguje až po vypnutí a zapnutí" hľadaj najprv poradie udalostí.
+- `window._ov` nastavuj len synchrónne tesne pred `months()`/`month()`.
+- Rôzni používatelia majú rôzne lokálne nastavenia a staršiu cache. Admin funkcie over pre viac účtov.
