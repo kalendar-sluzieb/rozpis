@@ -2,6 +2,10 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.248 – 28. 12. 2026
+- Mini kalendár: po ťuknutí zapulzuje len vybraný deň, ostatné dni sa už nevykresľujú odznova.
+- Mini kalendár: „Zobraziť v rozpise" je ikona v riadku služby vedľa pridania do kalendára, veľké tlačidlo zmizlo.
+
 ## 0.8.247 – 28. 12. 2026
 - Appka prehliadaču oznamuje, že je už tmavá, aby jej neprefarboval vzhľad (Samsung Internet).
 - Pribudol tento prehľad zmien.
