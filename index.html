@@ -827,6 +827,7 @@ header{display:none!important}
 .hb .hcard #nxs2 .nx2::before,.hb .hcard #nxs2 .nx2::after,.hb .hcard #nxs2 .st2::before,.hb .hcard #nxs2 .st2::after{display:none!important}
 .hb .hcard #nxs2 .sx{min-height:0!important;height:40px;padding:3px 2px!important;border-radius:12px;line-height:1.05}
 .hb .hcard #nxs2 .sx b{font-size:15px;line-height:1.1}
+button.sx{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s}button.sx:active{transform:scale(.94)}button.sx:disabled{cursor:default;transform:none}
 .hb .hcard #nxs2 .sx span{font-size:10px;margin-top:0;line-height:1.1;white-space:nowrap}
 .hb .hcard #nxs2 .st2.one{background:var(--uc-bg);border:var(--uc-bd);box-shadow:var(--uc-sh);border-radius:14px;padding:6px 12px;min-height:46px}
 /* 0.8.110 tieňovanie a farba kapsúl ako v 0.8.54 */
@@ -1512,7 +1513,8 @@ function mcDefault(D){const my=mcMine(D),ds=Object.keys(my).map(Number).sort((a,
  const live=(d,s)=>{const e=String(s.t).match(/(\d+):(\d+)\D+(\d+):(\d+)/);if(!e)return d>=n.getDate();const st=new Date(D.y,D.m,d,+e[1],+e[2]);let en=new Date(D.y,D.m,d,+e[3],+e[4]);if(en<=st)en=new Date(en.getTime()+864e5);return en>n};
  const up=ds.find(d=>my[d].some(s=>live(d,s)));return up||ds[ds.length-1]}
 const mcCol=s=>/^24/.test(s.slot)?'var(--r)':'var(--'+(SC[s.slot]||s.col||'acc')+',var(--acc))';
-function mcSel(d){MC.sel=MC.sel===d?0:d;renderMc();const e=document.querySelector(`#mcv .mc-d[data-d="${d}"]`);if(e&&!RM){e.classList.remove('pl');void e.offsetWidth;e.classList.add('pl');clearTimeout(e._p);e._p=setTimeout(()=>e.classList.remove('pl'),600)}}
+function mcSel(d){MC.sel=MC.sel===d?0:d;renderMc();mcPulse(d)}
+function mcPulse(d){const e=document.querySelector(`#mcv .mc-d[data-d="${d}"]`);if(e&&!RM){e.classList.remove('pl');void e.offsetWidth;e.classList.add('pl');clearTimeout(e._p);e._p=setTimeout(()=>e.classList.remove('pl'),600)}}
 function mcGo(d){const k=MC.k;SET.view='list';setSave();pendingScroll={k,d};draw()}
 const VLAB=v=>v==='cal'?'Kalendár':'Zoznam';
 function setView(v){if(SET.view===v)return;SET.view=v;shown[cur]=false;if(v==='cal')MC={k:'',sel:0,req:{}};setSave();hap(6);window.VSW=Date.now();document.querySelectorAll('.vsg').forEach(e=>{e.classList.remove('sw');void e.offsetWidth;e.classList.add('sw')});document.querySelectorAll('.vt').forEach(t=>{t.innerHTML=VICON(v);t.setAttribute('aria-label','Zobrazenie: '+VLAB(v)+'. Klepni pre prepnutie.')});draw()}
@@ -1583,7 +1585,7 @@ function openDetail(){const D=ALL[cur];if(!canDetail()||!D||!D.stats||document.g
  s.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()})}
 function renderStats(){const el=$('nxs2');const D=ALL[cur];let sig='',html='';if(D&&D.rows)renderDetail(D);
  if(ja&&D&&D.stats){const p=D.stats.find(x=>x.name===ja);
-  if(p){sig=[cur,ja,p.h,p.sl,p.kr,p.vk,p.k24,SET.view].join();html=`<div class="nx2"><div class="st2"><div class="sx"><b class="cu" data-to="${p.h}">${RM?p.h:0}</b><span>hodín</span></div><div class="sx"><b class="cu" data-to="${p.sl}">${RM?p.sl:0}</b><span>služieb</span></div><div class="sx"><b class="cu" data-to="${p.kr}">${RM?p.kr:0}</b><span>krátkych</span></div><div class="sx"><b class="cu" data-to="${p.vk}">${RM?p.vk:0}</b><span>víkendov</span></div><div class="sx"><b class="cu" data-to="${p.k24}">${RM?p.k24:0}</b><span>na 24ke</span></div></div></div>`}
+  if(p){sig=[cur,ja,p.h,p.sl,p.kr,p.vk,p.k24,SET.view].join();html=`<div class="nx2"><div class="st2"><div class="sx"><b class="cu" data-to="${p.h}">${RM?p.h:0}</b><span>hodín</span></div><button type="button" class="sx" onclick="event.stopPropagation();goMine('sl')"${p.sl?'':' disabled'}><b class="cu" data-to="${p.sl}">${RM?p.sl:0}</b><span>služieb</span></button><button type="button" class="sx" onclick="event.stopPropagation();goMine('kr')"${p.kr?'':' disabled'}><b class="cu" data-to="${p.kr}">${RM?p.kr:0}</b><span>krátkych</span></button><button type="button" class="sx" onclick="event.stopPropagation();goMine('vk')"${p.vk?'':' disabled'}><b class="cu" data-to="${p.vk}">${RM?p.vk:0}</b><span>víkendov</span></button><button type="button" class="sx" onclick="event.stopPropagation();goMine('k24')"${p.k24?'':' disabled'}><b class="cu" data-to="${p.k24}">${RM?p.k24:0}</b><span>na 24ke</span></button></div></div>`}
   else{sig=[cur,ja,'none',SET.view].join();html=`<div class="nx2"><div class="st2 one"><span>V tomto mesiaci nemáš žiadnu službu</span></div></div>`}}
  if(sig===(el.dataset.sig||''))return;el.dataset.sig=sig;el.innerHTML=html;el.querySelectorAll('.cu').forEach(countUp)}
 function MNAME(){const x=MLIST.find(m=>m.key===cur),D=ALL[cur];return x?MONTH_NOM[x.m]+' '+x.y:(D?MONTH_NOM[D.m]+' '+D.y:'')}
@@ -1619,6 +1621,10 @@ function goShift(k,d){if(SET.view==='cal'&&ja){MC={k,sel:d,req:{}};if(k!==cur)se
 function scrollToDay(d,delay){if(!$('d-'+d))return;setTimeout(()=>{const el=$('d-'+d);if(!el)return;const hb=document.querySelector('.hb');const hr=hb?hb.getBoundingClientRect():null;const off=(hr?Math.max(hr.height,hr.bottom):90)+(hb&&hb.classList.contains('hcol')?30:24);scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off),behavior:RM?'auto':'smooth'})},delay||0)}
 function goFree(){if(SET.view==='cal'){SET.view='list';setSave();draw()}const D=ALL[cur];if(!D||!D.rows)return;const L=[];D.rows.filter(r=>dayFill(r)>=0.2).forEach(r=>{let j=0;r.items.forEach(s=>{if(!s.off&&!s.n){L.push({d:r.d,i:j});j++}})});if(!L.length)return;
  const t=new Date().getDate();let n;if(!window.FRI||FRI.k!==cur||FRI.n==null){const f=cur===todayKey?L.findIndex(x=>x.d>=t):0;n=f<0?0:f}else n=(FRI.n+1)%L.length;window.FRI={k:cur,n};const pick=L[n];scrollToDay(pick.d,0);const day=$('d-'+pick.d);const el=day&&day.querySelectorAll('.s.free')[pick.i];if(el){setTimeout(()=>{el.classList.remove('fpulse');void el.offsetWidth;el.classList.add('fpulse');bnc(el)},RM?0:350)}}
+function goMine(t){const D=ALL[cur];if(!D||!D.rows||!ja)return;const L=[];D.rows.forEach(r=>{let j=0;r.items.forEach(s=>{if(s.off||s.n!==ja)return;const i=j++;if(t==='kr'?s.h<10:t==='vk'?r.type>=3:t==='k24'?/^24/.test(s.slot):1)L.push({d:r.d,i})})});if(!L.length)return;hap(6);
+ const k=[cur,ja,t].join(),n=window.MYI&&MYI.k===k?(MYI.n+1)%L.length:0;window.MYI={k,n};const x=L[n];
+ if(SET.view==='cal'){MC.sel=x.d;renderMc();mcPulse(x.d);return}
+ scrollToDay(x.d,0);const day=$('d-'+x.d),el=day&&[...day.querySelectorAll('.s[data-n]')].filter(e=>e.dataset.n===ja)[x.i];if(el)setTimeout(()=>{document.querySelectorAll('.s.fpulse').forEach(e=>e.classList.remove('fpulse'));void el.offsetWidth;el.classList.add('fpulse');bnc(el)},RM?0:350)}
 function tryScroll(){if(!pendingScroll||pendingScroll.k!==cur||!ALL[cur])return;const d=pendingScroll.d;pendingScroll=null;scrollToDay(d,60);pulseMine(d)}
 function bumpSl(row){const e=row&&row.querySelector('.sl');if(!e)return;hap(8);e.classList.remove('sw');void e.offsetWidth;e.classList.add('sw')}
 function addCalCell(btn){const c=btn.closest('.s'),dy=c&&c.closest('.day');if(!c||!dy)return;const sp=c.querySelector('small span');addCal(btn,+dy.id.slice(2),sp?sp.textContent:'')}
