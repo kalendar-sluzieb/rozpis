@@ -951,13 +951,35 @@ html body .sa.nx,html body .sa.pv{animation:none}
 html body .sa.gl,html body .sa.gr{animation:nbP .42s cubic-bezier(.3,.7,.3,1.2)}
 .nb.gl::after,.nb.gr::after,.sa.gl::after,.sa.gr::after{content:"";position:absolute;left:var(--rx,50%);top:var(--ry,50%);width:150%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--acc) 0%,transparent 68%);pointer-events:none;animation:nbRip .55s ease-out forwards}
 }
-
-.hb .hcard .hero>.hq.hc4{grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px}
+html body .day .dots{display:grid;grid-template-columns:repeat(var(--dc,7),auto);gap:2px;max-width:none;justify-content:end;justify-items:end;flex-wrap:nowrap}
+.hb .hcard .hero>.hq.hc4{grid-template-columns:auto minmax(0,1fr) 54px 54px 54px;gap:0;transition:grid-template-columns .55s cubic-bezier(.3,.8,.25,1)}
+.hb .hcard .hero>.hq.hc4.hcn{grid-template-columns:auto minmax(0,1fr) 81px 81px 0px}
+.hq.hc4>.hl2{margin:0 8px}
+.hq.hc4 .hcm[data-pop] .hcj.nil svg{animation:nilin .5s .12s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes nilin{from{opacity:0;transform:scale(.4) rotate(-40deg)}}
+.hq.hc4 .hcm[data-pop] .hco svg{animation:nilin .45s .1s cubic-bezier(.3,1.4,.5,1) backwards}
+@media(prefers-reduced-motion:reduce){.hb .hcard .hero>.hq.hc4{transition:none}.hq.hc4 .hcm[data-pop] .hcj.nil svg,.hq.hc4 .hcm[data-pop] .hco svg{animation:none}}
+.hq.hc4 .hcm{display:contents}
+.hq.hc4 .hf2:not(.hcm),.hq.hc4 .hcm .hcj,.hq.hc4 .hcm .hco{width:auto;overflow:hidden;min-width:0;box-sizing:border-box;padding:0;margin:2px 0;align-self:stretch;border:0;border-left:1px solid color-mix(in srgb,var(--line) 90%,transparent);border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hq.hc4 .hcm .hco.ph0{border-left:0}
+.hq.hc4 .hf2 b{height:28px;line-height:28px;font-size:24px}
+.hq.hc4 .hf2 span{font-size:11.5px;margin-top:2px;line-height:14px;height:14px}
+.hq.hc4 .hcm .hco .ph,.hq.hc4 .hcm .hcj .ph{visibility:hidden;font-size:11.5px;line-height:14px;height:14px;margin-top:2px}
+.hq.hc4 .hcm .hcj.nil{color:#f5b94a;cursor:default}.hq.hc4 .hcm .hco{color:#f5b94a}
+.hq.hc4 .hcm .hcj svg,.hq.hc4 .hcm .hco svg{display:block;flex:none}
+.hq .hcm{flex-direction:row;align-items:stretch;padding:0;min-width:0;gap:0}
+.hq .hcm .hcj{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:54px;min-height:48px;padding:0 6px 0 10px;border:0;background:none;color:var(--fg);font:inherit;cursor:pointer}
+.hq .hcm .hcj:active{transform:scale(.94)}
+.hq .hcm .hcj.nil{cursor:default;color:#f5b94a;padding:0 14px}.hq .hcm .hcj.nil:active{transform:none}
+.hq .hcm .hcj b{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--mut)}
+.hq .hcm .hcj span{font-size:12px;color:var(--mut);margin-top:2px;font-weight:500;white-space:nowrap}
+.hq .hcm .hco{display:flex;align-items:center;justify-content:center;width:42px;min-height:48px;border:0;border-left:1px solid var(--line);background:none;color:#f5b94a;cursor:pointer;padding:0}
+.hq .hcm .hco:active{transform:scale(.9)}
+.day.cmph{animation:cmph 1.5s ease-out}@keyframes cmph{0%,35%{box-shadow:inset 3px 0 0 #f5b94a,0 0 0 2px #f5b94a,0 0 24px rgba(245,185,74,.35)}100%{box-shadow:inset 3px 0 0 #f5b94a,0 0 0 0 rgba(245,185,74,0),0 0 0 rgba(245,185,74,0)}}
 .hq .hcm.dif b{color:#f5b94a}.hq .hcm.ok b{color:#4cd08a}
 .hq .hcm.dif .fd{background:#f5b94a}
 .cmpx{border:0;font-family:inherit;cursor:pointer;margin-left:0;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:10px;background:rgba(245,185,74,.16);color:#f5b94a;white-space:nowrap}
 .day.cmpd .top{gap:6px}.cmpx:active{transform:scale(.92)}
-.day.cmpd .dots{margin-left:auto;max-width:none}
 .day.cmpd{box-shadow:inset 3px 0 0 #f5b94a}
 .cpl{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow:auto;padding:2px 2px 4px}
 .cpd{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px 12px 8px}
@@ -1599,14 +1621,14 @@ function renderDays(D,VR,mode){if(SET.view==='cal'&&ja){if(MC.k!==D.key)MC={k:D.
  const dc=$('days');dc.className='days';if(mode==='slr'||mode==='sll')void dc.offsetWidth;dc.className='days'+(mode?' '+mode:'');
  let lastWk=null;
  dc.innerHTML=VR.map((r,ix)=>{const we=r.type>=3,isT=cm&&r.d==td,isP=cm&&r.d<td;const wkH=wkHead(D,r.d),wk=wkH!==lastWk?(lastWk=wkH):'';
-  return (wk?wk:'')+`<div class="day ${we?'we':''}${isT?' today':''}" id="d-${r.d}" style="--i:${Math.min(ix,10)}"><div class="top"><div class="dt">${CAL_SVG}<b>${r.d}</b><em class="tag">${DAYFULL[r.dn]||r.dn}</em>${isT?'<span class="tdy"><i></i>dnes</span>':''}</div><div class="dots">${r.dispo.map(c=>`<i style="${CC[c]?'background:'+CC[c]:c=='1'?'background:var(--fg);opacity:.5':''}"></i>`).join('')}</div></div>
+  return (wk?wk:'')+`<div class="day ${we?'we':''}${isT?' today':''}" id="d-${r.d}" style="--i:${Math.min(ix,10)}"><div class="top"><div class="dt">${CAL_SVG}<b>${r.d}</b><em class="tag">${DAYFULL[r.dn]||r.dn}</em>${isT?'<span class="tdy"><i></i>dnes</span>':''}</div><div class="dots" style="--dc:${Math.max(1,Math.ceil(r.dispo.length/2))}">${r.dispo.map(c=>`<i style="${CC[c]?'background:'+CC[c]:c=='1'?'background:var(--fg);opacity:.5':''}"></i>`).join('')}</div></div>
   <div class="slots">${r.items.map(s=>{if(s.off)return `<div class="s off"><small><span>${s.slot}</span></small><div class="n">nepracuje sa</div></div>`;const f=!s.n;const cls=['s',SC[s.slot]||s.col,f?'free':'',s.short?'sh':'',who?(s.n==who?'hi':'dim'):(ja&&SET.dim&&s.n!==ja?'dim2':''),(ja&&s.n===ja)?'me':''].join(' ');
    return `<div class="${cls}" data-n="${f?'':s.n}"><small><span>${s.slot}</span><span>${s.h} h</span></small><div class="n">${f?'voľná služba':s.n}</div><div class="tm">${s.t}</div>${tlBar(s.t)}</div>`}).join('')}</div>${deskBox(D.key,r.d)}</div>`}).join('');deskEnsure(D.key);
  if(window.MIO)window.MIO.disconnect();if('IntersectionObserver' in window&&!RM){dc.classList.add('ioa');const io=window.MIO=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const dy=e.target;io.unobserve(dy);dy.classList.add('in');dy.querySelectorAll('.s').forEach((s,j)=>{if(s.animate)s.animate([{transform:'translateY(6px) scale(.92)',offset:0},{transform:'scale(1.035)',offset:.55},{transform:'scale(.99)',offset:.8},{transform:'none',offset:1}],{duration:260,delay:j*25,easing:'ease-out',fill:'backwards'})})})},{threshold:.12});dc.querySelectorAll('.day').forEach(d=>io.observe(d))}}
 const ADMINS=['Pevný','Benkovská'];const canDetail=()=>ADMINS.includes(ja);
 function renderHero(D){if(!D||!D.rows)return;const free=D.total-D.filled,pct=Math.round(100*D.filled/D.total),cd=!!ja,sig=cur+'|'+D.filled+'|'+D.total+'|'+cd+'|'+(typeof SET!=='undefined'?SET.cmp:0);
  if(sig===heroSig)return;heroSig=sig;const hr=$('hero');hr.classList.add('h2');
- hr.innerHTML=`<div class="hq"><div class="rg"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="t" cx="28" cy="28" r="23"/><circle class="v" cx="28" cy="28" r="23" pathLength="100" style="stroke-dasharray:${RM?pct:0} 100" data-p="${pct}"/></svg><b><u class="cu" data-to="${pct}">${RM?pct:0}</u><i>%</i></b></div><div class="hl2"><b><u class="cu" data-to="${D.filled}">${RM?D.filled:0}</u><em>/${D.total}</em></b><span>vyplnených služieb</span></div><button class="hf2${free?' on':''}" type="button" onclick="goFree()" aria-label="Preskočiť na najbližšiu voľnú službu">${free?'<i class="fd"></i>':''}<b class="cu" data-to="${free}">${RM?free:0}</b><span>voľných</span></button></div>`;
+ hr.innerHTML=`<div class="hq"><div class="rg"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="t" cx="28" cy="28" r="23"/><circle class="v" cx="28" cy="28" r="23" pathLength="100" style="stroke-dasharray:${RM?pct:0} 100" data-p="${pct}"/></svg><b><u class="cu" data-to="${pct}">${RM?pct:0}</u><i>%</i></b></div><div class="hl2"><b><u class="cu" data-to="${D.filled}">${RM?D.filled:0}</u><em>/${D.total}</em></b><span>vyplnených</span></div><button class="hf2${free?' on':''}" type="button" onclick="goFree()" aria-label="Preskočiť na najbližšiu voľnú službu">${free?'<i class="fd"></i>':''}<b class="cu" data-to="${free}">${RM?free:0}</b><span>voľných</span></button></div>`;
  hr.querySelectorAll('.cu').forEach(countUp);growBars(hr);const rv=hr.querySelector('.rg .v');if(rv)requestAnimationFrame(()=>requestAnimationFrame(()=>{rv.style.strokeDasharray=rv.dataset.p+' 100'}))}
 function draw(){const D=ALL[cur];updHead();
  if(!D){if(failed[cur]){showEmpty();$('days').innerHTML='<div class="empty bad"><div class="ei">'+SAD_SVG+'</div><h3>'+(cur>todayKey&&navigator.onLine!==false?'Tento mesiac zatiaľ nebol vytvorený.':'Údaje sa nepodarilo načítať.')+'</h3></div>'}else if(API&&MLIST.some(m=>m.key===cur&&!m.title))showEmpty();else{showEmpty();$('days').innerHTML=LOADER}heroSig='';renderNext();return}
@@ -1904,25 +1926,37 @@ function cmpDiff(D,O){const P=DOC_ID===PLAN_ID?D:O,S=DOC_ID===PLAN_ID?O:D,out=[]
   a.items.forEach(it=>{const jt=b.items.find(z=>z.slot===it.slot);if(!jt)return;const x=it.off?'':(it.n||''),y=jt.off?'':(jt.n||'');if(x!==y)l.push({slot:it.slot,p:x,s:y})});
   if(l.length)out.push({d:a.d,dn:a.dn,l})});return out}
 async function cmpToggle(){SET.cmp=SET.cmp?0:1;setSave();hap(10);renderSet();if(SET.cmp)cmpRun();else cmpPaint()}
-async function cmpRun(){if(!SET.cmp||!canDetail()||_cmpBusy)return;const key=cur,D=ALL[key];if(!D||!D.rows)return;
+const CMPK={};
+async function cmpKeys(){const other=DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID;if(CMPK[other]||CMPK['_p'+other])return;CMPK['_p'+other]=1;try{if(other===PLAN_ID&&!PLAN_REAL)throw 0;window._ov=other;const pm=STANDALONE.months();window._ov=null;const L=buildList((await pm).filter(x=>parseMonthTitle(x)));CMPK[other]=new Set(L.filter(m=>m.title).map(m=>m.key))}catch(e){window._ov=null}delete CMPK['_p'+other];cmpPaint()}
+async function cmpRun(){if(!SET.cmp||!canDetail()||_cmpBusy)return;{const oid=DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID;if(CMPK[oid]&&!CMPK[oid].has(cur))return}const key=cur,D=ALL[key];if(!D||!D.rows)return;
  const ck=(DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID)+'|'+key;if(CMP[ck]){cmpPaint();return}
  _cmpBusy=1;cmpPaint('Porovnávam…');
  try{await cmpFetch(key)}catch(e){CMP[ck]=null;_cmpBusy=0;cmpPaint(e&&e.message==='plan'?'Plánovacia tabuľka nie je odomknutá. Otvor ju raz v Zdroji dokumentu.':'Druhú tabuľku sa nepodarilo načítať.');return}
  _cmpBusy=0;cmpPaint()}
+function cmpSet(b,hq,nil,h){window._cmpLastH=h;if(b._h!==h){b._h=h;b.innerHTML=h}const prev=window._cmpNil;window._cmpNil=!!nil;
+ if(hq.classList.contains('hcn')!==!!nil){if(prev!==undefined&&prev!==!!nil){b.dataset.pop='1';setTimeout(()=>{delete b.dataset.pop},900)}requestAnimationFrame(()=>hq.classList.toggle('hcn',!!nil))}}
 function cmpPaint(msg){const D=ALL[cur];
  document.querySelectorAll('.day.cmpd').forEach(e=>{e.classList.remove('cmpd');const c=e.querySelector('.cmpx');if(c)c.remove()});
  const ob=document.getElementById('cmpb');if(ob)ob.remove();
  const hq=document.querySelector('#hero .hq');let b=document.getElementById('cmpc');
  if(!SET.cmp||!canDetail()||!D||!D.rows){if(b)b.remove();if(hq)hq.classList.remove('hc4');return}
  if(!hq)return;
- if(!b){b=document.createElement('button');b.type='button';b.id='cmpc';b.className='hf2 hcm';b.onclick=()=>cmpOpen();b.setAttribute('aria-label','Rozdiely medzi tabuľkami');hq.appendChild(b)}
- hq.classList.add('hc4');
+ if(!b){b=document.createElement('div');b.id='cmpc';b.className='hf2 hcm';hq.appendChild(b)}
+ if(!hq.classList.contains('hc4')){hq.classList.add('hc4');if(window._cmpNil)hq.classList.add('hcn');void hq.offsetWidth}
  const O=CMP[(DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID)+'|'+cur];
- if(!O){b.className='hf2 hcm';b.title=msg||'';b.innerHTML=`<b>${msg?'!':'…'}</b><span>${msg?'chyba':'rozdiely'}</span>`;if(!msg&&!_cmpBusy)cmpRun();return}
+ if(!O){b.className='hf2 hcm';const oid=DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID,nm=!!msg||!!(CMPK[oid]&&!CMPK[oid].has(cur));b.title=msg||'';
+  const NIL='<div class="hcj nil" aria-label="Porovnanie nie je k dispozícii"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M5.3 5.3l13.4 13.4"/></svg></div><div class="hco ph0"></div>';
+  if(nm)cmpSet(b,hq,true,NIL);else{cmpSet(b,hq,!!window._cmpNil,window._cmpLastH||'');if(!CMPK[oid])cmpKeys();if(!_cmpBusy)cmpRun()}return}
  const df=cmpDiff(D,O),nd=df.length;
  b.className='hf2 hcm '+(nd?'on dif':'ok');b.title='';
- b.innerHTML=nd?`<i class="fd"></i><b>${nd}</b><span>${nd===1?'rozdiel':nd<5?'rozdiely':'rozdielov'}</span>`:`<b>✓</b><span>zhoda</span>`;
+ if(!window._cmpI||window._cmpI.k!==cur+'|'+nd)window._cmpI={k:cur+'|'+nd,i:-1};const ci=window._cmpI.i;
+ cmpSet(b,hq,!nd,nd?`<button type="button" class="hcj" onclick="cmpJump()" aria-label="Skočiť na ďalší deň s rozdielom"><i class="fd"></i><b>${nd}</b><span>${ci>=0?(ci+1)+' z '+nd:(nd===1?'rozdiel':nd<5?'rozdiely':'rozdielov')}</span></button><button type="button" class="hco" onclick="cmpOpen()" aria-label="Prehľad rozdielov"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h14M4 10.5h5M4 15.5h3"/><circle cx="15" cy="14.5" r="4"/><path d="M18 17.5l3 3"/></svg></button>`:`<div class="hcj"><b>✓</b><span>zhoda</span></div><div class="hco ph0"></div>`);
  df.forEach(x=>{const e=document.getElementById('d-'+x.d);if(e){e.classList.add('cmpd');const t=e.querySelector('.top');if(t&&!t.querySelector('.cmpx')){const c=document.createElement('button');c.type='button';c.className='cmpx';c.setAttribute('aria-label','Rozdiely v tento deň');c.onclick=ev=>{ev.stopPropagation();cmpOpen(x.d)};c.textContent='≠ '+x.l.length;t.appendChild(c)}}})}
+function cmpJump(){if(SET.view==='cal'){SET.view='list';setSave();draw()}const D=ALL[cur],O=CMP[(DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID)+'|'+cur];if(!D||!O)return;const df=cmpDiff(D,O);if(!df.length)return;
+ if(!window._cmpI||window._cmpI.k!==cur+'|'+df.length)window._cmpI={k:cur+'|'+df.length,i:-1};
+ const w=window._cmpI;w.i=(w.i+1)%df.length;hap(8);const d=df[w.i].d;cmpPaint();
+ if(!document.getElementById('d-'+d)){cmpOpen();return}
+ scrollToDay(d,0);setTimeout(()=>{const e=document.getElementById('d-'+d);if(!e)return;e.classList.remove('cmph');void e.offsetWidth;e.classList.add('cmph');setTimeout(()=>e.classList.remove('cmph'),1600)},RM?0:350)}
 function cmpClose(){const s=document.getElementById('cps');if(!s)return;s.classList.remove('on');document.body.style.overflow='';setTimeout(()=>s.remove(),RM?0:260)}
 function cmpOpen(only){const D=ALL[cur],O=CMP[(DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID)+'|'+cur];if(!D||!O||document.getElementById('cps'))return;let df=cmpDiff(D,O);if(only)df=df.filter(x=>x.d===only);if(!df.length)return;
  const DN={po:'Po',ut:'Ut',st:'St','št':'Št',pi:'Pi',so:'So',ne:'Ne'},mm=D.m+1;
