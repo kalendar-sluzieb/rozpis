@@ -70,8 +70,8 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Dispozície:** guličky pri dni, vždy v dvoch riadkoch, zarovnané doprava, `ceil(n/2)` v prvom.
   Po ťuknutí `dpOpen(d)` ukáže, kto čo zadal. Číta `GVS.dispo` (gviz inak zahadzuje farebné štvorčeky v číselných stĺpcoch). Farby služieb sú čitateľné od januára 2027, predtým boli len podfarbením buniek.
 - **Export:** kalendár (ICS), text do schránky, obrázok.
-- **Tabuľka dispozícií:** Nastavenia → Rozpis, pre všetkých prihlásených. Celý mesiac v tvare hárka, vždy z hlavného dokumentu, mesiace šípkami aj potiahnutím (`dt*` funkcie). Dole riadok „Dni" ráta ako hárok: neprázdne a nie ⬛.
-- **Viac symbolov v jednom políčku:** `dpCode` vráti viac písmen (napr. `bg`), farbu delí `dpBg`, človek sa ráta raz a v karte dňa je pri každej svojej službe.
+- **Tabuľka dispozícií:** Nastavenia → Rozpis, pre všetkých prihlásených. Celý mesiac v tvare hárka, vždy z hlavného dokumentu, mesiace šípkami aj potiahnutím (`dt*` funkcie). Dole riadok „Služby" ráta zadané služby na človeka (dve v jednom políčku sú dve, hárok má „Dni" a ráta jednu).
+- **Viac symbolov v jednom políčku:** `dpCode` vráti viac písmen (napr. `bg`), farbu delí `dpBg`, v stĺpci Spolu je človek raz a v karte dňa je pri každej svojej službe.
 - **Admin panel:** Detail mesiaca, Zdroj dokumentu, Porovnávať s plánom (`cmp*` funkcie, `CMP`, `CMPT`, `CMPK`).
 - **Nastavenia, poradie:** Účet → Rozpis (dispozície) → Admin panel → Aplikácia (moje služby, vibrácie, animácie, plocha) → Export → Zdroje údajov → verzia.
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
