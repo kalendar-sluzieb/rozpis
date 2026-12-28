@@ -57,7 +57,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 ## 6. Prihlásenie
 
 - Tok: `openPick` → `setMe` → `login` → `pinAsk` → `unlockRaw` → `vaultOpen` → `cfgApply`.
-- Vizuál: `pickGo` animuje vybrané meno do stredu kolesa, `pickPin` premení to isté okno (`#psh` → `#pin`) na PIN, `pinWin` ukáže fajku. Veľkosť kolesa ráta `wheelHTML` podľa dĺžky mien a displeja.
+- Vizuál: `pickGo` animuje vybrané meno do stredu kolesa, `pickPin` premení to isté okno (`#psh` → `#pin`) na PIN, `pinWin` ukáže fajku. Veľkosť kolesa ráta `wheelHTML` podľa dĺžky mien a displeja, `wheelSpin` ho pomaly otáča a preklápa mená, aby neboli hore nohami.
 - Bez prihlásenia appka funguje, ale bez kontaktov. 24ka je vtedy z `desk.json`.
 - Zmena PIN-u platí len na danom zariadení.
 - Admini sú v konštante `ADMINS`, admin funkcie stráži `canDetail()`.
