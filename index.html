@@ -919,6 +919,21 @@ html body #days{margin-left:-8px;margin-right:-8px}
 html body #days .day{padding-left:8px;padding-right:8px}
 html body #days .day .s:not(.off){padding-left:6px;padding-right:6px;column-gap:4px}
 html body #days .day .s .tm{font-size:10px}
+.dummy{}
+@keyframes bw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ttin{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+@keyframes mcp{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+.days.ioa .day.in .s:not(.off) .tl b,.days.anim .day .s:not(.off) .tl b{animation:bw .75s cubic-bezier(.2,.7,.2,1) .15s both}
+h1.tt{animation:ttin .32s cubic-bezier(.2,.8,.3,1)}
+.mc-g .mc-d{animation:mcp .38s cubic-bezier(.2,.9,.3,1.1) both}
+.mc-g .mc-d:nth-child(7n+1){animation-delay:.02s}.mc-g .mc-d:nth-child(7n+2){animation-delay:.05s}.mc-g .mc-d:nth-child(7n+3){animation-delay:.08s}.mc-g .mc-d:nth-child(7n+4){animation-delay:.11s}.mc-g .mc-d:nth-child(7n+5){animation-delay:.14s}.mc-g .mc-d:nth-child(7n+6){animation-delay:.17s}.mc-g .mc-d:nth-child(7n){animation-delay:.2s}
+}
+@keyframes kitt{0%{left:-6%}50%{left:72%}100%{left:-6%}}
+@media(prefers-reduced-motion:no-preference){
+.s.me .tl{overflow:visible}
+.s.me .tl b::after{content:"";position:absolute;top:-5px;bottom:-5px;left:0;width:34%;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 50%,color-mix(in srgb,var(--c) 65%,#fff) 0%,color-mix(in srgb,var(--c) 70%,transparent) 38%,transparent 100%);animation:kitt 2.4s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
+}
 </style>
 <div class="app">
 <div class="hb"><div class="hcard"><div class="mnav"><button class="nb" id="prev" aria-label="Predchádzajúci mesiac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="mt" id="mtitle" aria-label="Vybrať mesiac"><h1 id="h1">Kalendár služieb</h1><span class="car"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><button class="nb" id="next" aria-label="Nasledujúci mesiac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
@@ -1547,7 +1562,7 @@ function renderDays(D,VR,mode){if(SET.view==='cal'&&ja){if(MC.k!==D.key)MC={k:D.
  let lastWk=null;
  dc.innerHTML=VR.map((r,ix)=>{const we=r.type>=3,isT=cm&&r.d==td,isP=cm&&r.d<td;const wkH=wkHead(D,r.d),wk=wkH!==lastWk?(lastWk=wkH):'';
   return (wk?wk:'')+`<div class="day ${we?'we':''}${isT?' today':''}" id="d-${r.d}" style="--i:${Math.min(ix,10)}"><div class="top"><div class="dt">${CAL_SVG}<b>${r.d}</b><em class="tag">${DAYFULL[r.dn]||r.dn}</em>${isT?'<span class="tdy"><i></i>dnes</span>':''}</div><div class="dots">${r.dispo.map(c=>`<i style="${CC[c]?'background:'+CC[c]:c=='1'?'background:var(--fg);opacity:.5':''}"></i>`).join('')}</div></div>
-  <div class="slots">${r.items.map(s=>{if(s.off)return `<div class="s off"><small><span>${s.slot}</span></small><div class="n">nepracuje sa</div></div>`;const f=!s.n;const cls=['s',SC[s.slot]||s.col,f?'free':'',s.short?'sh':'',who?(s.n==who?'hi':'dim'):(ja&&SET.dim&&s.n!==ja?'dim2':'')].join(' ');
+  <div class="slots">${r.items.map(s=>{if(s.off)return `<div class="s off"><small><span>${s.slot}</span></small><div class="n">nepracuje sa</div></div>`;const f=!s.n;const cls=['s',SC[s.slot]||s.col,f?'free':'',s.short?'sh':'',who?(s.n==who?'hi':'dim'):(ja&&SET.dim&&s.n!==ja?'dim2':''),(ja&&s.n===ja)?'me':''].join(' ');
    return `<div class="${cls}" data-n="${f?'':s.n}"><small><span>${s.slot}</span><span>${s.h} h</span></small><div class="n">${f?'voľná služba':s.n}</div><div class="tm">${s.t}</div>${tlBar(s.t)}</div>`}).join('')}</div>${deskBox(D.key,r.d)}</div>`}).join('');deskEnsure(D.key);
  if(window.MIO)window.MIO.disconnect();if('IntersectionObserver' in window&&!RM){dc.classList.add('ioa');const io=window.MIO=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const dy=e.target;io.unobserve(dy);dy.classList.add('in');dy.querySelectorAll('.s').forEach((s,j)=>{if(s.animate)s.animate([{transform:'translateY(6px) scale(.92)',offset:0},{transform:'scale(1.035)',offset:.55},{transform:'scale(.99)',offset:.8},{transform:'none',offset:1}],{duration:260,delay:j*25,easing:'ease-out',fill:'backwards'})})})},{threshold:.12});dc.querySelectorAll('.day').forEach(d=>io.observe(d))}}
 const ADMINS=['Pevný','Benkovská'];const canDetail=()=>ADMINS.includes(ja);
@@ -1736,7 +1751,7 @@ const STANDALONE=(()=>{
 // ---- načítanie mesiacov, prepínanie, adaptéry (Claude / Apps Script) ----
 const failed={};let MLIST=[],API=null;
 const todayKey=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')})();
-function updHead(){$('mtitle').classList.toggle('open',!$('mlist').hidden);const x=MLIST.find(m=>m.key===cur);const D=ALL[cur];$('h1').textContent=x?MONTH_NOM[x.m]+' '+x.y:(D?MONTH_NOM[D.m]+' '+D.y:'Kalendár služieb');
+function updHead(){$('mtitle').classList.toggle('open',!$('mlist').hidden);const x=MLIST.find(m=>m.key===cur);const D=ALL[cur];{const _t=x?MONTH_NOM[x.m]+' '+x.y:(D?MONTH_NOM[D.m]+' '+D.y:'Kalendár služieb'),_h=$('h1');if(_h.textContent!==_t){_h.textContent=_t;if(!RM){_h.classList.remove('tt');void _h.offsetWidth;_h.classList.add('tt')}}}
  const i=MLIST.findIndex(m=>m.key===cur);$('prev').disabled=i<=0;$('next').disabled=i<0||i>=MLIST.length-1;
  const ml=$('mlist');if(ml.hidden)return;const yrs=[...new Set(MLIST.map(m=>m.y))].sort();
  ml.innerHTML=yrs.map(y=>`<div class="my">${y}</div><div class="mg">`+MONTH_SHORT.map((s,mi)=>{const k=y+'-'+String(mi+1).padStart(2,'0');const has=MLIST.some(m=>m.key===k);const em=MLIST.some(m=>m.key===k&&!m.title)&&API;return `<button ${has?`onclick="setMonth('${k}')"`:'disabled'} class="${k===cur?'on':''}${em?' emp':''}${k===todayKey?' cur':''}">${s}</button>`}).join('')+'</div>').join('')}
