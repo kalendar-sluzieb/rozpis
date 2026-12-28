@@ -69,7 +69,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Export:** kalendár (ICS), text do schránky, obrázok.
 - **Admin panel:** Detail mesiaca, Zdroj dokumentu, Porovnávať s plánom (`cmp*` funkcie, `CMP`, `CMPT`, `CMPK`).
 - **Nastavenia, poradie:** Účet → Admin panel → Aplikácia (moje služby, vibrácie, animácie, plocha) → Export → Zdroje údajov → verzia.
-- **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), posledný riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
+- **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
 Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, detail dispozícií po ťuknutí na guličky, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke.
