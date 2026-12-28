@@ -951,6 +951,23 @@ html body .sa.nx,html body .sa.pv{animation:none}
 html body .sa.gl,html body .sa.gr{animation:nbP .42s cubic-bezier(.3,.7,.3,1.2)}
 .nb.gl::after,.nb.gr::after,.sa.gl::after,.sa.gr::after{content:"";position:absolute;left:var(--rx,50%);top:var(--ry,50%);width:150%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--acc) 0%,transparent 68%);pointer-events:none;animation:nbRip .55s ease-out forwards}
 }
+
+.hb .hcard .hero>.hq.hc4{grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px}
+.hq .hcm.dif b{color:#f5b94a}.hq .hcm.ok b{color:#4cd08a}
+.hq .hcm.dif .fd{background:#f5b94a}
+.cmpx{border:0;font-family:inherit;cursor:pointer;margin-left:0;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:10px;background:rgba(245,185,74,.16);color:#f5b94a;white-space:nowrap}
+.day.cmpd .top{gap:6px}.cmpx:active{transform:scale(.92)}
+.day.cmpd .dots{margin-left:auto;max-width:none}
+.day.cmpd{box-shadow:inset 3px 0 0 #f5b94a}
+.cpl{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow:auto;padding:2px 2px 4px}
+.cpd{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px 12px 8px}
+.cph{display:flex;align-items:baseline;gap:8px;width:100%;background:none;border:0;color:var(--fg);font:inherit;padding:6px 0;cursor:pointer;text-align:left}
+.cph b{font-size:15px}.cph span{color:var(--mut);font-size:12.5px}
+.cpr{display:grid;grid-template-columns:54px 1fr 14px 1fr;align-items:center;gap:6px;padding:5px 0;font-size:13.5px;border-top:1px solid var(--line)}
+.cpr em{font-style:normal;color:var(--mut);font-size:12px}.cpr i{font-style:normal;color:var(--mut);text-align:center}
+.cpr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpr span.e{color:var(--mut);font-style:italic}
+.cpf{display:grid;grid-template-columns:54px 1fr 14px 1fr;gap:6px;margin-top:10px;font-size:11.5px;color:var(--mut)}
+.cpf span:first-child{grid-column:2}.cpf span:last-child{grid-column:4}.cpf i{display:none}
 </style>
 <div class="app">
 <div class="hb"><div class="hcard"><div class="mnav"><button class="nb" id="prev" aria-label="Predchádzajúci mesiac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="mt" id="mtitle" aria-label="Vybrať mesiac"><h1 id="h1">Kalendár služieb</h1><span class="car"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><button class="nb" id="next" aria-label="Nasledujúci mesiac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
@@ -989,8 +1006,9 @@ async function wrapSlot(raw,pin,n){const salt=crypto.getRandomValues(new Uint8Ar
 const slotKey=n=>'kal_pw_'+String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,'');
 function getOv(n){try{return JSON.parse(LS(slotKey(n))||'null')}catch(e){return null}}
 // platí PIN zmenený na tomto zariadení aj pôvodný PIN
+async function planUnlock(n,pin){try{const a=VAULT&&VAULT.a;if(!a||!a.u||!a.u[n])return;const k=await unwrapSlot(a.u[n],pin,n),key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']),C=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(a.d.i),additionalData:TE.encode('plan')},key,u8(a.d.c))));if(C&&C.p){PLAN_REAL=C.p;try{localStorage.setItem('kal_plan',C.p)}catch(e){}return true}}catch(e){}return false}
 async function unlockRaw(n,pin){const cands=[getOv(n),VAULT.u[n]].filter(Boolean);
- for(const sl of cands){try{return await unwrapSlot(sl,pin,n)}catch(e){if(e&&e.message==='nosubtle')throw e}}throw new Error('bad')}
+ for(const sl of cands){try{const _r=await unwrapSlot(sl,pin,n);planUnlock(n,pin);return _r}catch(e){if(e&&e.message==='nosubtle')throw e}}throw new Error('bad')}
 async function openData(raw){const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(VAULT.d.i),additionalData:TE.encode('data')},key,u8(VAULT.d.c))))}
 function cfgApply(C){DOC2=C.d||'';Object.assign(VOC,C.v||{});GVS.addSheets(C.s)}
@@ -1060,7 +1078,7 @@ async function resetPin(){const n=ja;if(!n||!getOv(n))return;
 function updPinBtn(){const w=document.getElementById('chp');if(w)w.hidden=!(ja&&(ja in PINS))}
 if(ja&&!isUnl(ja)){ja='';LS('kal_ja','')}
 
-const SET0={hap:1,col:'purple',al:0,dim:1,view:'list',skin:'dark'};
+const SET0={hap:1,col:'purple',al:0,dim:1,view:'list',skin:'dark',cmp:0};
 let SET=(()=>{try{return{...SET0,...JSON.parse(localStorage.getItem('kal_set')||'{}')}}catch(e){return{...SET0}}})();
 const setSave=()=>{try{localStorage.setItem('kal_set',JSON.stringify(SET))}catch(e){}};
 function applySkin(){const s='dark',d=document.documentElement;if(s==='w11'||s==='xmas'||s==='sea'||s==='batman'||s==='meadow')d.setAttribute('data-skin',s);else d.removeAttribute('data-skin');let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=({w11:'#f3f3f3',xmas:'#0b1a14',sea:'#06202b',batman:'#0a0a0c',meadow:'#eaf5dc'})[s]||'#0d1017'}
@@ -1164,9 +1182,9 @@ function renderToday(){const x0=document.getElementById('tdc');if(x0)x0.remove()
  const row=(off,lb)=>{const x=day(off),dt=x.d;return `<div class="tdr"><div class="tdd"><b>${lb}</b><span>${dn[dt.getDay()]} ${dt.getDate()}.${dt.getMonth()+1}.</span></div><div class="tdl">`+(x.out.length?x.out.map(o=>{const live=o.st<=now&&o.en>now,ps=o.en<=now;return `<button type="button" class="tdi ${SC[o.s.slot]||o.s.col}${live?' lv':''}${ps?' ps':''}" onclick="goShift('${o.k}',${o.d})"><i class="sl">${o.s.slot}</i><em>${o.tx}</em></button>`}).join(''):`<span class="tdn">${x.known?'Voľno':'Mesiac zatiaľ nie je načítaný'}</span>`)+`</div></div>`};
  const h=row(0,'Dnes')+row(1,'Zajtra');el.hidden=false;el.className='tdc';if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}
  if(!window.TDI)window.TDI=setInterval(renderToday,60000)}
-async function switchDoc(id){const old=DOC_ID;DOC_ID=id;try{const api=await getApi(),L=buildList(await api.months());if(!L.some(m=>m.title))throw new Error('no months');const tm=L.filter(m=>m.title).pop(),D0=(DOC_ID===PLAN_ID?buildPlan:buildMonth)(await api.month(tm.title,tm.dispo||null),tm);if(!D0||!D0.total)throw new Error('format');
+async function switchDoc(id){const old=DOC_ID;DOC_ID=id;try{const api=await getApi(),L=buildList(await api.months());if(!L.some(m=>m.title))throw new Error('no months');const _t0=new Date(),_ti=_t0.getFullYear()*12+_t0.getMonth(),_cd=L.filter(m=>m.title).sort((a,c)=>Math.abs(a.y*12+a.m-_ti)-Math.abs(c.y*12+c.m-_ti));let D0=null,tm=null;for(const c of _cd.slice(0,6)){try{const d=(DOC_ID===PLAN_ID?buildPlan:buildMonth)(await api.month(c.title,c.dispo||null),c);if(d&&d.total){D0=d;tm=c;break}}catch(e){}}if(!D0)throw new Error('format');
   API=api;Object.keys(ALL).forEach(k=>delete ALL[k]);Object.keys(failed).forEach(k=>delete failed[k]);MLIST=L;ALLB=0;nxSig=null;window.NAVT=null;
-  cur=L.some(m=>m.key===todayKey&&m.title)?todayKey:(L.filter(m=>m.title).pop()||L[L.length-1]).key;draw();await ensureMonth(cur);loadAhead(false);loadAll();return true}catch(e){console.log(e);DOC_ID=old;return false}}
+  cur=L.some(m=>m.key===todayKey&&m.title)?todayKey:tm.key;draw();await ensureMonth(cur);loadAhead(false);loadAll();return true}catch(e){console.log(e);DOC_ID=old;return false}}
 function closeDoc(){const s=document.getElementById('dcs');if(!s)return;s.classList.remove('on');document.body.style.overflow='';setTimeout(()=>s.remove(),RM?0:260)}
 function dcMsg(t,ok){const m=document.getElementById('dcm');if(m){m.textContent=t||'';m.className='dcm'+(ok?' ok':'')}}
 async function docLoad(){const v=(document.getElementById('dcin')||{}).value||'',t=v.trim(),m=t.match(/\/d\/([\w-]{20,})/)||t.match(/^([\w-]{20,})$/);
@@ -1198,11 +1216,14 @@ function buildPlan(raw,meta){const V=raw.vals||[],g=(r,c)=>(V[r]&&V[r][c])||'';
   rows.push({d,dn:dnKey,type:weekend?3:1,dispo:[],items})}
  const stats=Object.values(st).map(q=>({...q,h:Math.round(q.h*10)/10})).sort((a,b)=>a.name.localeCompare(b.name,'sk'));
  return{key:meta.key,m:meta.m,y:meta.y,rows,stats,filled,total,people:stats.map(q=>q.name)}}
-async function docPlan(){if(DOC_ID===PLAN_ID){closeDoc();return}dcMsg('Načítavam plánovaciu tabuľku…',true);const ok=await switchDoc(PLAN_ID);if(ok){LS('kal_doc',PLAN_ID);hap(10);closeDoc()}else dcMsg('Plánovaciu tabuľku sa nepodarilo načítať. Skontroluj, či k nej má Google Sheets prístup.')}
+function planAsk(){const w=document.getElementById('dcpw');if(w){w.hidden=false;const i=document.getElementById('dcin');if(i)i.focus()}}
+async function planSet(){const v=((document.getElementById('dcin')||{}).value||'').trim(),m=v.match(/\/d\/([\w-]{20,})/)||v.match(/^([\w-]{20,})$/);if(!m){dcMsg('Neplatný odkaz alebo ID tabuľky.');return}PLAN_REAL=m[1];try{localStorage.setItem('kal_plan',PLAN_REAL)}catch(e){}if(DOC_ID===PLAN_ID)DOC_ID=DOC_DEFAULT;await docPlan()}
+async function planPin(){const n=ja;if(!n)return false;try{await loadVault()}catch(e){}if(!(VAULT&&VAULT.a&&VAULT.a.u&&VAULT.a.u[n]))return false;for(;;){const p=await pinAsk('Zadaj PIN','Odomknutie plánovacej tabuľky');pinFor=n;if(p===null)return false;if(await planUnlock(n,p)){closePin();return true}pinMsg('Nesprávny PIN')}}
+async function docPlan(){if(!PLAN_REAL){dcMsg('');if(await planPin()){await docPlan();return}planAsk();return}if(DOC_ID===PLAN_ID){closeDoc();return}dcMsg('Načítavam plánovaciu tabuľku…',true);const ok=await switchDoc(PLAN_ID);if(ok){LS('kal_doc',PLAN_ID);hap(10);closeDoc()}else dcMsg('Plánovaciu tabuľku sa nepodarilo načítať. Skontroluj, či k nej má Google Sheets prístup.')}
 function openDocSheet(){if(document.getElementById('dcs')||!['Pevný','Benkovská'].includes(ja))return;
  const on=DOC_ID===PLAN_ID,ck='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;color:var(--acc)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
  const s=document.createElement('div');s.id='dcs';s.className='psh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Zdroj dokumentu');
- s.innerHTML=`<div class="pbd" onclick="closeDoc()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3>Zdroj dokumentu</h3><p>Dokumenty sa iba čítajú, nič sa v nich nemení.</p></div><button class="pcl" aria-label="Zavrieť" onclick="closeDoc()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dcm" id="dcm"></div><div class="stg-c"><button type="button" class="stg-r" onclick="docReset()"><span class="stg-x">JOJ rozpis strihači<small>pôvodný dokument</small></span>${on?'':ck}</button><button type="button" class="stg-r" onclick="docPlan()"><span class="stg-x">Plánovacia tabuľka<small>PLANOVANIE_STRIH_AUTOv51_LIGHT</small></span>${on?ck:''}</button></div></div>`;
+ s.innerHTML=`<div class="pbd" onclick="closeDoc()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3>Zdroj dokumentu</h3><p>Dokumenty sa iba čítajú, nič sa v nich nemení.</p></div><button class="pcl" aria-label="Zavrieť" onclick="closeDoc()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dcm" id="dcm"></div><div class="stg-c"><button type="button" class="stg-r" onclick="docReset()"><span class="stg-x">JOJ rozpis strihači<small>pôvodný dokument</small></span>${on?'':ck}</button><button type="button" class="stg-r" onclick="docPlan()"><span class="stg-x">Plánovacia tabuľka<small>PLANOVANIE_STRIH_AUTOv51_LIGHT</small></span>${on?ck:''}</button></div><div id="dcpw" class="dcpw" hidden><input id="dcin" class="dcin" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Odkaz na tabuľku v51_LIGHT"><button type="button" class="stg-r" onclick="planSet()"><span class="stg-x">Načítať plánovaciu tabuľku<small>odkaz sa uloží len v tomto zariadení</small></span></button></div>${PLAN_REAL?'<button type="button" class="stg-r" onclick="planAsk()"><span class="stg-x">Zmeniť odkaz na plánovaciu tabuľku</span></button>':''}</div>`;
  document.body.appendChild(s);document.body.style.overflow='hidden';requestAnimationFrame(()=>s.classList.add('on'));s.addEventListener('keydown',e=>{if(e.key==='Escape')closeDoc()})}
 function setReset(){if(!window.RSC){window.RSC=1;renderSet();setTimeout(()=>{if(window.RSC){window.RSC=0;renderSet()}},4000);return}
  window.RSC=0;Object.keys(SET).forEach(k=>delete SET[k]);Object.assign(SET,SET0);window.EXM=undefined;setSave();hap(12);
@@ -1215,7 +1236,7 @@ function renderSet(){const s=document.getElementById('ssh');if(!s)return;const b
  const tg=on=>`<span class="stg-t${on?' on':''}"></span>`;
  let h='';
  if(ja){h+=`<div class="stg-h">Účet</div><div class="stg-c"><div class="stg-r stg-me"><span class="stg-av">${ja.charAt(0)}</span><span class="stg-x"><b>${(VOC[ja]?VOC[ja]+' ':'')+ja}</b></span></div>`+((ja in PINS)?`<button type="button" class="stg-r" onclick="setAct('pin')"><span class="stg-x">Zmeniť PIN</span>${chv}</button>`+(getOv(ja)?`<button type="button" class="stg-r" onclick="setAct('prs')"><span class="stg-x">Resetovať PIN na pôvodný</span>${chv}</button>`:''):'')+`<button type="button" class="stg-r bad" onclick="setAct('out')"><span class="stg-x">Odhlásiť sa</span></button></div>`;
- if(canDetail())h+=`<div class="stg-h">Admin panel</div><div class="stg-c"><button type="button" class="stg-r" onclick="setAct('det')"><span class="stg-x">Detail mesiaca</span>${chv}</button><button type="button" class="stg-r" onclick="setAct('doc')"><span class="stg-x">Zdroj dokumentu${DOC_ID===DOC_DEFAULT?'':'<small style="color:var(--acc)">Plánovacia tabuľka</small>'}</span>${chv}</button></div>`}
+ if(canDetail())h+=`<div class="stg-h">Admin panel</div><div class="stg-c"><button type="button" class="stg-r" onclick="setAct('det')"><span class="stg-x">Detail mesiaca</span>${chv}</button><button type="button" class="stg-r" onclick="setAct('doc')"><span class="stg-x">Zdroj dokumentu${DOC_ID===DOC_DEFAULT?'':'<small style="color:var(--acc)">Plánovacia tabuľka</small>'}</span>${chv}</button><button type="button" class="stg-r" onclick="cmpToggle()"><span class="stg-x">Porovnávať s plánom</span>${tg(SET.cmp)}</button></div>`}
  if(ja||navigator.vibrate)h+=`<div class="stg-h">Zobrazenie a odozva</div><div class="stg-c">`+(ja?`<button type="button" class="stg-r" onclick="setOpt('dim',SET.dim?0:1)"><span class="stg-x">Zvýrazňovať moje služby</span>${tg(!!SET.dim)}</button>`:'')+(navigator.vibrate?`<button type="button" class="stg-r" onclick="setOpt('hap',SET.hap?0:1)"><span class="stg-x">Vibrácie</span>${tg(!!SET.hap)}</button>`:'')+`</div>`;
  if(ja)h+=`<div class="stg-h">Export</div><div class="stg-c"><div class="stg-r exr"><span class="stg-x">Mesiac</span><span class="exs"><button type="button" aria-label="Predošlý mesiac" ${exls.indexOf(exk)>0?`onclick="setExm('${exls[exls.indexOf(exk)-1]}')"`:'disabled'}>‹</button><b>${exl}</b><button type="button" aria-label="Ďalší mesiac" ${exls.indexOf(exk)<exls.length-1?`onclick="setExm('${exls[exls.indexOf(exk)+1]}')"`:'disabled'}>›</button></span></div><div class="stg-r stg-col"><span class="stg-x"><b style="font-weight:500">Farba služieb v kalendári</b></span><div class="stg-d">${Object.keys(ICOL).map(k=>`<button type="button" class="stg-dot${SET.col===k?' on':''}" style="background:${k==='slot'?SLOTGRAD:ICOL[k][0]}" aria-label="${ICOL[k][1]}" onclick="setOpt('col','${k}')"></button>`).join('')}</div></div>`+
   `<button type="button" class="stg-r" onclick="setOpt('al',SET.al?0:60)"><span class="stg-x">Upozornenie pred službou</span>${tg(!!SET.al)}</button>`+
@@ -1583,7 +1604,7 @@ function renderDays(D,VR,mode){if(SET.view==='cal'&&ja){if(MC.k!==D.key)MC={k:D.
    return `<div class="${cls}" data-n="${f?'':s.n}"><small><span>${s.slot}</span><span>${s.h} h</span></small><div class="n">${f?'voľná služba':s.n}</div><div class="tm">${s.t}</div>${tlBar(s.t)}</div>`}).join('')}</div>${deskBox(D.key,r.d)}</div>`}).join('');deskEnsure(D.key);
  if(window.MIO)window.MIO.disconnect();if('IntersectionObserver' in window&&!RM){dc.classList.add('ioa');const io=window.MIO=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const dy=e.target;io.unobserve(dy);dy.classList.add('in');dy.querySelectorAll('.s').forEach((s,j)=>{if(s.animate)s.animate([{transform:'translateY(6px) scale(.92)',offset:0},{transform:'scale(1.035)',offset:.55},{transform:'scale(.99)',offset:.8},{transform:'none',offset:1}],{duration:260,delay:j*25,easing:'ease-out',fill:'backwards'})})})},{threshold:.12});dc.querySelectorAll('.day').forEach(d=>io.observe(d))}}
 const ADMINS=['Pevný','Benkovská'];const canDetail=()=>ADMINS.includes(ja);
-function renderHero(D){if(!D||!D.rows)return;const free=D.total-D.filled,pct=Math.round(100*D.filled/D.total),cd=!!ja,sig=cur+'|'+D.filled+'|'+D.total+'|'+cd;
+function renderHero(D){if(!D||!D.rows)return;const free=D.total-D.filled,pct=Math.round(100*D.filled/D.total),cd=!!ja,sig=cur+'|'+D.filled+'|'+D.total+'|'+cd+'|'+(typeof SET!=='undefined'?SET.cmp:0);
  if(sig===heroSig)return;heroSig=sig;const hr=$('hero');hr.classList.add('h2');
  hr.innerHTML=`<div class="hq"><div class="rg"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="t" cx="28" cy="28" r="23"/><circle class="v" cx="28" cy="28" r="23" pathLength="100" style="stroke-dasharray:${RM?pct:0} 100" data-p="${pct}"/></svg><b><u class="cu" data-to="${pct}">${RM?pct:0}</u><i>%</i></b></div><div class="hl2"><b><u class="cu" data-to="${D.filled}">${RM?D.filled:0}</u><em>/${D.total}</em></b><span>vyplnených služieb</span></div><button class="hf2${free?' on':''}" type="button" onclick="goFree()" aria-label="Preskočiť na najbližšiu voľnú službu">${free?'<i class="fd"></i>':''}<b class="cu" data-to="${free}">${RM?free:0}</b><span>voľných</span></button></div>`;
  hr.querySelectorAll('.cu').forEach(countUp);growBars(hr);const rv=hr.querySelector('.rg .v');if(rv)requestAnimationFrame(()=>requestAnimationFrame(()=>{rv.style.strokeDasharray=rv.dataset.p+' 100'}))}
@@ -1624,7 +1645,7 @@ function draw(){const D=ALL[cur];updHead();
  ['touchstart','wheel','keydown','mousedown'].forEach(ev=>addEventListener(ev,e=>{if(e.target&&e.target.closest&&e.target.closest('#snv'))return;window.NAVT=null},{passive:true}));
  w.hidden=true})();
 // ---- Rozpis služieb: spracovanie dokumentu „JOJ rozpis strihači“ (len čítanie) ----
-const DOC_DEFAULT='18vSFONDnf_6IJ5xU9MeB7DwwNJEu0Krz0Paoi1sGjiA';const PLAN_ID='-';let DOC_ID=DOC_DEFAULT;
+const DOC_DEFAULT='18vSFONDnf_6IJ5xU9MeB7DwwNJEu0Krz0Paoi1sGjiA';const PLAN_ID='-';const PLAN_TABS=[['DECEMBER 2026',1878483649],['JANUÁR 2027⭐',600109664]];let PLAN_REAL=(()=>{try{return localStorage.getItem('kal_plan')||''}catch(e){return ''}})();let DOC_ID=DOC_DEFAULT;
 const PEOPLE_CANON=['Bagin','Benkovská','Čeliga','Farský','Hanulík','Jurkovičová','Kamoďa','Kimličková','Kubinec','Kuzma','Pevný','Prachár','Sliusar','Sobota','Božík','Škultéty','Macháň'];
 const MONTH_KEYS=['januar','februar','marec','april','maj','jun','jul','august','september','oktober','november','december'];
 const MONTH_NOM=['Január','Február','Marec','Apríl','Máj','Jún','Júl','August','September','Október','November','December'];
@@ -1656,8 +1677,8 @@ function monthIdx(w){let i=MONTH_KEYS.indexOf(w);if(i>=0)return i;
 function parseMonthTitle(title){const t=fold(title).replace(/[^a-z0-9]+/g,' ').trim();
  if(/(^| )(old|vzor|dispo\w*|kalk\w*|harok\d*|kopia)( |$)/.test(t))return null;
  let m=t.match(/(?:^| )([a-z]{3,10}) ?(20\d\d)(?= |$)/),w,y;
- if(m){w=m[1];y=+m[2]}else{m=t.match(/(?:^| )(20\d\d) ?([a-z]{3,10})(?= |$)/);if(!m)return null;w=m[2];y=+m[1]}
- const mi=monthIdx(w);if(mi<0)return null;return{key:y+'-'+String(mi+1).padStart(2,'0'),m:mi,y}}
+ if(m){w=m[1];y=+m[2]}else{m=t.match(/(?:^| )(20\d\d) ?([a-z]{3,10})(?= |$)/);if(m){w=m[2];y=+m[1]}else{m=t.match(/(?:^| )([a-z]{3,10}) ?(\d{2})(?= |$)/);if(m){w=m[1];y=2000+ +m[2]}else{m=t.match(/(?:^| )(0?[1-9]|1[0-2]) ?(20\d\d|\d{2})(?= |$)/);if(!m)return null;w='#'+(+m[1]-1);y=m[2].length===2?2000+ +m[2]:+m[2]}}}
+ const mi=w[0]==='#'?+w.slice(1):monthIdx(w);if(mi<0)return null;return{key:y+'-'+String(mi+1).padStart(2,'0'),m:mi,y}}
 function parseDispoTitle(title){const f=fold(title);const m=f.match(/dispo[a-z]*\s*0?(\d{1,2})\s*[\/.\-]\s*(\d{4})/);if(!m||/(^|[^a-z])old([^a-z]|$)/.test(f))return null;return(+m[2])+'-'+String(+m[1]).padStart(2,'0')}
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
 function isHoliday(y,m,d){const fx=['1-1','1-6','5-1','5-8','7-5','8-29','9-1','9-15','11-1','11-17','12-24','12-25','12-26'];if(fx.includes((m+1)+'-'+d))return true;
@@ -1755,12 +1776,12 @@ const GVS=(()=>{
   for(const v of [title,title+' ',' '+title,title.replace(/Ó/g,'O'),title.replace(/Ó/g,'O')+' ']){try{const V=await grid(doc,{sheet:v},range);if(!isD||okDispo(V))return V}catch(e){last=e}}
   throw last||new Error('hárok sa nenašiel')}
  return{grid,vals,find,okMonth,okDispo,guess,addSheets:o=>{Object.assign(SHEETS,o||{})},more:(doc,l)=>{const a=(SHEETS[doc]=SHEETS[doc]||[]),s=new Set(a.map(x=>String(x[1])));(l||[]).forEach(x=>{if(x&&x[0]&&x[1]&&!s.has(String(x[1]))){a.push([String(x[0]),Number(x[1])]);s.add(String(x[1]))}})},
-  titles:doc=>all(doc).map(x=>x[0]).concat(guess(doc,false).map(x=>x[0]))}})();
+  titles:doc=>all(doc).map(x=>x[0]).concat(guess(doc,false).map(x=>x[0])),names:doc=>all(doc).map(x=>x[0])}})();
 const STANDALONE=(()=>{
- const need=()=>{if(DOC_ID!==DOC_DEFAULT)throw new Error('Iný dokument sa v tejto verzii nedá načítať')};
- return{months:async()=>{need();const t=GVS.titles(DOC_DEFAULT).filter(x=>x!=='Strihači');
+ const need=()=>{if((window._ov||DOC_ID)!==DOC_DEFAULT)throw new Error('Iný dokument sa v tejto verzii nedá načítať')};
+ return{months:async()=>{if((window._ov||DOC_ID)===PLAN_ID){if(!PLAN_REAL)throw new Error('plan');try{const _r=await fetch('plan-sheets.json',{cache:'no-store'});if(_r.ok){const _o=await _r.json();if(_o&&Array.isArray(_o.sheets))GVS.more(PLAN_REAL,_o.sheets)}}catch(e){}GVS.more(PLAN_REAL,PLAN_TABS);return Array.from(new Set(GVS.names(PLAN_REAL).concat(GVS.guess(PLAN_REAL,false).map(x=>x[0])))).filter(x=>parseMonthTitle(x))}need();const t=GVS.titles(DOC_DEFAULT).filter(x=>x!=='Strihači');
    const g=GVS.guess(DOC_DEFAULT,true).map(x=>x[0]);return Array.from(new Set(t.concat(g)))},
-  month:async(t,d)=>{need();const vals=await GVS.vals(DOC_DEFAULT,t,'A1:I40');
+  month:async(t,d)=>{if((window._ov||DOC_ID)===PLAN_ID){if(!PLAN_REAL)throw new Error('plan');{const V=await GVS.vals(PLAN_REAL,t,'A1:AB45');if(!GVS.find(PLAN_REAL,t)&&!GVS.okMonth(V,t))throw new Error('hárok sa nenašiel');return{vals:V,bg:[],dispo:null}}}need();const vals=await GVS.vals(DOC_DEFAULT,t,'A1:I40');
    if(!GVS.find(DOC_DEFAULT,t)&&!GVS.okMonth(vals,t))throw new Error('hárok sa nenašiel');
    let dispo=null;if(d){try{dispo=await GVS.vals(DOC_DEFAULT,d,'A1:Z40')}catch(e){dispo=null}}
    return{vals,bg:null,dispo}}}})();
@@ -1779,7 +1800,7 @@ let LDG=0;function updLd(){if(document.getElementById('ssh'))renderSet()}
 async function ensureMonth(k,quiet){const x=MLIST.find(m=>m.key===k);if(!API||!x||!x.title||(ALL[k]&&ALL[k].live))return;
  if(!quiet){LDG++;updLd()}
  let same0=false;try{const raw=await Promise.race([API.month(x.title,x.dispo||null),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),30000))]);const D=(DOC_ID===PLAN_ID?buildPlan:buildMonth)(raw,x);D.live=true;same0=!!(ALL[k]&&!failed[k]&&JSON.stringify(ALL[k].rows)===JSON.stringify(D.rows));ALL[k]=D;try{chkChg(k,D);cacheSave()}catch(e){}delete failed[k];LAST=Date.now();
-  if(!quiet){const t=new Date().toLocaleTimeString('sk-SK',{hour:'2-digit',minute:'2-digit'});$('src').textContent='Údaje načítané z tabuľky JOJ rozpis strihači v čase '+t;$('src').className='src ok'}}
+  if(!quiet){const t=new Date().toLocaleTimeString('sk-SK',{hour:'2-digit',minute:'2-digit'});$('src').textContent='Údaje načítané z tabuľky '+(DOC_ID===PLAN_ID?'PLANOVANIE_STRIH_AUTOv51_LIGHT':'JOJ rozpis strihači')+' v čase '+t;$('src').className='src ok'}}
  catch(e){console.log(e);if(quiet)return;if(!ALL[k])failed[k]=1;$('src').textContent='Údaje sa nepodarilo načítať';$('src').className='src err'}
  if(!quiet){LDG=Math.max(0,LDG-1);updLd()}
  if(cur===k){if(!same0)draw()}else renderNext()}
@@ -1868,4 +1889,47 @@ function installApp(){if(dip){const d=dip;dip=null;d.prompt();d.userChoice.catch
  document.body.appendChild(s);document.body.style.overflow='hidden';requestAnimationFrame(()=>s.classList.add('on'));s.addEventListener('keydown',e=>{if(e.key==='Escape')closeInst()})}
 updInst();
 if(typeof STANDALONE!=='undefined'&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
-(function(){document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('.sa');if(s&&!s.disabled){window._md=s.classList.contains('pv')?-1:1;window._ck=Date.now();window._sa=[s.classList.contains('pv')?'pv':'nx',Date.now()];return}var b=e.target.closest&&e.target.closest('#prev,#next');if(!b||b.disabled)return;var r=b.getBoundingClientRect(),l=b.id==='prev';window._md=l?-1:1;window._ck=Date.now();b.style.setProperty('--rx',(e.clientX-r.left||r.width/2)+'px');b.style.setProperty('--ry',(e.clientY-r.top||r.height/2)+'px');b.classList.remove('gl','gr');void b.offsetWidth;b.classList.add(l?'gl':'gr');clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('gl','gr')},600)},true);var _o=window.step;if(typeof _o==='function'){window.step=function(n){if(Date.now()-(window._ck||0)>500){var l=n<0;window._md=l?-1:1;window._sa=[l?'pv':'nx',Date.now()];var bb=document.getElementById(l?'prev':'next');if(bb&&!bb.disabled){bb.classList.remove('gl','gr');void bb.offsetWidth;bb.classList.add(l?'gl':'gr');setTimeout(function(){bb.classList.remove('gl','gr')},600)}}return _o.apply(this,arguments)}};var nx=document.getElementById('nxs');if(nx&&window.MutationObserver){new MutationObserver(function(){if(window._sa&&Date.now()-window._sa[1]<900){var q=nx.querySelector('.sa.'+window._sa[0]);if(q){var l=window._sa[0]==='pv';window._sa=null;q.classList.add(l?'gl':'gr');setTimeout(function(){q.classList.remove('gl','gr')},600)}}var c=nx.querySelector('.cm');if(!c)return;var t=c.textContent;if(window._lm!==undefined&&window._lm!==t&&!matchMedia('(prefers-reduced-motion:reduce)').matches){c.style.setProperty('--dx',(window._md||0)*16+'px');c.classList.add('tt2')}window._lm=t}).observe(nx,{childList:true,subtree:true})}})();</script></html>
+(function(){document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('.sa');if(s&&!s.disabled){window._md=s.classList.contains('pv')?-1:1;window._ck=Date.now();window._sa=[s.classList.contains('pv')?'pv':'nx',Date.now()];return}var b=e.target.closest&&e.target.closest('#prev,#next');if(!b||b.disabled)return;var r=b.getBoundingClientRect(),l=b.id==='prev';window._md=l?-1:1;window._ck=Date.now();b.style.setProperty('--rx',(e.clientX-r.left||r.width/2)+'px');b.style.setProperty('--ry',(e.clientY-r.top||r.height/2)+'px');b.classList.remove('gl','gr');void b.offsetWidth;b.classList.add(l?'gl':'gr');clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('gl','gr')},600)},true);var _o=window.step;if(typeof _o==='function'){window.step=function(n){if(Date.now()-(window._ck||0)>500){var l=n<0;window._md=l?-1:1;window._sa=[l?'pv':'nx',Date.now()];var bb=document.getElementById(l?'prev':'next');if(bb&&!bb.disabled){bb.classList.remove('gl','gr');void bb.offsetWidth;bb.classList.add(l?'gl':'gr');setTimeout(function(){bb.classList.remove('gl','gr')},600)}}return _o.apply(this,arguments)}};var nx=document.getElementById('nxs');if(nx&&window.MutationObserver){new MutationObserver(function(){if(window._sa&&Date.now()-window._sa[1]<900){var q=nx.querySelector('.sa.'+window._sa[0]);if(q){var l=window._sa[0]==='pv';window._sa=null;q.classList.add(l?'gl':'gr');setTimeout(function(){q.classList.remove('gl','gr')},600)}}var c=nx.querySelector('.cm');if(!c)return;var t=c.textContent;if(window._lm!==undefined&&window._lm!==t&&!matchMedia('(prefers-reduced-motion:reduce)').matches){c.style.setProperty('--dx',(window._md||0)*16+'px');c.classList.add('tt2')}window._lm=t}).observe(nx,{childList:true,subtree:true})}})();
+const CMP={};let _cmpBusy=0;
+const CMPN=['Plánovacia','JOJ rozpis'];
+async function cmpFetch(key){
+ const other=DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID,ck=other+'|'+key;if(CMP[ck])return CMP[ck];
+ if(other===PLAN_ID&&!PLAN_REAL)throw new Error('plan');
+ window._ov=other;const pm=STANDALONE.months();window._ov=null;
+ const L=buildList((await pm).filter(x=>parseMonthTitle(x))),x=L.find(m=>m.key===key&&m.title);if(!x)throw new Error('mesiac');
+ window._ov=other;const pr=STANDALONE.month(x.title,null);window._ov=null;
+ const D=(other===PLAN_ID?buildPlan:buildMonth)(await pr,x);return CMP[ck]=D}
+function cmpDiff(D,O){const P=DOC_ID===PLAN_ID?D:O,S=DOC_ID===PLAN_ID?O:D,out=[];
+ P.rows.forEach(a=>{const b=S.rows.find(r=>r.d===a.d);if(!b)return;const l=[];
+  a.items.forEach(it=>{const jt=b.items.find(z=>z.slot===it.slot);if(!jt)return;const x=it.off?'':(it.n||''),y=jt.off?'':(jt.n||'');if(x!==y)l.push({slot:it.slot,p:x,s:y})});
+  if(l.length)out.push({d:a.d,dn:a.dn,l})});return out}
+async function cmpToggle(){SET.cmp=SET.cmp?0:1;setSave();hap(10);renderSet();if(SET.cmp)cmpRun();else cmpPaint()}
+async function cmpRun(){if(!SET.cmp||!canDetail()||_cmpBusy)return;const key=cur,D=ALL[key];if(!D||!D.rows)return;
+ const ck=(DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID)+'|'+key;if(CMP[ck]){cmpPaint();return}
+ _cmpBusy=1;cmpPaint('Porovnávam…');
+ try{await cmpFetch(key)}catch(e){CMP[ck]=null;_cmpBusy=0;cmpPaint(e&&e.message==='plan'?'Plánovacia tabuľka nie je odomknutá. Otvor ju raz v Zdroji dokumentu.':'Druhú tabuľku sa nepodarilo načítať.');return}
+ _cmpBusy=0;cmpPaint()}
+function cmpPaint(msg){const D=ALL[cur];
+ document.querySelectorAll('.day.cmpd').forEach(e=>{e.classList.remove('cmpd');const c=e.querySelector('.cmpx');if(c)c.remove()});
+ const ob=document.getElementById('cmpb');if(ob)ob.remove();
+ const hq=document.querySelector('#hero .hq');let b=document.getElementById('cmpc');
+ if(!SET.cmp||!canDetail()||!D||!D.rows){if(b)b.remove();if(hq)hq.classList.remove('hc4');return}
+ if(!hq)return;
+ if(!b){b=document.createElement('button');b.type='button';b.id='cmpc';b.className='hf2 hcm';b.onclick=()=>cmpOpen();b.setAttribute('aria-label','Rozdiely medzi tabuľkami');hq.appendChild(b)}
+ hq.classList.add('hc4');
+ const O=CMP[(DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID)+'|'+cur];
+ if(!O){b.className='hf2 hcm';b.title=msg||'';b.innerHTML=`<b>${msg?'!':'…'}</b><span>${msg?'chyba':'rozdiely'}</span>`;if(!msg&&!_cmpBusy)cmpRun();return}
+ const df=cmpDiff(D,O),nd=df.length;
+ b.className='hf2 hcm '+(nd?'on dif':'ok');b.title='';
+ b.innerHTML=nd?`<i class="fd"></i><b>${nd}</b><span>${nd===1?'rozdiel':nd<5?'rozdiely':'rozdielov'}</span>`:`<b>✓</b><span>zhoda</span>`;
+ df.forEach(x=>{const e=document.getElementById('d-'+x.d);if(e){e.classList.add('cmpd');const t=e.querySelector('.top');if(t&&!t.querySelector('.cmpx')){const c=document.createElement('button');c.type='button';c.className='cmpx';c.setAttribute('aria-label','Rozdiely v tento deň');c.onclick=ev=>{ev.stopPropagation();cmpOpen(x.d)};c.textContent='≠ '+x.l.length;t.appendChild(c)}}})}
+function cmpClose(){const s=document.getElementById('cps');if(!s)return;s.classList.remove('on');document.body.style.overflow='';setTimeout(()=>s.remove(),RM?0:260)}
+function cmpOpen(only){const D=ALL[cur],O=CMP[(DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID)+'|'+cur];if(!D||!O||document.getElementById('cps'))return;let df=cmpDiff(D,O);if(only)df=df.filter(x=>x.d===only);if(!df.length)return;
+ const DN={po:'Po',ut:'Ut',st:'St','št':'Št',pi:'Pi',so:'So',ne:'Ne'},mm=D.m+1;
+ const s=document.createElement('div');s.id='cps';s.className='psh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Rozdiely tabuliek');
+ s.innerHTML=`<div class="pbd" onclick="cmpClose()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3>Rozdiely tabuliek</h3><p>${only?df[0].d+'. '+MONTH_NOM[D.m].toLowerCase()+' '+D.y:MONTH_NOM[D.m]+' '+D.y} · ${CMPN[0]} ↔ ${CMPN[1]}</p></div><button class="pcl" aria-label="Zavrieť" onclick="cmpClose()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cpl">`+
+ df.map(x=>`<div class="cpd"><button type="button" class="cph" onclick="cmpGo(${x.d})"><b>${x.d}.${mm}.</b><span>${DN[x.dn]||x.dn}</span></button>`+x.l.map(z=>`<div class="cpr"><em>${z.slot}</em><span class="${z.p?'':'e'}">${z.p||'voľná'}</span><i>→</i><span class="${z.s?'':'e'}">${z.s||'voľná'}</span></div>`).join('')+`</div>`).join('')+`</div><div class="cpf"><span>${CMPN[0]}</span><i></i><span>${CMPN[1]}</span></div></div>`;
+ document.body.appendChild(s);document.body.style.overflow='hidden';requestAnimationFrame(()=>s.classList.add('on'));s.addEventListener('keydown',e=>{if(e.key==='Escape')cmpClose()})}
+function cmpGo(d){cmpClose();setTimeout(()=>{const e=document.getElementById('d-'+d);if(e)e.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},RM?0:280)}
+{const _rd=renderDays;renderDays=function(){const r=_rd.apply(this,arguments);try{cmpPaint()}catch(e){}return r};const _rh=renderHero;renderHero=function(){const r=_rh.apply(this,arguments);try{cmpPaint()}catch(e){}return r}}
+</script></html>
