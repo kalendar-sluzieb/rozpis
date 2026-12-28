@@ -1001,7 +1001,7 @@ html body .day .dots{display:flex;flex-direction:column;align-items:flex-end;gap
 </div>
 <script>
 const ALL={};
-const VERSION='0.8.244';setTimeout(()=>{document.getElementById('ver').textContent='verzia '+VERSION});const SC={'RN/TS':'b','SP1':'g','SP2':'g','SP3':'g','SP/RN':'p','TS/SP/RN':'p','24R #1':'rd','24R #2':'rd','24S':'rd','24P':'rd'};const DAYFULL={pi:'piatok',so:'sobota',ne:'nedeľa',po:'pondelok',ut:'utorok',st:'streda','št':'štvrtok'};let cur=null,who=null;const CC={b:'var(--b)',g:'var(--g)',y:'var(--y)',p:'var(--p)',w:'var(--w)',o:'var(--o)',r:'var(--r)'};
+const VERSION='0.8.245';setTimeout(()=>{document.getElementById('ver').textContent='verzia '+VERSION});const SC={'RN/TS':'b','SP1':'g','SP2':'g','SP3':'g','SP/RN':'p','TS/SP/RN':'p','24R #1':'rd','24R #2':'rd','24S':'rd','24P':'rd'};const DAYFULL={pi:'piatok',so:'sobota',ne:'nedeľa',po:'pondelok',ut:'utorok',st:'streda','št':'štvrtok'};let cur=null,who=null;const CC={b:'var(--b)',g:'var(--g)',y:'var(--y)',p:'var(--p)',w:'var(--w)',o:'var(--o)',r:'var(--r)'};
 const $=id=>document.getElementById(id);
 const LOADER='<div class="ldr" role="status" aria-label="Načítava sa"><div class="lb"><i></i><i></i><i></i><i></i><i></i></div></div>';
 const SAD_SVG='<svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="24"/><path d="M23 26v3M41 26v3"/><path d="M23 44c3-5 15-5 18 0"/></svg>';
@@ -1990,7 +1990,7 @@ function cmpOpen(only){const D=ALL[cur],O=CMP[(DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN
 function cmpGo(d){cmpClose();setTimeout(()=>{const e=document.getElementById('d-'+d);if(e)e.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},RM?0:280)}
 {const _rf=refresh;refresh=function(f){const r=_rf.apply(this,arguments);try{cmpRefresh(f)}catch(e){}return r};const _rd=renderDays;renderDays=function(){const r=_rd.apply(this,arguments);try{cmpPaint()}catch(e){}return r};const _rh=renderHero;renderHero=function(){const r=_rh.apply(this,arguments);try{cmpPaint()}catch(e){}return r}}
 
-;(()=>{const BUILD='20261228T165054';let busy=0,last=0;
+;(()=>{const BUILD='20261228T175858';let busy=0,last=0;
 async function chk(){if(busy||BUILD.indexOf('__')===0)return;const n=Date.now();if(n-last<20000)return;last=n;busy=1;
  try{const r=await fetch('index.html?v='+n,{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/BUILD='([0-9T]+)'/);
   if(m&&m[1]!==BUILD){let c=0;try{c=+sessionStorage.getItem('kal_rl')||0}catch(e){}
