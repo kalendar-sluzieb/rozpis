@@ -69,8 +69,9 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Dispozície:** guličky pri dni, vždy v dvoch riadkoch, zarovnané doprava, `ceil(n/2)` v prvom.
   Po ťuknutí `dpOpen(d)` ukáže, kto čo zadal. Číta `GVS.dispo` (gviz inak zahadzuje farebné štvorčeky v číselných stĺpcoch). Farby služieb sú čitateľné od januára 2027, predtým boli len podfarbením buniek.
 - **Export:** kalendár (ICS), text do schránky, obrázok.
-- **Admin panel:** Detail mesiaca, Dispozície (celomesačná tabuľka v tvare hárka, `dt*` funkcie, vždy z hlavného dokumentu), Zdroj dokumentu, Porovnávať s plánom (`cmp*` funkcie, `CMP`, `CMPT`, `CMPK`).
-- **Nastavenia, poradie:** Účet → Admin panel → Aplikácia (moje služby, vibrácie, animácie, plocha) → Export → Zdroje údajov → verzia.
+- **Tabuľka dispozícií:** Nastavenia → Rozpis, pre všetkých prihlásených. Celý mesiac v tvare hárka, vždy z hlavného dokumentu, mesiace šípkami aj potiahnutím (`dt*` funkcie).
+- **Admin panel:** Detail mesiaca, Zdroj dokumentu, Porovnávať s plánom (`cmp*` funkcie, `CMP`, `CMPT`, `CMPK`).
+- **Nastavenia, poradie:** Účet → Rozpis (dispozície) → Admin panel → Aplikácia (moje služby, vibrácie, animácie, plocha) → Export → Zdroje údajov → verzia.
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
