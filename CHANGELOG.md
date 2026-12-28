@@ -2,6 +2,12 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.252 – 29. 12. 2026
+- Nové prihlasovanie: po ťuknutí na meno sa v tom istom okne plynule otvorí zadanie PIN-u a správny PIN potvrdí zelená fajka.
+- Koleso mien sa pomaly otáča, farby idú dookola ako dúha a mená sa prispôsobia veľkosti displeja.
+- Kratší text pri výbere mena.
+- Oprava: odkaz Obnoviť pôvodný PIN sa ukáže len tomu, kto si PIN na danom zariadení zmenil.
+
 ## 0.8.251 – 28. 12. 2026
 - Tabuľka dispozícií má dole riadok Služby so súčtom zadaných služieb pre každého človeka.
 - Oprava: dve služby zadané v jednom políčku sa zobrazia správne. Políčko aj gulička sa rozdelia na dve farby a v karte dňa je človek pri oboch službách.
