@@ -2,6 +2,11 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.251 – 28. 12. 2026
+- Tabuľka dispozícií má dole riadok Služby so súčtom zadaných služieb pre každého človeka.
+- Oprava: dve služby zadané v jednom políčku sa zobrazia správne. Políčko aj gulička sa rozdelia na dve farby a v karte dňa je človek pri oboch službách.
+- Nastavenia: Zobraziť dispozície je tlačidlo v rovnakom štýle ako export.
+
 ## 0.8.250 – 28. 12. 2026
 - Nové: ťuknutím na počet služieb, krátkych, víkendov alebo služieb na 24ke v hlavičke rozpis skáče po týchto službách v zobrazenom mesiaci, od prvej po poslednú a znova dokola.
 - V mini kalendári sa namiesto skoku vyberie daný deň.
