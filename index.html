@@ -1028,12 +1028,16 @@ async function wrapSlot(raw,pin,n){const salt=crypto.getRandomValues(new Uint8Ar
 const slotKey=n=>'kal_pw_'+String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,'');
 function getOv(n){try{return JSON.parse(LS(slotKey(n))||'null')}catch(e){return null}}
 // platí PIN zmenený na tomto zariadení aj pôvodný PIN
-async function planUnlock(n,pin){try{const a=VAULT&&VAULT.a;if(!a||!a.u||!a.u[n])return;const k=await unwrapSlot(a.u[n],pin,n),key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']),C=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(a.d.i),additionalData:TE.encode('plan')},key,u8(a.d.c))));if(C&&C.p){PLAN_REAL=C.p;try{localStorage.setItem('kal_plan',C.p)}catch(e){}return true}}catch(e){}return false}
+const paKey=n=>'kal_pa_'+slotKey(n).slice(7);
+function getPa(n){try{return JSON.parse(LS(paKey(n))||'null')}catch(e){return null}}
+async function planKey(n,pin){const a=VAULT&&VAULT.a;if(!a||!a.u||!a.u[n])return null;for(const sl of [a.u[n],getPa(n)].filter(Boolean)){try{return await unwrapSlot(sl,pin,n)}catch(e){}}return null}
+async function planUnlock(n,pin){try{const a=VAULT&&VAULT.a;if(!a||!a.u||!a.u[n])return;const k=await planKey(n,pin);if(!k)return false;const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']),C=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(a.d.i),additionalData:TE.encode('plan')},key,u8(a.d.c))));if(C&&C.p){PLAN_REAL=C.p;try{localStorage.setItem('kal_plan',C.p)}catch(e){}return true}}catch(e){}return false}
 async function unlockRaw(n,pin){const cands=[getOv(n),VAULT.u[n]].filter(Boolean);
  for(const sl of cands){try{const _r=await unwrapSlot(sl,pin,n);planUnlock(n,pin);return _r}catch(e){if(e&&e.message==='nosubtle')throw e}}throw new Error('bad')}
 async function openData(raw){const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(VAULT.d.i),additionalData:TE.encode('data')},key,u8(VAULT.d.c))))}
-function cfgApply(C){DOC2=C.d||'';Object.assign(VOC,C.v||{});GVS.addSheets(C.s)}
+var PLAN_V='';
+function cfgApply(C){PLAN_V=C.p||'';if(PLAN_V&&ADMINS.includes(ja)&&!PLAN_REAL)PLAN_REAL=PLAN_V;DOC2=C.d||'';Object.assign(VOC,C.v||{});GVS.addSheets(C.s)}
 async function vaultOpen(raw,cached){cfgApply(await openData(raw));KEY=raw;if(!cached)LS('kal_vk',b64(raw));
  // 24ka sa načíta až po odomknutí
  DKS={};DKTI=null;DKTEAM=null;try{deskEnsure(cur)}catch(e){}}
@@ -1090,13 +1094,13 @@ async function changePin(){const n=ja;if(!n||!(n in PINS))return;
    if(weakPin(a)||a===cur){pinShake();pinMsg(a===cur?'Nový PIN musí byť iný.':'Príliš jednoduchý PIN, skús iný.');continue}
    const b=await pinAsk('Zopakuj nový PIN','Pre kontrolu');if(b===null)return;
    if(a!==b){pinShake();pinMsg('PIN sa nezhoduje, začni znova.');continue}
-   try{LS(slotKey(n),JSON.stringify(await wrapSlot(raw,a,n)))}catch(e){pinShake();pinMsg('PIN sa nepodarilo uložiť.');continue}
+   try{LS(slotKey(n),JSON.stringify(await wrapSlot(raw,a,n)));try{const k2=await planKey(n,cur);if(k2)LS(paKey(n),JSON.stringify(await wrapSlot(k2,a,n)))}catch(_){}}catch(e){pinShake();pinMsg('PIN sa nepodarilo uložiť.');continue}
    pinMsg('PIN bol zmenený na tomto zariadení',true);setTimeout(closePin,1100);return}}}
 async function resetPin(){const n=ja;if(!n||!getOv(n))return;
  for(;;){const cur=await pinAsk('Reset PIN','Zadaj terajší PIN');if(cur===null)return;
   const lk=lockLeft();if(lk){pinMsg('Príliš veľa pokusov. Skús znova o '+lk+' s.');pinShake();continue}
   try{await unlockRaw(n,cur)}catch(e){if(e&&e.message==='nosubtle'){pinMsg('PIN vyžaduje zabezpečené pripojenie (https).');return}failPin();pinShake();pinMsg('Nesprávny PIN');continue}okPin();
-  LS(slotKey(n),'');pinMsg('PIN je znova pôvodný',true);setTimeout(closePin,1100);return}}
+  LS(slotKey(n),'');LS(paKey(n),'');pinMsg('PIN je znova pôvodný',true);setTimeout(closePin,1100);return}}
 function updPinBtn(){const w=document.getElementById('chp');if(w)w.hidden=!(ja&&(ja in PINS))}
 if(ja&&!isUnl(ja)){ja='';LS('kal_ja','')}
 
@@ -1241,7 +1245,7 @@ function buildPlan(raw,meta){const V=raw.vals||[],g=(r,c)=>(V[r]&&V[r][c])||'';
  return{key:meta.key,m:meta.m,y:meta.y,rows,stats,filled,total,people:stats.map(q=>q.name)}}
 function planAsk(){const w=document.getElementById('dcpw');if(w){w.hidden=false;const i=document.getElementById('dcin');if(i)i.focus()}}
 async function planSet(){const v=((document.getElementById('dcin')||{}).value||'').trim(),m=v.match(/\/d\/([\w-]{20,})/)||v.match(/^([\w-]{20,})$/);if(!m){dcMsg('Neplatný odkaz alebo ID tabuľky.');return}PLAN_REAL=m[1];try{localStorage.setItem('kal_plan',PLAN_REAL)}catch(e){}if(DOC_ID===PLAN_ID)DOC_ID=DOC_DEFAULT;await docPlan()}
-async function planPin(){const n=ja;if(!n)return false;try{await loadVault()}catch(e){}if(!(VAULT&&VAULT.a&&VAULT.a.u&&VAULT.a.u[n]))return false;for(;;){const p=await pinAsk('Zadaj PIN','Odomknutie plánovacej tabuľky');pinFor=n;if(p===null)return false;if(await planUnlock(n,p)){closePin();return true}pinMsg('Nesprávny PIN')}}
+async function planPin(){const n=ja;if(!n)return false;try{await loadVault()}catch(e){}if(!(VAULT&&VAULT.a&&VAULT.a.u&&VAULT.a.u[n]))return false;for(;;){const p=await pinAsk(getOv(n)&&!getPa(n)?'Zadaj pôvodný PIN':'Zadaj PIN',getOv(n)&&!getPa(n)?'Raz na tomto zariadení, pre plánovaciu tabuľku':'Odomknutie plánovacej tabuľky');pinFor=n;if(p===null)return false;if(await planUnlock(n,p)){closePin();return true}pinMsg('Nesprávny PIN')}}
 async function docPlan(){if(!PLAN_REAL){dcMsg('');if(await planPin()){await docPlan();return}planAsk();return}if(DOC_ID===PLAN_ID){closeDoc();return}dcMsg('Načítavam plánovaciu tabuľku…',true);const ok=await switchDoc(PLAN_ID);if(ok){LS('kal_doc',PLAN_ID);hap(10);closeDoc()}else dcMsg('Plánovaciu tabuľku sa nepodarilo načítať. Skontroluj, či k nej má Google Sheets prístup.')}
 function openDocSheet(){if(document.getElementById('dcs')||!['Pevný','Benkovská'].includes(ja))return;
  const on=DOC_ID===PLAN_ID,ck='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;color:var(--acc)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -1626,7 +1630,7 @@ function renderDays(D,VR,mode){if(SET.view==='cal'&&ja){if(MC.k!==D.key)MC={k:D.
   <div class="slots">${r.items.map(s=>{if(s.off)return `<div class="s off"><small><span>${s.slot}</span></small><div class="n">nepracuje sa</div></div>`;const f=!s.n;const cls=['s',SC[s.slot]||s.col,f?'free':'',s.short?'sh':'',who?(s.n==who?'hi':'dim'):(ja&&SET.dim&&s.n!==ja?'dim2':''),(ja&&s.n===ja)?'me':''].join(' ');
    return `<div class="${cls}" data-n="${f?'':s.n}"><small><span>${s.slot}</span><span>${s.h} h</span></small><div class="n">${f?'voľná služba':s.n}</div><div class="tm">${s.t}</div>${tlBar(s.t)}</div>`}).join('')}</div>${deskBox(D.key,r.d)}</div>`}).join('');deskEnsure(D.key);
  if(window.MIO)window.MIO.disconnect();if('IntersectionObserver' in window&&!RM){dc.classList.add('ioa');const io=window.MIO=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const dy=e.target;io.unobserve(dy);dy.classList.add('in');dy.querySelectorAll('.s').forEach((s,j)=>{if(s.animate)s.animate([{transform:'translateY(6px) scale(.92)',offset:0},{transform:'scale(1.035)',offset:.55},{transform:'scale(.99)',offset:.8},{transform:'none',offset:1}],{duration:260,delay:j*25,easing:'ease-out',fill:'backwards'})})})},{threshold:.12});dc.querySelectorAll('.day').forEach(d=>io.observe(d))}}
-const ADMINS=['Pevný','Benkovská'];const canDetail=()=>ADMINS.includes(ja);
+const ADMINS=['Pevný','Benkovská'];const canDetail=()=>{const r=ADMINS.includes(ja);if(r&&!PLAN_REAL&&PLAN_V)PLAN_REAL=PLAN_V;return r};
 function renderHero(D){if(!D||!D.rows)return;const free=D.total-D.filled,pct=Math.round(100*D.filled/D.total),cd=!!ja,sig=cur+'|'+D.filled+'|'+D.total+'|'+cd+'|'+(typeof SET!=='undefined'?SET.cmp:0);
  if(sig===heroSig)return;heroSig=sig;const hr=$('hero');hr.classList.add('h2');
  hr.innerHTML=`<div class="hq"><div class="rg"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="t" cx="28" cy="28" r="23"/><circle class="v" cx="28" cy="28" r="23" pathLength="100" style="stroke-dasharray:${RM?pct:0} 100" data-p="${pct}"/></svg><b><u class="cu" data-to="${pct}">${RM?pct:0}</u><i>%</i></b></div><div class="hl2"><b><u class="cu" data-to="${D.filled}">${RM?D.filled:0}</u><em>/${D.total}</em></b><span>vyplnených</span></div><button class="hf2${free?' on':''}" type="button" onclick="goFree()" aria-label="Preskočiť na najbližšiu voľnú službu">${free?'<i class="fd"></i>':''}<b class="cu" data-to="${free}">${RM?free:0}</b><span>voľných</span></button></div>`;
@@ -1945,7 +1949,7 @@ async function cmpKeys(){const other=DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID;if(CMP
 async function cmpRun(){if(!SET.cmp||!canDetail()||_cmpBusy)return;{const oid=DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID;if(CMPK[oid]&&!CMPK[oid].has(cur))return}const key=cur,D=ALL[key];if(!D||!D.rows)return;
  const ck=(DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN_ID)+'|'+key;if(CMP[ck]){cmpPaint();return}
  _cmpBusy=1;cmpPaint('Porovnávam…');
- try{await cmpFetch(key)}catch(e){CMP[ck]=null;_cmpBusy=0;cmpPaint(e&&e.message==='plan'?'Plánovacia tabuľka nie je odomknutá. Otvor ju raz v Zdroji dokumentu.':'Druhú tabuľku sa nepodarilo načítať.');return}
+ try{await cmpFetch(key)}catch(e){CMP[ck]=null;_cmpBusy=0;if(e&&e.message==='plan'&&!PLAN_REAL&&!window._ppTry){window._ppTry=1;cmpPaint('Porovnávam…');planPin().then(ok=>{window._ppTry=0;if(ok)cmpRun();else{window._ppTry=2;cmpPaint('Plánovacia tabuľka nie je odomknutá. Otvor ju raz v Zdroji dokumentu.')}});return}cmpPaint(e&&e.message==='plan'?'Plánovacia tabuľka nie je odomknutá. Otvor ju raz v Zdroji dokumentu.':'Druhú tabuľku sa nepodarilo načítať.');return}
  _cmpBusy=0;cmpPaint()}
 function cmpSet(b,hq,nil,h){window._cmpLastH=h;if(b._h!==h){b._h=h;b.innerHTML=h}const prev=window._cmpNil;window._cmpNil=!!nil;
  if(hq.classList.contains('hcn')!==!!nil){if(prev!==undefined&&prev!==!!nil){b.dataset.pop='1';setTimeout(()=>{delete b.dataset.pop},900)}requestAnimationFrame(()=>hq.classList.toggle('hcn',!!nil))}}
@@ -1981,7 +1985,7 @@ function cmpOpen(only){const D=ALL[cur],O=CMP[(DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN
 function cmpGo(d){cmpClose();setTimeout(()=>{const e=document.getElementById('d-'+d);if(e)e.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},RM?0:280)}
 {const _rf=refresh;refresh=function(f){const r=_rf.apply(this,arguments);try{cmpRefresh(f)}catch(e){}return r};const _rd=renderDays;renderDays=function(){const r=_rd.apply(this,arguments);try{cmpPaint()}catch(e){}return r};const _rh=renderHero;renderHero=function(){const r=_rh.apply(this,arguments);try{cmpPaint()}catch(e){}return r}}
 
-;(()=>{const BUILD='20261228T141501';let busy=0,last=0;
+;(()=>{const BUILD='20261228T143021';let busy=0,last=0;
 async function chk(){if(busy||BUILD.indexOf('__')===0)return;const n=Date.now();if(n-last<20000)return;last=n;busy=1;
  try{const r=await fetch('index.html?v='+n,{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/BUILD='([0-9T]+)'/);
   if(m&&m[1]!==BUILD){let c=0;try{c=+sessionStorage.getItem('kal_rl')||0}catch(e){}
