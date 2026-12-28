@@ -729,7 +729,7 @@ a.stg-r{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transpare
 .psh.on .wlb{animation:wspin .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes wspin{from{transform:rotate(-38deg)}to{transform:none}}
 .wlb .pit{padding:0;text-align:center;font-family:inherit;font-weight:500;font-size:var(--fs,13px);color:hsl(var(--h) 85% 84%);background:hsl(var(--h) 45% 28%/.6);border-color:hsl(var(--h) 55% 55%/.45);transform-origin:0 50%;transform:translateX(-26px) scale(.4)}
-.wrt{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform;pointer-events:none}.wrt .pit{pointer-events:auto}.wlb .pit span{display:block;overflow:visible;transition:opacity .2s}.wlb .pit span.fl{transform:rotate(180deg)}
+.wrt{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform;pointer-events:none}.wrt .pit{pointer-events:auto}.wlb .pit{position:relative}.wlb .pit span{position:absolute;inset:0;overflow:visible;will-change:opacity;transition:opacity 1.1s ease-in-out}.wlb .pit span+span{transform:rotate(180deg)}.wlb .pit.fl span:first-child,.wlb .pit:not(.fl) span+span{opacity:0}
 .wlb .pit.sel{color:hsl(var(--h) 85% 88%);background:hsl(var(--h) 50% 32%);border-color:hsl(var(--h) 65% 62%)}
 .wc::before,.wc::after{content:"";position:absolute;inset:-1px;border-radius:50%;pointer-events:none}
 .wc::before{box-shadow:0 0 46px 4px color-mix(in srgb,var(--acc) 42%,transparent);opacity:.25;animation:wbr 3.6s ease-in-out infinite}
@@ -1634,12 +1634,12 @@ function avHue(n){let x=0;for(const c of n)x=(x*31+c.charCodeAt(0))%360;return x
 function wheelHTML(PL){const N=PL.length,X=wheelHTML.c=wheelHTML.c||document.createElement('canvas').getContext('2d'),R=Math.min(Math.min(innerWidth,520)/2-6,(innerHeight-205)/2);let fs=16.5,ph,r0,L,mx;
  for(;;fs-=.25){X.font=`500 ${fs}px ${getComputedStyle(document.body).fontFamily}`;ph=Math.round(fs*1.8);r0=Math.max(54,Math.round((ph+2)*N/6.283));L=PL.map(n=>Math.ceil(X.measureText(n).width+fs*.95+4));mx=r0+Math.max(...L);if(fs<=10||mx<=R)break}
  const c=2*r0-26;return `<div class="wlb" style="width:${2*mx}px;height:${2*mx}px;--ph:${ph}px;--fs:${fs}px"><div class="wc" style="width:${c}px;height:${c}px">${USER_SVG}</div><div class="wrt">`+PL.map((n,i)=>{const t=-90+i*360/N;
-  return `<div class="sp" data-t="${t}" style="width:${L[i]}px;height:${ph}px;margin-top:${-ph/2}px;transform:rotate(${t}deg) translateX(${r0}px)"><button class="pit" style="--h:${avHue(n)};width:${L[i]}px"><span class="${wFlip(t)?'fl':''}">${n}</span></button></div>`}).join('')+'</div></div>'}
+  return `<div class="sp" data-t="${t}" style="width:${L[i]}px;height:${ph}px;margin-top:${-ph/2}px;transform:rotate(${t}deg) translateX(${r0}px)"><button class="pit${wFlip(t)?' fl':''}" style="--h:${Math.round(i*360/N)};width:${L[i]}px"><span>${n}</span><span aria-hidden="true">${n}</span></button></div>`}).join('')+'</div></div>'}
 const wFlip=t=>{const a=(t%360+360)%360;return a>90&&a<270};
-// pomalé otáčanie; meno, ktoré prejde zvislicou, sa nenápadne preklopí, aby nikdy nebolo hore nohami
+// pomalé otáčanie; meno, ktoré prejde zvislicou, sa plynule prelne do opačného smeru, aby nikdy nebolo hore nohami
 function wheelSpin(s){const w=s.querySelector('.wrt');s._rot=()=>0;if(RM||!w.animate)return;const T=150000,an=w.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:T,iterations:Infinity});
  s._an=an;s._rot=()=>((an.currentTime||0)%T)/T*360;const id=setInterval(()=>{if(!w.isConnected){clearInterval(id);return}if(s.dataset.go)return;const q=s._rot();
-  w.querySelectorAll('.sp').forEach(e=>{const x=e.querySelector('span'),f=wFlip(+e.dataset.t+q);if(f===x.classList.contains('fl')||x._f)return;x._f=1;x.style.opacity=0;setTimeout(()=>{x.classList.toggle('fl',f);x.style.opacity='';x._f=0},220)})},200)}
+  w.querySelectorAll('.sp').forEach(e=>{e.firstChild.classList.toggle('fl',wFlip(+e.dataset.t+q))})},200)}
 function closePick(){const s=document.getElementById('psh');if(!s)return;s.classList.remove('on');document.body.style.overflow='';setTimeout(()=>s.remove(),RM?0:260)}
 function openPick(){if(document.getElementById('psh'))return;const PL=peopleList();if(!PL.length)return;
  const s=document.createElement('div');s.id='psh';s.className='psh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Vyber svoje meno');
@@ -1652,11 +1652,11 @@ function openPick(){if(document.getElementById('psh'))return;const PL=peopleList
 const EZ='cubic-bezier(.2,.8,.2,1)',midOf=(e,o)=>{const a=e.getBoundingClientRect(),b=o.getBoundingClientRect();return{x:a.left+a.width/2-b.left,y:a.top+a.height/2-b.top,w:a.width}};
 function pickGo(s,b,n){if(s.dataset.go)return;s.dataset.go=1;hap(8);b.classList.add('sel');if(isUnl(n)){closePick();setMe(n);return}
  if(s._an)s._an.pause();
- const P=s.querySelector('.ppn'),wc=s.querySelector('.wc'),h=avHue(n);if(RM||!P.animate){pickPin(s,P,n,h);return}
+ const P=s.querySelector('.ppn'),wc=s.querySelector('.wc'),h=b.style.getPropertyValue('--h');if(RM||!P.animate){pickPin(s,P,n,h);return}
  s.style.pointerEvents='none';P.style.overflow='hidden';wc.style.setProperty('--h',h);
  s.querySelectorAll('.pit').forEach(e=>{if(e!==b)e.animate({transform:['none','translateX(34px) scale(.8)'],opacity:[1,0]},{duration:240,easing:'ease-in',fill:'both'})});
  s.querySelector('.pth').animate({opacity:[1,0]},{duration:220,fill:'both'});
- const f=midOf(b,P),c=midOf(wc,P),a=(x=>x-360*Math.round(x/360))(+b.parentNode.dataset.t+s._rot()+(b.firstChild.classList.contains('fl')?180:0)),g=document.createElement('span');
+ const f=midOf(b,P),c=midOf(wc,P),a=(x=>x-360*Math.round(x/360))(+b.parentNode.dataset.t+s._rot()+(b.classList.contains('fl')?180:0)),g=document.createElement('span');
  g.className='lgg';g.textContent=n;g.style.cssText=`--h:${h};font-size:15px`;P.appendChild(g);
  const at=(p,q)=>`translate(${p.x}px,${p.y}px) translate(-50%,-50%) ${q}`;
  b.animate({opacity:[1,0]},{duration:140,fill:'both'});
