@@ -68,7 +68,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Dispozície:** guličky pri dni, vždy v dvoch riadkoch, zarovnané doprava, `ceil(n/2)` v prvom.
 - **Export:** kalendár (ICS), text do schránky, obrázok.
 - **Admin panel:** Detail mesiaca, Zdroj dokumentu, Porovnávať s plánom (`cmp*` funkcie, `CMP`, `CMPT`, `CMPK`).
-- **Nastavenia, poradie:** Účet → Admin panel → Zobrazenie a odozva → Export → Aplikácia (Zdroje údajov) → verzia.
+- **Nastavenia, poradie:** Účet → Admin panel → Aplikácia (moje služby, vibrácie, animácie, plocha) → Export → Zdroje údajov → verzia.
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), hlavička obnoví všetko (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
@@ -78,7 +78,7 @@ Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičko
 
 - Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
-- Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `prefers-reduced-motion` (`RM`).
+- Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `RM` (`prefers-reduced-motion` alebo vypnuté Animácie, trieda `noan`).
 
 ## 9. Testovanie
 
