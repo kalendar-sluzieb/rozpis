@@ -988,6 +988,9 @@ html body .day .dots{display:flex;flex-direction:column;align-items:flex-end;gap
 .cpr{display:grid;grid-template-columns:54px 1fr 14px 1fr;align-items:center;gap:6px;padding:5px 0;font-size:13.5px;border-top:1px solid var(--line)}
 .cpr em{font-style:normal;color:var(--mut);font-size:12px}.cpr i{font-style:normal;color:var(--mut);text-align:center}
 .cpr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpr span.e{color:var(--mut);font-style:italic}
+.dots .dr{pointer-events:none}button.dots{position:relative;border:0;background:none;padding:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button.dots::after{content:"";position:absolute;inset:-14px -6px -14px -16px}button.dots:active{opacity:.6}
+.dsg{padding:10px 12px 12px}.dsh{display:flex;align-items:center;gap:9px}.dsh>i{flex:none;width:12px;height:12px;border-radius:50%}.dsh>span{flex:1;min-width:0}.dsh b{display:block;font-size:14.5px}.dsh small{display:block;color:var(--mut);font-size:12px;margin-top:1px}.dsh em{font-style:normal;font-size:13px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.dsn{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0 21px}.dsn span{font-size:13.5px;padding:4px 10px;border-radius:10px;background:color-mix(in srgb,var(--dc) 14%,transparent);color:var(--fg)}.dsn span.me{box-shadow:inset 0 0 0 1.5px var(--acc)}.dsg.q .dsn span{color:var(--mut)}.dsw{margin:0;font-size:12.5px;line-height:1.4;color:var(--mut)}
 .cpf{display:grid;grid-template-columns:54px 1fr 14px 1fr;gap:6px;margin-top:10px;font-size:11.5px;color:var(--mut)}
 .cpf span:first-child{grid-column:2}.cpf span:last-child{grid-column:4}.cpf i{display:none}
 .stg-src{flex-direction:column;align-items:stretch!important;gap:8px}.src-l{display:flex;flex-direction:column;gap:7px}.src-l{gap:2px!important}.src-r{display:flex;align-items:center;gap:10px;min-height:48px}.src-r>i{flex:none;width:8px;height:8px;border-radius:50%}.src-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.src-n{font-size:14px;color:var(--fg);display:flex;align-items:center;gap:8px}.src-n em{font-style:normal;font-size:11px;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);padding:0 6px;border-radius:8px;line-height:16px}.src-m small{font-size:12px}.src-all{padding:4px 14px 4px 32px}.src-all.spn svg{animation:spn .9s linear infinite}.src-b{flex:none;width:44px;height:44px;margin-right:-8px;border:0;background:none;display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer}.src-b:active{background:color-mix(in srgb,var(--fg) 8%,transparent)}.src-b.spn svg{animation:spn .9s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}html.noan *,html.noan *::before,html.noan *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}html.noan :is(.lb i,.src.ld,.spn2,.src-all.spn svg,.src-b.spn svg){animation-duration:1.4s!important;animation-iteration-count:infinite!important}html.noan :is(.s.fpulse,.day.cmph){animation-duration:1.5s!important}.stg-sh{display:flex;align-items:baseline;gap:8px;padding:12px 14px 6px;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}.stg-sh small{font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;opacity:.85}.stg-two{display:grid;grid-template-columns:1fr;gap:8px;padding:10px 12px 12px}.stg-two button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:12px;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);font:inherit;font-size:14.5px;cursor:pointer}.stg-two .wide{grid-column:1/-1}.stg-two button:active{transform:scale(.97)}.stg-two .stg-x{flex:none;text-align:left}.stg-ver{text-align:center;font-size:12px;color:var(--mut);opacity:.7;padding:6px 0 18px;letter-spacing:.02em}.stg-two{padding:8px 16px 14px!important;gap:6px!important}.stg-two button{justify-content:flex-start!important;min-height:42px!important;padding:0 14px!important;font-size:14px!important;gap:12px!important}</style>
@@ -1627,7 +1630,7 @@ function renderDays(D,VR,mode){if(SET.view==='cal'&&ja){if(MC.k!==D.key)MC={k:D.
  const dc=$('days');dc.className='days';if(mode==='slr'||mode==='sll')void dc.offsetWidth;dc.className='days'+(mode?' '+mode:'');
  let lastWk=null;
  dc.innerHTML=VR.map((r,ix)=>{const we=r.type>=3,isT=cm&&r.d==td,isP=cm&&r.d<td;const wkH=wkHead(D,r.d),wk=wkH!==lastWk?(lastWk=wkH):'';
-  return (wk?wk:'')+`<div class="day ${we?'we':''}${isT?' today':''}" id="d-${r.d}" style="--i:${Math.min(ix,10)}"><div class="top"><div class="dt">${CAL_SVG}<b>${r.d}</b><em class="tag">${DAYFULL[r.dn]||r.dn}</em>${isT?'<span class="tdy"><i></i>dnes</span>':''}</div><div class="dots">${(()=>{const h=Math.ceil(r.dispo.length/2),f=c=>`<i style="${CC[c]?'background:'+CC[c]:c=='1'?'background:var(--fg);opacity:.5':''}"></i>`;return '<div class="dr">'+r.dispo.slice(0,h).map(f).join('')+'</div><div class="dr">'+r.dispo.slice(h).map(f).join('')+'</div>'})()}</div></div>
+  return (wk?wk:'')+`<div class="day ${we?'we':''}${isT?' today':''}" id="d-${r.d}" style="--i:${Math.min(ix,10)}"><div class="top"><div class="dt">${CAL_SVG}<b>${r.d}</b><em class="tag">${DAYFULL[r.dn]||r.dn}</em>${isT?'<span class="tdy"><i></i>dnes</span>':''}</div>${r.dispo.length?`<button type="button" class="dots" onclick="dpOpen(${r.d})" aria-label="Dispozície, ${r.d}. deň">`:'<div class="dots">'}${(()=>{const h=Math.ceil(r.dispo.length/2),f=c=>`<i style="${CC[c]?'background:'+CC[c]:c=='1'?'background:var(--fg);opacity:.5':''}"></i>`;return '<div class="dr">'+r.dispo.slice(0,h).map(f).join('')+'</div><div class="dr">'+r.dispo.slice(h).map(f).join('')+'</div>'})()}${r.dispo.length?'</button>':'</div>'}</div>
   <div class="slots">${r.items.map(s=>{if(s.off)return `<div class="s off"><small><span>${s.slot}</span></small><div class="n">nepracuje sa</div></div>`;const f=!s.n;const cls=['s',SC[s.slot]||s.col,f?'free':'',s.short?'sh':'',who?(s.n==who?'hi':'dim'):(ja&&SET.dim&&s.n!==ja?'dim2':''),(ja&&s.n===ja)?'me':''].join(' ');
    return `<div class="${cls}" data-n="${f?'':s.n}"><small><span>${s.slot}</span><span>${s.h} h</span></small><div class="n">${f?'voľná služba':s.n}</div><div class="tm">${s.t}</div>${tlBar(s.t)}</div>`}).join('')}</div>${deskBox(D.key,r.d)}</div>`}).join('');deskEnsure(D.key);
  if(window.MIO)window.MIO.disconnect();if('IntersectionObserver' in window&&!RM){dc.classList.add('ioa');const io=window.MIO=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const dy=e.target;io.unobserve(dy);dy.classList.add('in');dy.querySelectorAll('.s').forEach((s,j)=>{if(s.animate)s.animate([{transform:'translateY(6px) scale(.92)',offset:0},{transform:'scale(1.035)',offset:.55},{transform:'scale(.99)',offset:.8},{transform:'none',offset:1}],{duration:260,delay:j*25,easing:'ease-out',fill:'backwards'})})})},{threshold:.12});dc.querySelectorAll('.day').forEach(d=>io.observe(d))}}
@@ -1765,28 +1768,28 @@ function buildMonth(raw,meta){
   items.sort((x,y)=>SLOT_DEF.findIndex(z=>z[0]===x._c)-SLOT_DEF.findIndex(z=>z[0]===y._c));items.forEach(x=>delete x._c);
   rows.push({d,dn:dnKey,type:weekend?3:1,dispo:[],items})}
  // dispozície (voliteľné): riadky s dátumom v prvom stĺpci, bunky B.. po stĺpec „SPOLU“
- if(raw.dispo){const D=raw.dispo;let endCol=17;for(let r=0;r<Math.min(8,D.length);r++){const ix=(D[r]||[]).findIndex(x=>/^\s*spolu/i.test(x));if(ix>0){endCol=ix-1;break}}
+ let dnm=null;if(raw.dispo){const D=raw.dispo;let endCol=17;for(let r=0;r<Math.min(8,D.length);r++){const ix=(D[r]||[]).findIndex(x=>/^\s*spolu/i.test(x));if(ix>0){endCol=ix-1;dnm=D[r].slice(1,ix).map(dpName);break}}
   const byDay={};D.forEach(r=>{const m=String((r&&r[0])||'').match(/^(\d{1,2})\./);if(m)byDay[+m[1]]=r});
-  rows.forEach(r=>{const x=byDay[r.d];if(x)r.dispo=x.slice(1,endCol+1).map(v=>EMOL[String(v||'').trim()]||'.')})}
+  rows.forEach(r=>{const x=byDay[r.d];if(x)r.dispo=x.slice(1,endCol+1).map(v=>{v=String(v||'').replace(/\uFE0F/g,'').trim();return EMOL[v]||(/^(od|do)\s*\d/i.test(v)?'1':'.')})})}
  const stats=Object.values(st).map(q=>({...q,h:Math.round(q.h*10)/10})).sort((a,b)=>a.name.localeCompare(b.name,'sk'));
- return{key:meta.key,m:meta.m,y:meta.y,rows,stats,filled,total,people:stats.map(q=>q.name)}}
+ return{key:meta.key,m:meta.m,y:meta.y,rows,stats,filled,total,dnm,people:stats.map(q=>q.name)}}
 
 // ---- Čítanie tabuliek cez verejný odkaz (Google Visualization endpoint), len na čítanie. Hárky 24ky prídu až zo zašifrovaného trezora ----
 const GVS=(()=>{
  let SHEETS={"18vSFONDnf_6IJ5xU9MeB7DwwNJEu0Krz0Paoi1sGjiA": [["JANUÁR 2026 ", 742862987], ["FEBRUÁR 2026 ", 785198172], ["APRÍL 2026 ", 232138407], ["MÁJ 2026 ", 1982183827], ["MAREC 2026 ", 108524460], ["JÚN 2026 ", 1245206382], ["NOVEMBER 2026", 1364947483], ["DECEMBER 2026🎄", 553092624], ["JANUÁR 2027⭐", 1572247326], ["Dispo 11/2026", 1860473262], ["Dispo 12/2026🎄", 964956452], ["Dispo 01/2027⭐", 1110504569], ["OKTOBER 2026 ", 764250622], ["SEPTEMBER 2026 ", 22674142], ["AUGUST 2026 ", 989419435], ["Dispo 9/2026", 984948375], ["JÚL 2026 ", 905028042], ["Dispo 8/2026", 1659351575], [" Dispo 2/2026", 984843977], ["Dispo 1/2026", 2011197706], ["Dispo 3/2026", 1768126077], ["Dispo 4/2026", 290209675], ["Dispo 5/2026", 1449378602], ["Dispo 6/2026", 785552607], ["Dispo 7/2026", 1899668082], ["Dispo 10/2026", 1604882440], ["Strihači", 515035936]]}; // {id dokumentu:[[názov hárka, gid],…]}
  const ref=r=>r.gid!=null?'gid='+r.gid:'sheet='+encodeURIComponent(r.sheet);
- const url=(doc,r,range,fmt)=>'https://docs.google.com/spreadsheets/d/'+doc+'/gviz/tq?tqx='+fmt+'&'+ref(r)+'&range='+range+'&headers=0';
+ const url=(doc,r,range,fmt,hd)=>'https://docs.google.com/spreadsheets/d/'+doc+'/gviz/tq?tqx='+fmt+'&'+ref(r)+'&range='+range+'&headers='+(hd||0);
  function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
   if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
   else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
   if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
- function jsonp(doc,r,range){return new Promise((ok,no)=>{const cb='__gv'+Math.random().toString(36).slice(2);const s=document.createElement('script');
+ function jsonp(doc,r,range,hd){return new Promise((ok,no)=>{const cb='__gv'+Math.random().toString(36).slice(2);const s=document.createElement('script');
   const clean=()=>{delete window[cb];s.remove()};
   window[cb]=o=>{clean();if(!o||o.status==='error'||!o.table){no(new Error('Google: '+((o&&o.errors&&o.errors[0]&&(o.errors[0].reason+' '+o.errors[0].message))||'neplatná odpoveď')));return}
-   try{ok(o.table.rows.map(x=>(x.c||[]).map(c=>c?(c.f!=null?String(c.f):(c.v!=null?String(c.v):'')):'')))}catch(e){no(e)}};
-  s.onerror=()=>{clean();no(new Error('Google neodpovedal'))};s.src=url(doc,r,range,'out:json;responseHandler:'+cb);document.head.appendChild(s)})}
- async function grid(doc,r,range){try{const x=await fetch(url(doc,r,range,'out:csv'));if(!x.ok)throw new Error('http '+x.status);return parseCSV(await x.text())}
-  catch(e){try{return await jsonp(doc,r,range)}catch(e2){throw new Error('fetch: '+e.message+' | jsonp: '+e2.message)}}}
+   try{ok((hd?[(o.table.cols||[]).map(c=>String(c.label||''))]:[]).concat(o.table.rows.map(x=>(x.c||[]).map(c=>c?(c.f!=null?String(c.f):(c.v!=null?String(c.v):'')):''))))}catch(e){no(e)}};
+  s.onerror=()=>{clean();no(new Error('Google neodpovedal'))};s.src=url(doc,r,range,'out:json;responseHandler:'+cb,hd);document.head.appendChild(s)})}
+ async function grid(doc,r,range,hd){try{const x=await fetch(url(doc,r,range,'out:csv',hd));if(!x.ok)throw new Error('http '+x.status);return parseCSV(await x.text())}
+  catch(e){try{return await jsonp(doc,r,range,hd)}catch(e2){throw new Error('fetch: '+e.message+' | jsonp: '+e2.message)}}}
  const all=doc=>SHEETS[doc]||[];
  const find=(doc,t)=>all(doc).find(x=>x[0]===t);
  const MN=['JANUÁR','FEBRUÁR','MAREC','APRÍL','MÁJ','JÚN','JÚL','AUGUST','SEPTEMBER','OKTÓBER','NOVEMBER','DECEMBER'];
@@ -1803,7 +1806,19 @@ const GVS=(()=>{
   const isD=/^\s*dispo/i.test(title);let last=null;
   for(const v of [title,title+' ',' '+title,title.replace(/Ó/g,'O'),title.replace(/Ó/g,'O')+' ']){try{const V=await grid(doc,{sheet:v},range);if(!isD||okDispo(V))return V}catch(e){last=e}}
   throw last||new Error('hárok sa nenašiel')}
- return{grid,vals,find,okMonth,okDispo,guess,addSheets:o=>{Object.assign(SHEETS,o||{})},more:(doc,l)=>{const a=(SHEETS[doc]=SHEETS[doc]||[]),s=new Set(a.map(x=>String(x[1])));(l||[]).forEach(x=>{if(x&&x[0]&&x[1]&&!s.has(String(x[1]))){a.push([String(x[0]),Number(x[1])]);s.add(String(x[1]))}})},
+ // gviz zahodí štvorčeky v stĺpcoch, kde prevládajú čísla, aj mená v hlavičke; keď je celý rozsah hlavička, vráti stĺpec spojený do textu bez straty
+ async function dispo(doc,title){const B=await vals(doc,title,'A1:Z40'),s=find(doc,title),isD=r=>/^\s*\d{1,2}\.\d/.test((r&&r[0])||''),ix=B.map((r,i)=>isD(r)?i:-1).filter(i=>i>=0);if(!s||!ix.length)return B;
+  try{let L=null,o=0;for(;o<3&&!L;o++){const n=ix[ix.length-1]+1+o,J=await grid(doc,{gid:s[1]},'A1:Z'+n,n);if(J.filter(isD).length>1)return J;if((String((J[0]||[])[0]).match(/\d{1,2}\.\d{1,2}\./g)||[]).length===ix.length)L=J[0]}
+   if(!L)return B;
+   const H=[''],G=ix.map(i=>B[i].slice()),tk=x=>String(x||'').replace(/\uFE0F/g,'').split(/\s+/).filter(Boolean),need=new Set();let end=0;
+   for(let c=1;c<L.length;c++){const T=tk(L[c]);let k=T.findIndex(x=>EMOL[x]);if(k<0)k=T.length;const nm=T.slice(0,k).filter(x=>/^\p{L}{3,}/u.test(x)).pop()||'';H[c]=nm;if(/^spolu/i.test(nm)){end=c;break}
+    const M=T.slice(k);if(M.length===G.length&&M.every(x=>EMOL[x]))G.forEach((g,i)=>{g[c]=M[i]});
+    else if(G.map(g=>tk(g[c]).join(' ')).filter(Boolean).join(' ')!==M.join(' '))G.forEach((g,i)=>{if(!tk(g[c]).length)need.add(i)})}
+   if(!end)return B;
+   const P=[];for(let i=0;i<G.length;i++)if(need.has(i)){P.push(i);if(ix[i+1]===ix[i]+1)i++}
+   await Promise.all(P.map(async i=>{try{const a=ix[i]+o,two=ix[i+1]===ix[i]+1,R=await grid(doc,{gid:s[1]},'A'+a+':Z'+(a+(two?1:0)),two?1:0);R.slice(0,two?2:1).forEach((q,j)=>{if(isD(q)&&parseInt(q[0])===parseInt(G[i+j][0]))for(let c=1;c<end;c++)G[i+j][c]=q[c]||''})}catch(e){}}));
+   return[H].concat(G)}catch(e){return B}}
+ return{grid,vals,dispo,find,okMonth,okDispo,guess,addSheets:o=>{Object.assign(SHEETS,o||{})},more:(doc,l)=>{const a=(SHEETS[doc]=SHEETS[doc]||[]),s=new Set(a.map(x=>String(x[1])));(l||[]).forEach(x=>{if(x&&x[0]&&x[1]&&!s.has(String(x[1]))){a.push([String(x[0]),Number(x[1])]);s.add(String(x[1]))}})},
   titles:doc=>all(doc).map(x=>x[0]).concat(guess(doc,false).map(x=>x[0])),names:doc=>all(doc).map(x=>x[0])}})();
 const STANDALONE=(()=>{
  const need=()=>{if((window._ov||DOC_ID)!==DOC_DEFAULT)throw new Error('Iný dokument sa v tejto verzii nedá načítať')};
@@ -1811,7 +1826,7 @@ const STANDALONE=(()=>{
    const g=GVS.guess(DOC_DEFAULT,true).map(x=>x[0]);return Array.from(new Set(t.concat(g)))},
   month:async(t,d)=>{if((window._ov||DOC_ID)===PLAN_ID){if(!PLAN_REAL)throw new Error('plan');{const V=await GVS.vals(PLAN_REAL,t,'A1:AB45');if(!GVS.find(PLAN_REAL,t)&&!GVS.okMonth(V,t))throw new Error('hárok sa nenašiel');return{vals:V,bg:[],dispo:null}}}need();const vals=await GVS.vals(DOC_DEFAULT,t,'A1:I40');
    if(!GVS.find(DOC_DEFAULT,t)&&!GVS.okMonth(vals,t))throw new Error('hárok sa nenašiel');
-   let dispo=null;if(d){try{dispo=await GVS.vals(DOC_DEFAULT,d,'A1:Z40')}catch(e){dispo=null}}
+   let dispo=null;if(d){try{dispo=await GVS.dispo(DOC_DEFAULT,d)}catch(e){dispo=null}}
    return{vals,bg:null,dispo}}}})();
 
 // ---- načítanie mesiacov, prepínanie, adaptéry (Claude / Apps Script) ----
@@ -1853,7 +1868,7 @@ async function getApi(){
     d?srv.get_values({spreadsheetId:DOC_ID,range:q(d)+'A1:Z40'}):null]);
    return{vals:findKey(asObj(v),'values')||[],bg:(findKey(asObj(b),'rowData')||[]).map(r=>(r.values||[]).slice(0,9).map(c=>hex2(c&&c.effectiveFormat&&c.effectiveFormat.backgroundColor))),dispo:dp?(findKey(asObj(dp),'values')||null):null}}}}
 let CACHE_T=0,cst=0;
-function cacheSave(){clearTimeout(cst);cst=setTimeout(()=>{try{const m={};Object.keys(ALL).filter(k=>ALL[k]&&ALL[k].live&&ALL[k].rows).sort().slice(-8).forEach(k=>{const D=ALL[k];m[k]={key:D.key,m:D.m,y:D.y,rows:D.rows,stats:D.stats,filled:D.filled,total:D.total,people:D.people}});localStorage.setItem('kal_cache',JSON.stringify({doc:DOC_ID,t:Date.now(),m}))}catch(e){}},800)}
+function cacheSave(){clearTimeout(cst);cst=setTimeout(()=>{try{const m={};Object.keys(ALL).filter(k=>ALL[k]&&ALL[k].live&&ALL[k].rows).sort().slice(-8).forEach(k=>{const D=ALL[k];m[k]={key:D.key,m:D.m,y:D.y,rows:D.rows,stats:D.stats,filled:D.filled,total:D.total,dnm:D.dnm,people:D.people}});localStorage.setItem('kal_cache',JSON.stringify({doc:DOC_ID,t:Date.now(),m}))}catch(e){}},800)}
 const CHG={};const seenKey=()=>'kal_seen_'+ja+'_'+String(DOC_ID).slice(0,6);
 function myKeys(D){const s=[];D.rows.forEach(r=>r.items.forEach(it=>{if(!it.off&&it.n===ja)s.push(r.d+'|'+it.slot)}));return s}
 function chkChg(k,D){if(!ja||!D||!D.rows)return;let S={};try{S=JSON.parse(localStorage.getItem(seenKey())||'{}')}catch(e){}
@@ -1987,6 +2002,16 @@ function cmpOpen(only){const D=ALL[cur],O=CMP[(DOC_ID===PLAN_ID?DOC_DEFAULT:PLAN
  s.innerHTML=`<div class="pbd" onclick="cmpClose()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3>Rozdiely tabuliek</h3><p>${only?df[0].d+'. '+MONTH_NOM[D.m].toLowerCase()+' '+D.y:MONTH_NOM[D.m]+' '+D.y} · ${CMPN[0]} ↔ ${CMPN[1]}</p></div><button class="pcl" aria-label="Zavrieť" onclick="cmpClose()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cpl">`+
  df.map(x=>`<div class="cpd"><button type="button" class="cph" onclick="cmpGo(${x.d})"><b>${x.d}.${mm}.</b><span>${DN[x.dn]||x.dn}</span></button>`+x.l.map(z=>`<div class="cpr"><em>${z.slot}</em><span class="${z.p?'':'e'}">${z.p||'voľná'}</span><i>→</i><span class="${z.s?'':'e'}">${z.s||'voľná'}</span></div>`).join('')+`</div>`).join('')+`</div><div class="cpf"><span>${CMPN[0]}</span><i></i><span>${CMPN[1]}</span></div></div>`;
  document.body.appendChild(s);document.body.style.overflow='hidden';requestAnimationFrame(()=>s.classList.add('on'));s.addEventListener('keydown',e=>{if(e.key==='Escape')cmpClose()})}
+const DPG=[['b','RN/TS','Ranné noviny od 05:30'],['g','SP1, SP2','Správy od 09:30 / 10:00'],['y','SP3, SP/RN','Služba od 14:00'],['p','TS/SP/RN','Topstar od 09:00 + RN'],['w','24R','24ka doobedná od 07:00'],['o','24S','24ka stredná 10–20'],['r','24P','24ka poobedná od 13:00'],['1','Akákoľvek služba','Bez obmedzenia'],['k','Voľno','Potrebuje voľno'],['.','Nezadané','Nič nevyplnil/a']];
+function dpName(h){const f=fold(h).replace(/[^a-z]/g,'');if(!f)return '';return PEOPLE_CANON.find(n=>fold(n).replace(/[^a-z]/g,'').startsWith(f))||(h=String(h).trim(),h.charAt(0).toUpperCase()+h.slice(1).toLowerCase())}
+function dpClose(){const s=document.getElementById('dps');if(!s)return;s.classList.remove('on');document.body.style.overflow='';setTimeout(()=>s.remove(),RM?0:260)}
+function dpOpen(d){const D=ALL[cur],r=D&&D.rows&&D.rows.find(x=>x.d===d);if(!r||!r.dispo.length||document.getElementById('dps'))return;hap(6);
+ const N=D.dnm,old=!D.rows.some(x=>x.dispo.some(c=>c!=='1'&&c!=='.')),P=r.dispo.map((c,i)=>({c,n:(N&&N[i])||'',i})).filter(x=>x.n&&(PEOPLE_CANON.includes(x.n)||D.rows.some(q=>q.dispo[x.i]&&q.dispo[x.i]!=='.'))),can=P.filter(x=>x.c!=='.'&&x.c!=='k').length;
+ const G=DPG.map(g=>old&&g[0]==='1'?['1','Môže robiť','Všetko alebo len niektorú službu']:old&&g[0]==='.'?['.','Nevyplnené','Voľno alebo nezadané']:g).map(g=>({g,l:P.filter(x=>x.c===g[0]).map(x=>x.n).sort((a,b)=>a.localeCompare(b,'sk'))})).filter(x=>x.l.length);
+ const s=document.createElement('div');s.id='dps';s.className='psh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Dispozície');
+ s.innerHTML=`<div class="pbd" onclick="dpClose()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3>Dispozície</h3><p>${DAYFULL[r.dn]||r.dn} ${d}. ${D.m+1}. ${D.y}${P.length?' · môže '+can+' z '+P.length:''}</p></div><button class="pcl" aria-label="Zavrieť" onclick="dpClose()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cpl">`+
+ (P.length?(old?'<p class="dsw">Farby konkrétnych služieb sa z tohto mesiaca nedajú prečítať.</p>':'')+G.map(({g,l})=>{const c=CC[g[0]]||(g[0]==='1'?'var(--fg)':'var(--k)');return `<div class="cpd dsg${g[0]==='k'||g[0]==='.'?' q':''}" style="--dc:${c}"><div class="dsh"><i style="background:${c}${g[0]==='1'?';opacity:.5':''}"></i><span><b>${g[1]}</b><small>${g[2]}</small></span><em>${l.length}</em></div><div class="dsn">${l.map(n=>`<span${n===ja?' class="me"':''}>${n.replace(/[<>&"]/g,'')}</span>`).join('')}</div></div>`}).join(''):'<p class="dsw">Mená k dispozíciám sa nepodarilo načítať. </p>')+`</div></div>`;
+ document.body.appendChild(s);document.body.style.overflow='hidden';requestAnimationFrame(()=>s.classList.add('on'));s.querySelector('.pcl').focus({preventScroll:true});s.addEventListener('keydown',e=>{if(e.key==='Escape')dpClose()})}
 function cmpGo(d){cmpClose();setTimeout(()=>{const e=document.getElementById('d-'+d);if(e)e.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},RM?0:280)}
 {const _rf=refresh;refresh=function(f){const r=_rf.apply(this,arguments);try{cmpRefresh(f)}catch(e){}return r};const _rd=renderDays;renderDays=function(){const r=_rd.apply(this,arguments);try{cmpPaint()}catch(e){}return r};const _rh=renderHero;renderHero=function(){const r=_rh.apply(this,arguments);try{cmpPaint()}catch(e){}return r}}
 
