@@ -35,6 +35,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 | `vault.json` | Šifrovaná konfigurácia. |
 | `sw.js` | Service worker, network-first. |
 | `manifest.webmanifest`, `icons/` | PWA. |
+| `CHANGELOG.md` | Prehľad zmien po verziách. V appke sa nezobrazuje. |
 | `desk.json` | Verejný výťah 24ky, generuje bot. |
 | `sheets.json`, `plan-sheets.json` | Zoznamy hárkov (názov + gid), generuje bot. |
 | `tools/*.mjs` | Skripty pre GitHub Actions. |
@@ -93,8 +94,9 @@ Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičko
 1. `git pull --rebase origin main`
 2. V `index.html` zvýš `VERSION` (posledné číslo +1) a nastav `BUILD='YYYYMMDDTHHMMSS'` na aktuálny čas. Bez zmeny `BUILD` sa zariadenia neaktualizujú.
 3. Rýchly test v prehliadači.
-4. Pridaj zmenené súbory po jednom, commit `0.8.NNN: stručný popis po slovensky`, `git push origin HEAD:main`.
-5. Napíš číslo verzie a čo je v nej. Pages nasadí do 1–2 minút.
+4. Dopíš verziu navrch `CHANGELOG.md` (čo je nové a opravené, zrozumiteľne pre používateľa, bez osobných údajov a bezpečnostných detailov).
+5. Pridaj zmenené súbory po jednom, commit `0.8.NNN: stručný popis po slovensky`, `git push origin HEAD:main`.
+6. Napíš číslo verzie a čo je v nej. Pages nasadí do 1–2 minút.
 
 Pri zmene, ktorá sa netýka appky (napr. tento súbor), sa verzia nezvyšuje.
 

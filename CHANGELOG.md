@@ -1,0 +1,31 @@
+# Zmeny
+
+Prehľad verzií appky, najnovšia hore.
+
+## 0.8.247 – 28. 12. 2026
+- Appka prehliadaču oznamuje, že je už tmavá, aby jej neprefarboval vzhľad (Samsung Internet).
+- Pribudol tento prehľad zmien.
+
+## 0.8.246 – 28. 12. 2026
+- Nové: po ťuknutí na guličky pri dni sa otvorí karta dispozícií, teda kto môže akú službu, kto chce voľno a kto nič nezadal. Farby konkrétnych služieb fungujú od januára 2027.
+- Oprava: guličky ukazujú všetky farby z hárka, časť sa predtým pri čítaní strácala.
+
+## 0.8.245 – 28. 12. 2026
+- Nové: prepínač Animácie v nastaveniach.
+- Nastavenia: sekcia Aplikácia s novým poradím, Zdroje údajov samostatne a „Obnoviť všetko" ako prvý riadok.
+
+## 0.8.244 – 28. 12. 2026
+- Každý zdroj údajov sa dá obnoviť samostatne.
+- Nové poradie sekcií v nastaveniach.
+- 24ka sa pri chybe skúsi načítať znova.
+- Pri pláne sa ukáže dôvod, keď sa nenačíta.
+
+## Do 0.8.243 – 27. a 28. 12. 2026
+Zmeny po presune na GitHub, ešte bez zvyšovania čísla verzie:
+- Porovnávanie s plánom a skok po rozdieloch (admin).
+- Automatická aktualizácia appky a zoznamu hárkov.
+- 24ka aj bez prihlásenia.
+- Po otvorení vždy dnešný deň, hláška pre mesiac, ktorý ešte neexistuje.
+- Prehľadnejší export, zdieľanie ako text rovno kopíruje.
+- Návod na pridanie na plochu podľa prehliadača.
+- Animácie, tmavšie karty, dlhé mená bez troch bodiek.
