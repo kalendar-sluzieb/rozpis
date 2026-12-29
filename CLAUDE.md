@@ -67,7 +67,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Otvorenie:** vždy dnešný mesiac a deň. Neexistujúci, nedohľadaný a nenačítaný mesiac má vlastnú obrazovku `emptyHTML(t,k)` (kalendár so skutočným rozložením dní), spoločnú pre rozpis aj Detail mesiaca.
 - **Zobrazenia:** kalendár a zoznam dní, pripnutá hlavička, mini kalendár.
 - **Štatistiky v hlavičke:** služieb, krátkych, víkendov a na 24ke sú tlačidlá, `goMine(t)` skáče po daných službách od prvej dokola. V mini kalendári vyberá deň.
-- **Karta dňa:** sloty RN/TS, SP1–SP3, SP/RN, TS/SP/RN, 24R #1, 24R #2, 24S, 24P a riadky 24ky. Číslo pri 24R je len interný kľúč (`s.slot`), v UI, exporte aj porovnaní sa ukazuje cez `slN` ako „24R" a prehodené mená medzi dvoma 24R nie sú rozdiel.
+- **Karta dňa:** sloty RN/TS, SP1–SP3, SP/RN, TS/SP/RN, 24R #1, 24R #2, 24S, 24P a riadky 24ky. Číslo pri 24R je len interný kľúč (`s.slot`), v UI, exporte aj porovnaní sa ukazuje cez `slN` ako „24R" a prehodené mená medzi dvoma 24R nie sú rozdiel. Pri názve služby je ikonka podľa času (`dpIc`): káva začiatok do 9:00, slnko do 13:00, slnko s oblakom poobede, mesiac pri konci o 22:00 a neskôr.
 - **Dispozície:** guličky pri dni, vždy v dvoch riadkoch, zarovnané doprava, `ceil(n/2)` v prvom.
   Po ťuknutí `dpOpen(d)` ukáže, kto čo zadal. Číta `GVS.dispo` (gviz inak zahadzuje farebné štvorčeky v číselných stĺpcoch). Farby služieb sú čitateľné od januára 2027, predtým boli len podfarbením buniek.
 - **Prechody:** `dpFly` presúva guličky medzi dňom a kartou, `vmFrom`/`vmTo` držia ten istý deň pri prepnutí kalendár ↔ zoznam (do kalendára sa v aktuálnom mesiaci vždy vyberie dnešok), `lgFly` a `lgGlow` po prihlásení, `shDrag` sťahuje každé okno `.psh` prstom a okno s dlhším obsahom potiahnutím hore zväčší (trieda `big`) (pripája ho `MutationObserver`, zatvára cez klik na `.pbd`).
@@ -81,7 +81,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
-Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, karty bez rámikov, ikonky rána/dňa/večera pri službách.
+Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, karty bez rámikov, ikonka vychádzajúceho slnka.
 
 ## 8. Štýl
 
