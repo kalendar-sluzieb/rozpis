@@ -2,6 +2,11 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.256 – 29. 12. 2026
+- Admin panel: rozpis sa dá porovnávať s plánom alebo s dispozíciami, prípadne porovnávanie vypnúť. Aktívne je vždy len jedno.
+- Porovnanie s dispozíciami ukáže služby v dňoch, keď človek chcel voľno, nič nezadal alebo zadal inú službu. Má azúrovú farbu, plán zostáva žltý.
+- Oprava: porovnanie s plánom sa nezacyklí, keď plánovacia tabuľka nie je odomknutá.
+
 ## 0.8.255 – 29. 12. 2026
 - Hlavička pred dnešnou službou odpočítava, za koľko začína, namiesto textu „Pracuješ dnes“.
 - Tabuľka dispozícií: guma v ľavom hornom rohu zruší zvýraznený stĺpec aj riadok.
