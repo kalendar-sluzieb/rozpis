@@ -86,7 +86,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Nastavenia, vzhľad:** každá položka je rovnaká dlaždica `.stg-i` (ikonka vľavo, text, vpravo prepínač, šípka alebo nič). Tlačidlá skladá `sRow(ikonka,text,akcia,{r,s,c,a})`, ikonky sú v `SIC`. Šípka znamená, že sa otvorí ďalšie okno.
 - **Okná nad sebou:** `setAct` otvorí kartu nad Nastaveniami a tie ostanú otvorené. Každé zatvorenie okna volá `shBack()` (posúvanie stránky, obnova Nastavení, fokus). Vysunutie zospodu zaisťuje `MutationObserver` pri `shDrag`: pred triedou `on` si vynúti východiskový štýl, bez toho sa animácia občas preskočí.
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
-- **24ka, zasunutie:** ťuknutie na logo 24 (`.dkb`, `dkTog`) zasunie alebo vysunie redakciu vo všetkých dňoch naraz aj pod mini kalendárom, pamätá si to `SET.dkh` (trieda `dkh` na `html`), predvolene vysunuté.
+- **24ka, zasunutie:** ťuknutie kdekoľvek na sekciu 24ky (`.dsk`, `dkTog`) zasunie alebo vysunie redakciu vo všetkých dňoch naraz aj pod mini kalendárom, pamätá si to `SET.dkh` (trieda `dkh` na `html`), predvolene vysunuté.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
 Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky.
