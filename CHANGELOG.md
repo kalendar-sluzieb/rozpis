@@ -3,6 +3,7 @@
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
 ## 0.8.265 – 29. 12. 2026
+[kód 781378c](https://github.com/kalendar-sluzieb/rozpis/tree/781378c)
 
 - Karta otvorená z Nastavení sa po zavretí vráti do Nastavení na to isté miesto, nie na úvodnú obrazovku.
 - Opravené: Nastavenia sa niekedy otvorili bez vysunutia zospodu.
