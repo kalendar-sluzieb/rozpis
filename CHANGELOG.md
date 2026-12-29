@@ -2,6 +2,14 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.253 – 29. 12. 2026
+- Živá služba: keď práve robíš, hlavička ukazuje zostávajúci čas a priebeh. Po skončení sa plynule zmení na ďalšiu službu.
+- Každé okno sa dá zavrieť potiahnutím prsta dole.
+- Guličky dispozícií priletia pri otvorení karty k menám a po zavretí sa vrátia.
+- Prepnutie kalendár a zoznam drží ten istý deň, políčko sa roztiahne na kartu dňa a naopak.
+- Po prihlásení kruh odletí do hlavičky a rozsvietia sa tvoje služby.
+- Tabuľka dispozícií: ťuknutie na meno zvýrazní stĺpec, na políčko stĺpec aj riadok, na deň otvorí jeho kartu.
+
 ## 0.8.252 – 29. 12. 2026
 - Nové prihlasovanie: po ťuknutí na meno sa v tom istom okne plynule otvorí zadanie PIN-u a správny PIN potvrdí zelená fajka.
 - Koleso mien sa pomaly otáča, farby idú dookola ako dúha a mená sa prispôsobia veľkosti displeja.
