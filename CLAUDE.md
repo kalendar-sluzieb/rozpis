@@ -88,6 +88,7 @@ Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičko
 ## 8. Štýl
 
 - Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
+- Jednotný vzhľad podľa nastavení: obal má tenký rámik a zaoblenie 18, vnútri sú ploché dlaždice farby `--tl` so zaoblením 12 a medzerou 6. Bez tieňov a prechodov. Vybrané je `--accs` s obrysom `--acc`. Farby služieb a rámiky kariet zostávajú.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
 - Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `RM` (`prefers-reduced-motion` alebo vypnuté Animácie, trieda `noan`).
 
