@@ -93,6 +93,7 @@ Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičko
 
 ## 8. Štýl
 
+- Pozadie: obrovská tmavofialová špirála JOJ `#jbg` (vektor z `LOGO_SVG`, premenná `--jbg`), karty sú sklo (`--gl`, `--gb`). Hlavička, okná a výber mesiaca neprepúšťajú obsah pod sebou, majú vlastnú rozmazanú špirálu `--jbb`. `--uc-bg` je priesvitné, na plávajúce prvky ho nedávaj.
 - Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
 - Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `RM` (`prefers-reduced-motion` alebo vypnuté Animácie, trieda `noan`).
