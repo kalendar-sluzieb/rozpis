@@ -3,6 +3,7 @@
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
 ## 0.8.263 – 29. 12. 2026
+[kód db2aaae](https://github.com/kalendar-sluzieb/rozpis/tree/db2aaae)
 
 - Červená špirála pred názvom mesiaca v hlavičke, celé logo TV JOJ hore v Nastaveniach a na zdieľanom obrázku, logo 24 pri redakcii 24ky.
 - Ikona appky má v rohu malú červenú špirálu. Na ploche sa môže zmeniť až po čase alebo po novom pridaní appky.
