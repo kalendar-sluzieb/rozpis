@@ -1726,22 +1726,24 @@ const orC=c=>{const q=String(c).match(/-?[\d.]+(e-?\d+)?/g)||[],k=/^color/.test(
 function orbGL(){const c=ORB.c,g=ORB.g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!g)return false;
  const sh=(t,x)=>{const h=g.createShader(t);g.shaderSource(h,x);g.compileShader(h);return h},P=g.createProgram();
  g.attachShader(P,sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}'));
- g.attachShader(P,sh(g.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform mat3 m;uniform vec3 k;uniform float q,w,i,d0;uniform sampler2D s,z;
+ g.attachShader(P,sh(g.FRAGMENT_SHADER,(g.getExtension('EXT_shader_texture_lod')?'#extension GL_EXT_shader_texture_lod:enable\n#define TX(a,b,c) texture2DLodEXT(a,b,max(c+.6,0.))\n':'#define TX(a,b,c) texture2D(a,b,c)\n')+`precision highp float;varying vec2 v;uniform mat3 m;uniform vec3 k;uniform float q,w,i,d0;uniform sampler2D s,z;
 const float C=68.,H=6.4;
 // výrez v smere e (jednotkový, v súradniciach gule), b rozostrenie
-float cut(vec3 e,float b){vec2 u=e.xy;u.x*=e.z<0.?-1.:1.;return texture2D(s,vec2(u.x*.5+.5,.5-u.y*.5),b).a*smoothstep(.2,.45,abs(e.z));}
-void main(){vec2 p=v*100.,a=p/60.;float L=length(p),r=L/60.;vec4 o=vec4(0.);vec3 hot=mix(k,vec3(1.),.62);
+float cut(vec3 e,float b){vec2 u=e.xy;u.x*=e.z<0.?-1.:1.;return TX(s,vec2(u.x*.5+.5,.5-u.y*.5),b).a*smoothstep(.2,.45,abs(e.z));}
+void main(){vec2 p=v*100.,a=p/60.;float L=length(p),r=L/60.;vec4 o=vec4(0.);
 float zs=r<1.?sqrt(1.-r*r):0.;
 if(r<1.){vec3 n=vec3(a,zs),e=n*m;float d=max(dot(n,normalize(vec3(-.35,.75,.62))),0.),F=pow(1.-n.z,3.);
 vec3 b=mix(vec3(.05,.058,.082),vec3(.185,.203,.275),d*d)+vec3(.55,.55,1.)*F*.20*(.3+d)+k*F*.30*max(-n.y+.25,0.);
-b+=k*cut(e,4.5)*.55*i;float c=cut(e,-.5);
-if(c>.004){float g=0.;if(r<d0){vec3 t=vec3(a,sqrt(d0*d0-r*r))/d0;g=cut(t*m,0.);}
-vec3 y=mix(k*.72,mix(hot,vec3(1.),.35*(1.-r)),g)*(.9+.1*i);b=mix(b,y,c);}
+
+// hrubý plášť presvetlený jadrom: I je jas, tónovanie 1-exp ho necháva prepáliť do biela
+float c=cut(e,-.4),I=(cut(e,2.6)*.75+cut(e,3.6)*.7+cut(e,4.8)*.75)*i;
+if(c>.004){float g=0.;for(int f=1;f<5;f++){float y=1.-(1.-d0)*float(f)*.25;if(r<y)g+=.25*cut(vec3(a,sqrt(y*y-r*r))/y*m,.8);}I+=c*(3.4+4.2*g*g)*(.92+.08*i);}
+b=1.-(1.-b)*exp(-(k*k*.8+k*.25+.03*c)*I);
 float x=1.-smoothstep(1.-w,1.,r);o=vec4(b*x,x);}
 // lúče: súčet svetla pozdĺž pohľadu (s perspektívou), bod svieti, keď je na spojnici s jadrom výrez
 if(r<1.64){float M=1.64,t=sqrt(M*M-r*r),e=r<1.?zs:-t,D=(t-e)/26.,j=.2+.6*fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584)))),A=0.;
-for(int f=0;f<26;f++){float Z=e+D*(float(f)+j);vec3 P=vec3(a*(1.-max(Z-zs,0.)*.42),Z);float l=length(P);vec3 h=P/l*m;if(abs(h.z)>.5&&l>.99){float y=max(1.-(l-1.)/.66,0.);A+=cut(h,.6+(l-1.)*2.4)*y*y*(.6+.4*sin(h.x*44.+2.*sin(h.y*27.)));}}
-A*=D*i*(r<1.?1.25:mix(.6,1.7,smoothstep(1.,1.05,r)))*smoothstep(1.64,1.15,r)*(1.-.45*smoothstep(H+2.,H-1.,abs(L-C)));vec3 B=mix(k,hot,min(A*.8,.6))*A;o.rgb+=B;o.a=max(o.a,min(max(B.r,max(B.g,B.b)),1.)*.6);}
+for(int f=0;f<26;f++){float Z=e+D*(float(f)+j);vec3 P=vec3(a*(1.-max(Z-zs,0.)*.42),Z);float l=length(P);vec3 h=P/l*m;if(abs(h.z)>.4&&l>.99){float y=max(1.-(l-1.)/.66,0.);A+=cut(h,.6+(l-1.)*2.4)*y*y*(.6+.4*sin(h.x*44.+2.*sin(h.y*27.)));}}
+A*=D*i*(r<1.?1.9:mix(.95,2.7,smoothstep(1.,1.05,r)))*smoothstep(1.64,1.15,r)*(1.-.8*smoothstep(H+3.,H-2.,abs(L-C)));vec3 B=1.-exp(-(k*k*.8+k*.25)*A*1.3);o.rgb=1.-(1.-o.rgb)*(1.-B);o.a=max(o.a,min(max(B.r,max(B.g,B.b)),1.)*.6);}
 if(abs(L-C)<H){vec4 t=texture2D(z,vec2(fract(atan(p.x,p.y)/6.28318+q),.5-(L-C)/H*.5));o=o*(1.-t.a)+t;}
 gl_FragColor=o;}`));
  g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS)){console.log(g.getProgramInfoLog(P));return false}g.useProgram(P);
@@ -1763,7 +1765,7 @@ function orbTex(){const e=document.querySelector('#nxs .orb');if(!e||!orbInit())
  const q=x=>e.querySelector(x),sl=q('.sl'),cs=sl&&getComputedStyle(sl),cl=cs?cs.color:getComputedStyle(e).color,col=orC(cl),A=[q('.om').textContent,q('.ow').textContent].map(x=>x.toUpperCase()),sig=[A,sl&&sl.textContent,cl].join();if(sig===ORB.sig){orbRun();return}ORB.sig=sig;
  const g=ORB.g,mk=(k,w,h)=>{const c=ORB[k]=ORB[k]||document.createElement('canvas');c.width=w;c.height=h;const X=c.getContext('2d');X.textBaseline='middle';return X},put=(i,c)=>{g.activeTexture(g.TEXTURE0+i);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,c);if(!i)g.generateMipmap(g.TEXTURE_2D)},ff=getComputedStyle(document.body).fontFamily;
  const H=512,K=H/120;let X=mk('T',H,H);X.setTransform(K,0,0,K,H/2,H/2);X.textAlign='center';
- {const t=sl?sl.textContent:'–',F=x=>X.font=`800 ${x}px ${ff}`;F(40);const f=Math.min(40,40*86/X.measureText(t).width);F(f);ORB.d0=1-f*.0026;X.fillStyle='#fff';X.fillText(t,0,f*.05)}
+ {const t=sl?sl.textContent:'–',F=x=>X.font=`900 ${x}px ${ff}`;F(51);const f=Math.min(51,51*100/X.measureText(t).width);F(f);ORB.d0=1-f*.0056;X.fillStyle='#fff';X.fillText(t,0,f*.05)}
  put(0,ORB.T);
  // text sa zopakuje toľkokrát, aby bol pás husto plný; mesiac a odpočet rozlišuje len farba
  const B=2*Math.PI*68,W=Math.round(B*ORB.c.width/133),k=W/B,h=Math.round(12.8*k),F=11;X=mk('Z',W,h);X.font=`800 ${F*k}px ${ff}`;const L=A.flatMap((t,i)=>[...t,' '].map(c=>[c,i,c===' '?F*k*.34:X.measureText(c).width+k*.35])),l=L.reduce((a,b)=>a+b[2],0),n=Math.max(1,Math.round(W/l)),sx=W/(l*n);
