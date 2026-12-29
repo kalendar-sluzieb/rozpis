@@ -118,4 +118,5 @@ Pri zmene, ktorá sa netýka appky (napr. tento súbor), sa verzia nezvyšuje.
 
 - ID plánu je známe až po `vaultOpen`, prvé porovnanie môže zlyhať. Preto `cfgApply` volá `cmpPaint()` znova. Pri chybách typu „funguje až po vypnutí a zapnutí" hľadaj najprv poradie udalostí.
 - `window._ov` nastavuj len synchrónne tesne pred `months()`/`month()`.
+- Stále bežiace animácie (`infinite`) nikdy nerob cez `left`, `width` ani podobné vlastnosti, len cez `transform` a `opacity`. Inak sa celá stránka prepočítava pri každom snímku a všetko ostatné seká.
 - Rôzni používatelia majú rôzne lokálne nastavenia a staršiu cache. Admin funkcie over pre viac účtov.
