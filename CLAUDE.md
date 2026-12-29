@@ -82,17 +82,19 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Admin panel:** Detail mesiaca (vlastný mesiac `DET.k`, šípky aj potiahnutie cez spoločné `dtSwipe(c,fn)`), Zdroj dokumentu, Porovnávať rozpis: `SET.cmp` 0 vypnuté, 1 s plánom, 2 s dispozíciami, vždy len jedno (`cmpMode`, ostatné `cmp*` funkcie, `CMP`, `CMPT`, `CMPK`). Pri dispozíciách (`cmpDiffD`) je rozdiel služba v deň, keď človek chcel voľno, nič nezadal alebo zadal inú službu (`DPS`). Kto v hárku dispozícií nie je, ten sa preskočí. Farba prvkov porovnania je `--cmc`: plán fialová, dispozície azúrová (trieda `cmd`).
 - **Okno rozdielov:** jedno `#pds` (`pd*` funkcie) pre všetko, `PD.t`: 0 plán ↔ dispozície z Admin panela (nezávisle od `SET.cmp` a čítaného dokumentu), 1 a 2 ako `SET.cmp` (lupa v hlavičke, „≠“ pri dni cez `PD.o`). Má vlastný mesiac `PD.k`, šípky aj potiahnutie, rozpis v pozadí sa nemení. Ťuknutie na deň (`cmpGo`) naň skočí aj v inom mesiaci.
 - **Logá:** `BR_TV` (hore v Nastaveniach, zdieľaný obrázok), v riadku s mesiacom `#brm` je len špirála a `BR_24` (tlačidlo `.dkb` na oddeľovači `.dsk`, cez `--br24`), vektory v kóde. V ikone appky je len špirála.
-- **Nastavenia, poradie:** Účet → Rozpis (dispozície) → Admin panel → Aplikácia (moje služby, vibrácie, animácie, plocha) → Export → Zdroje údajov → verzia.
+- **Nastavenia, poradie:** Účet → Rozpis (dispozície) → Admin panel → Vzhľad → Aplikácia (moje služby, vibrácie, animácie, plocha) → Export → Zdroje údajov → verzia.
 - **Nastavenia, vzhľad:** každá položka je rovnaká dlaždica `.stg-i` (ikonka vľavo, text, vpravo prepínač, šípka alebo nič). Tlačidlá skladá `sRow(ikonka,text,akcia,{r,s,c,a})`, ikonky sú v `SIC`. Šípka znamená, že sa otvorí ďalšie okno.
 - **Okná nad sebou:** `setAct` otvorí kartu nad Nastaveniami a tie ostanú otvorené. Každé zatvorenie okna volá `shBack()` (posúvanie stránky, obnova Nastavení, fokus). Vysunutie zospodu zaisťuje `MutationObserver` pri `shDrag`: pred triedou `on` si vynúti východiskový štýl, bez toho sa animácia občas preskočí.
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
 - **24ka, zasunutie:** ťuknutie kdekoľvek na sekciu 24ky (`.dsk`, `dkTog`) zasunie alebo vysunie redakciu vo všetkých dňoch naraz aj pod mini kalendárom, pamätá si to `SET.dkh` (trieda `dkh` na `html`), predvolene vysunuté.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
-Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky.
+Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, vzhľad celej appky v štýle JOJ a JOJ 24 (televízny s kosodĺžnikmi aj čistý v hlbokej modrej), karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky.
 
 ## 8. Štýl
 
+- Dva vzhľady, `SET.bg` (Nastavenia → Vzhľad): 0 „Pôvodný" (predvolený), 1 „Sklenený" (trieda `jb` na `html`, zapína `applyBg`). Každú zmenu vzhľadu skontroluj v oboch.
+- „Sklenený": tmavofialová špirála `#jbg`, vopred rozmazaný malý obrázok `--jbb` (WebP v kóde). Karty sú len priesvitné (`--gl`), hlavička, okná a výber mesiaca majú vlastnú kópiu obrázka, aby cez ne nepresvital text. `--uc-bg` je tu priesvitné, na plávajúce prvky ho nedávaj. Pravidlá píš cez `:where(html.jb)`, aby nemenili poradie štýlov. Na karty nedávaj `backdrop-filter`, na telefóne to sekalo.
 - Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
 - Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `RM` (`prefers-reduced-motion` alebo vypnuté Animácie, trieda `noan`).
@@ -119,5 +121,5 @@ Pri zmene, ktorá sa netýka appky (napr. tento súbor), sa verzia nezvyšuje.
 
 - ID plánu je známe až po `vaultOpen`, prvé porovnanie môže zlyhať. Preto `cfgApply` volá `cmpPaint()` znova. Pri chybách typu „funguje až po vypnutí a zapnutí" hľadaj najprv poradie udalostí.
 - `window._ov` nastavuj len synchrónne tesne pred `months()`/`month()`.
-- Stále bežiace animácie (`infinite`) nikdy nerob cez `left`, `width` ani podobné vlastnosti, len cez `transform` a `opacity`. Inak sa celá stránka prepočítava pri každom snímku a všetko ostatné seká.
+- Stále bežiace animácie (`infinite`) nikdy nerob cez `left`, `width` ani podobné vlastnosti, len cez `transform` a `opacity`. Inak sa celá stránka prepočítava pri každom snímku a všetko ostatné seká. Platí to aj pre `color`, `filter` a `box-shadow` (pulzovanie dnešku je preto priesvitnosť hotovej žiary). Svetielko na službách mimo displeja vypína trieda `ofs` (`VIO`).
 - Rôzni používatelia majú rôzne lokálne nastavenia a staršiu cache. Admin funkcie over pre viac účtov.
