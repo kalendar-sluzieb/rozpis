@@ -70,7 +70,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Karta dňa:** sloty RN/TS, SP1–SP3, SP/RN, TS/SP/RN, 24R #1, 24R #2, 24S, 24P a riadky 24ky.
 - **Dispozície:** guličky pri dni, vždy v dvoch riadkoch, zarovnané doprava, `ceil(n/2)` v prvom.
   Po ťuknutí `dpOpen(d)` ukáže, kto čo zadal. Číta `GVS.dispo` (gviz inak zahadzuje farebné štvorčeky v číselných stĺpcoch). Farby služieb sú čitateľné od januára 2027, predtým boli len podfarbením buniek.
-- **Prechody:** `dpFly` presúva guličky medzi dňom a kartou, `vmFrom`/`vmTo` držia ten istý deň pri prepnutí kalendár ↔ zoznam, `lgFly` a `lgGlow` po prihlásení, `shDrag` sťahuje každé okno `.psh` prstom a okno s dlhším obsahom potiahnutím hore zväčší (trieda `big`) (pripája ho `MutationObserver`, zatvára cez klik na `.pbd`).
+- **Prechody:** `dpFly` presúva guličky medzi dňom a kartou, `vmFrom`/`vmTo` držia ten istý deň pri prepnutí kalendár ↔ zoznam (do kalendára sa v aktuálnom mesiaci vždy vyberie dnešok), `lgFly` a `lgGlow` po prihlásení, `shDrag` sťahuje každé okno `.psh` prstom a okno s dlhším obsahom potiahnutím hore zväčší (trieda `big`) (pripája ho `MutationObserver`, zatvára cez klik na `.pbd`).
 - **Živá služba:** `LIVE` a `liveTick` (15 s) ukazujú v hlavičke priebeh a zostávajúci čas, po skončení riadok plynule vymenia. Pred dnešnou službou `lvFit` odpočítava („Pracuješ za …“, na úzkom displeji len „Za …“).
 - **Tabuľka dispozícií, ťuknutie:** `dtTap`/`dtMark`, meno zvýrazní stĺpec, políčko stĺpec aj riadok, deň riadok a otvorí kartu (`dpShow`). Guma v rohu tabuľky (`.dtx`) výber zruší.
 - **Export:** kalendár (ICS), text do schránky, obrázok.

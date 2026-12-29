@@ -1559,21 +1559,20 @@ function deskFill(k){if(k!==cur)return;document.querySelectorAll('#days .dsk[dat
 let MC={k:'',sel:0,req:{}};
 const MC_DOW=['Po','Ut','St','Št','Pi','So','Ne'],MC_DN=['nedeľa','pondelok','utorok','streda','štvrtok','piatok','sobota'];
 function mcMine(D){const o={};if(!D||!D.rows)return o;for(const r of D.rows)for(const s of r.items){if(s.off||s.n!==ja)continue;(o[r.d]=o[r.d]||[]).push(s)}return o}
-function mcDefault(D){const my=mcMine(D),ds=Object.keys(my).map(Number).sort((a,b)=>a-b);if(!ds.length)return 0;const n=new Date(),y=n.getFullYear(),m=n.getMonth();
- if(D.y>y||(D.y===y&&D.m>m))return ds[0];if(D.y<y||(D.y===y&&D.m<m))return ds[ds.length-1];
- const live=(d,s)=>{const e=String(s.t).match(/(\d+):(\d+)\D+(\d+):(\d+)/);if(!e)return d>=n.getDate();const st=new Date(D.y,D.m,d,+e[1],+e[2]);let en=new Date(D.y,D.m,d,+e[3],+e[4]);if(en<=st)en=new Date(en.getTime()+864e5);return en>n};
- const up=ds.find(d=>my[d].some(s=>live(d,s)));return up||ds[ds.length-1]}
+// tento mesiac dnešok, budúci prvá moja služba, minulý posledná
+const isNowM=D=>{const n=new Date();return!!D&&D.y===n.getFullYear()&&D.m===n.getMonth()};
+function mcDefault(D){if(isNowM(D))return new Date().getDate();const ds=Object.keys(mcMine(D)).map(Number).sort((a,b)=>a-b);return ds.length?D.key>todayKey?ds[0]:ds[ds.length-1]:0}
 const mcCol=s=>/^24/.test(s.slot)?'var(--r)':'var(--'+(SC[s.slot]||s.col||'acc')+',var(--acc))';
 function mcSel(d){MC.sel=MC.sel===d?0:d;renderMc();mcPulse(d)}
 function mcPulse(d){const e=document.querySelector(`#mcv .mc-d[data-d="${d}"]`);if(e&&!RM){e.classList.remove('pl');void e.offsetWidth;e.classList.add('pl');clearTimeout(e._p);e._p=setTimeout(()=>e.classList.remove('pl'),600)}}
 function mcGo(d){setView('list',d)}
 const VLAB=v=>v==='cal'?'Kalendár':'Zoznam';
 function setView(v,d){if(SET.view===v)return;const M=vmFrom(v,d);SET.view=v;shown[cur]=false;if(v==='cal')MC={k:'',sel:0,req:{}};setSave();hap(6);window.VSW=Date.now();document.querySelectorAll('.vsg').forEach(e=>{e.classList.remove('sw');void e.offsetWidth;e.classList.add('sw')});document.querySelectorAll('.vt').forEach(t=>{t.innerHTML=VICON(v);t.setAttribute('aria-label','Zobrazenie: '+VLAB(v)+'. Klepni pre prepnutie.')});draw();vmTo(v,M)}
-// prepnutie zobrazenia drží ten istý deň: políčko kalendára sa roztiahne na kartu dňa a naopak
+// políčko kalendára sa roztiahne na kartu dňa a naopak; do kalendára sa v tomto mesiaci vždy prepne na dnešok, inde na deň z obrazovky
 const hbOff=()=>{const hb=document.querySelector('.hb'),r=hb&&hb.getBoundingClientRect();return (r?Math.max(r.height,r.bottom):90)+(hb&&hb.classList.contains('hcol')?30:24)};
 function vmFrom(v,d){if(!ja||!ALL[cur]||!ALL[cur].rows)return null;let e;if(v==='list'){d=d||MC.sel;e=document.querySelector(`#mcv .mc-d[data-d="${d}"]`)}else{const t=hbOff()+20,L=[...document.querySelectorAll('#days .day[id]')];e=L.find(x=>x.getBoundingClientRect().bottom>t)||L[L.length-1];d=e?+e.id.slice(2):0}return e&&d?{d,r:e.getBoundingClientRect(),k:v==='cal'?e.cloneNode(true):null}:null}
 function vmTo(v,M){if(!M)return;let e;if(v==='list'){e=$('d-'+M.d);if(!e)return;e.style.animation='none';for(let i=0;i<2;i++)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-hbOff()),behavior:'instant'})}
- else{if(!$('mcv')||MC.k!==cur)return;MC.sel=M.d;renderMc();e=document.querySelector(`#mcv .mc-d[data-d="${M.d}"]`);if(!e)return;if(e.getBoundingClientRect().top<hbOff())scrollTo({top:0,behavior:'instant'})}
+ else{if(!$('mcv')||MC.k!==cur)return;if(isNowM(ALL[cur])&&M.d!==new Date().getDate()){if($('mcv').getBoundingClientRect().top<hbOff()-40)scrollTo({top:0,behavior:'instant'});mcPulse(MC.sel);return}MC.sel=M.d;renderMc();e=document.querySelector(`#mcv .mc-d[data-d="${M.d}"]`);if(!e)return;if(e.getBoundingClientRect().top<hbOff())scrollTo({top:0,behavior:'instant'})}
  if(RM||!e.animate)return;const a=M.r,b=e.getBoundingClientRect(),g=document.createElement('div'),box=(r,q)=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:q+'px'}),c=v==='list'?[16,20]:[20,16],k=v==='list'?e.cloneNode(true):M.k,w=v==='list'?b:a,D=ALL[cur].rows.find(x=>x.d===M.d),m=D&&D.items.find(x=>!x.off&&x.n===ja);
  g.className='vmg';g.style.setProperty('--c',m?mcCol(m):'var(--acc)');g.innerHTML=`<b>${M.d}</b>`;document.body.appendChild(g);if(k){k.removeAttribute('id');k.style.cssText=`position:absolute;left:-1.5px;top:-1.5px;width:${w.width}px;margin:0;animation:none`;g.appendChild(k);const f=v==='list'?[0,1]:[1,0];k.animate([{opacity:f[0]},{opacity:f[1]}],{duration:v==='list'?170:240,fill:'both'});g.firstChild.animate([{opacity:f[1]},{opacity:f[0]}],{duration:v==='list'?90:200,delay:v==='list'?0:120,fill:'both'})}
  g.animate([box(a,c[0]),box(b,c[1])],{duration:420,easing:EZ,fill:'both'});g.animate([{opacity:1},{opacity:1,offset:.75},{opacity:0}],{duration:560,fill:'both'}).onfinish=()=>g.remove();e.animate([{opacity:0},{opacity:0,offset:.7},{opacity:1}],{duration:440})}
