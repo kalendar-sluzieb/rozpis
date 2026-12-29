@@ -37,6 +37,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 | `vault.json` | Šifrovaná konfigurácia. |
 | `sw.js` | Service worker, network-first. |
 | `manifest.webmanifest`, `icons/` | PWA. |
+| `fonts/` | Písmo Archivo a jeho licencia. Do náhľadu ho treba pridať tiež. |
 | `CHANGELOG.md` | Prehľad zmien po verziách. V appke sa nezobrazuje. |
 | `desk.json` | Verejný výťah 24ky, generuje bot. |
 | `sheets.json`, `plan-sheets.json` | Zoznamy hárkov (názov + gid), generuje bot. |
@@ -93,7 +94,10 @@ Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičko
 
 ## 8. Štýl
 
-- Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
+- Vizuál JOJ: druhý blok `<style id="joj">` na konci štýlov (prebíja staršie pravidlá). Podklad tmavá modrá `--bg`, interaktívne prvky `--acc` (svetlomodrá), značková červená `--jr` (dnešok, zapnuté, lomky), farby služieb sa nemenia. Písmo `fonts/archivo.woff2` (Archivo, licencia OFL).
+- Tvary: kosodĺžnik z loga 24 (`transform:var(--sk)`, sklon 10°, pri animácii a stlačení ho treba zopakovať), rohy 3 až 6 px, žiadne pilulky. Pásik červená, biela, modrá pod hlavičkou a navrchu okien.
+- Pozadie `#jbg` (pásy a špirála), pri zmene mesiaca `jojTurn(smer)` pootočí špirálu a preletia pásy `.jwp`.
+- Mobile-first (~390 px), safe-area.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
 - Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `RM` (`prefers-reduced-motion` alebo vypnuté Animácie, trieda `noan`).
 
