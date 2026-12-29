@@ -19,6 +19,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Svietiaca guľa](#hlavicka-gula-svietiaca)
 - [Riadok s logami](#hlavicka-loga-riadok)
 - [Logo pri počte služieb](#hlavicka-logo-pocty)
+- [Celé logo pri mesiaci](#hlavicka-logo-mesiac)
 
 **Drobnosti**  
 - [Ikonky: káva, slnko, oblak, mesiac](#ikonky-kava-slnko)
@@ -177,6 +178,19 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 ![Logo pri počte služieb – detail](obrazky/hlavicka-logo-pocty-detail.jpg)
 
 ![Logo pri počte služieb – prehľad obrazoviek](obrazky/hlavicka-logo-pocty.jpg)
+
+<a id="hlavicka-logo-mesiac"></a>
+### Celé logo pri mesiaci
+
+- **Vetva:** [`archiv/hlavicka-logo-mesiac`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-logo-mesiac), krok `52caa23`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Celé logo TV JOJ s nápisom vľavo v riadku s mesiacom, na úzkych displejoch menšie. Druhé logo dole v Nastaveniach nad verziou.
+- **Prečo skončila:** V riadku s mesiacom ostala len špirála, vycentrovaná spolu s názvom mesiaca. Celé logo sa presunulo hore do Nastavení.
+- **Dá sa z nej vytiahnuť:** celé logo v riadku s mesiacom, logo nad verziou
+
+![Celé logo pri mesiaci – detail](obrazky/hlavicka-logo-mesiac-detail.jpg)
+
+![Celé logo pri mesiaci – prehľad obrazoviek](obrazky/hlavicka-logo-mesiac.jpg)
 
 ## Drobnosti
 

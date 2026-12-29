@@ -14,3 +14,4 @@ text-prihlasenia 40376fa
 hlavicka-loga-riadok 4bdfff8
 ikona-appky 926e439
 hlavicka-logo-pocty 941c906
+hlavicka-logo-mesiac 52caa23
