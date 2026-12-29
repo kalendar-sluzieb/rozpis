@@ -1011,7 +1011,7 @@ html body .day .dots{display:flex;flex-direction:column;align-items:flex-end;gap
 .hq.hc4 .hf2:not(.hcm),.hq.hc4 .hcm .hcj,.hq.hc4 .hcm .hco{width:auto;overflow:hidden;min-width:0;box-sizing:border-box;padding:0;margin:2px 0;align-self:stretch;border:0;border-left:1px solid color-mix(in srgb,var(--line) 90%,transparent);border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .hq.hc4 .hcm .hco.ph0{border-left:0}
 .hq.hc4 .hf2 b{height:28px;line-height:28px;font-size:24px}
-.hq.hc4 .hf2 span{font-size:11.5px;margin-top:2px;line-height:14px;height:14px}
+.hq.hc4 .hf2 span,.hq.hc4 .hcm :is(.hcj,.hco) span{font-size:11.5px;letter-spacing:-.01em;margin-top:2px;line-height:14px;height:14px}
 .hq.hc4 .hcm .hco .ph,.hq.hc4 .hcm .hcj .ph{visibility:hidden;font-size:11.5px;line-height:14px;height:14px;margin-top:2px}
 .hq.hc4 .hcm .hcj.nil{color:rgb(var(--cmc));cursor:default}.hq.hc4 .hcm .hco{color:rgb(var(--cmc))}
 .hq.hc4 .hcm .hcj svg,.hq.hc4 .hcm .hco svg{display:block;flex:none}
@@ -1020,8 +1020,8 @@ html body .day .dots{display:flex;flex-direction:column;align-items:flex-end;gap
 .hq .hcm .hcj:active{transform:scale(.94)}
 .hq .hcm .hcj.nil{cursor:default;color:rgb(var(--cmc));padding:0 14px}.hq .hcm .hcj.nil:active{transform:none}
 .hq .hcm .hcj b{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--mut)}
-.hq .hcm .hcj span{font-size:12px;color:var(--mut);margin-top:2px;font-weight:500;white-space:nowrap}
-.hq .hcm .hco{display:flex;align-items:center;justify-content:center;width:42px;min-height:48px;padding:0 8px;border:0;border-left:1px solid var(--line);background:none;color:rgb(var(--cmc));cursor:pointer;padding:0}
+.hq .hcm :is(.hcj,.hco) span{font-size:12px;color:var(--mut);margin-top:2px;font-weight:500;white-space:nowrap}
+.hq .hcm .hco{font:inherit;display:flex;align-items:center;justify-content:center;width:42px;min-height:48px;padding:0 8px;border:0;border-left:1px solid var(--line);background:none;color:rgb(var(--cmc));cursor:pointer;padding:0}
 .hq .hcm .hco:active{transform:scale(.9)}
 .cmpx.cmpp{animation:cmpp 1.3s ease-out}@keyframes cmpp{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(var(--cmc),.6)}22%{transform:scale(1.4);box-shadow:0 0 0 0 rgba(var(--cmc),.5)}45%{transform:scale(1);box-shadow:0 0 0 9px rgba(var(--cmc),0)}62%{transform:scale(1.22);box-shadow:0 0 0 0 rgba(var(--cmc),.35)}100%{transform:scale(1);box-shadow:0 0 0 8px rgba(var(--cmc),0)}}
 .day.cmph{animation:cmph 1.5s ease-out}@keyframes cmph{0%,35%{box-shadow:0 0 0 2px rgb(var(--cmc)),0 0 24px rgba(var(--cmc),.35)}100%{box-shadow:0 0 0 0 rgba(var(--cmc),0),0 0 0 rgba(var(--cmc),0)}}
@@ -2177,7 +2177,7 @@ function cmpPaint(msg){const D=ALL[cur];document.documentElement.classList.toggl
  const df=cmpDiff(D,O),nd=df.length;
  b.className='hf2 hcm '+(nd?'on dif':'ok');b.title='';
  if(!window._cmpI||window._cmpI.k!==cur+'|'+nd)window._cmpI={k:cur+'|'+nd,i:-1};const ci=window._cmpI.i;
- cmpSet(b,hq,!nd,nd?`<button type="button" class="hcj" onclick="cmpJump()" aria-label="Skočiť na ďalší deň s rozdielom"><i class="fd"></i><b>${nd}</b><span>${ci>=0?(ci+1)+' z '+nd:(nd===1?'rozdiel':nd<5?'rozdiely':'rozdielov')}</span></button><button type="button" class="hco" onclick="cmpOpen()" aria-label="Prehľad rozdielov"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h14M4 10.5h5M4 15.5h3"/><circle cx="15" cy="14.5" r="4"/><path d="M18 17.5l3 3"/></svg></button>`:`<div class="hcj"><b>✓</b><span>zhoda</span></div><div class="hco ph0"></div>`);
+ cmpSet(b,hq,!nd,nd?`<button type="button" class="hcj" onclick="cmpJump()" aria-label="Skočiť na ďalší deň s rozdielom"><i class="fd"></i><b>${nd}</b><span>${ci>=0?(ci+1)+' z '+nd:(nd===1?'rozdiel':nd<5?'rozdiely':'rozdielov')}</span></button><button type="button" class="hco" onclick="cmpOpen()" aria-label="Zoznam rozdielov"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h14M4 10.5h5M4 15.5h3"/><circle cx="15" cy="14.5" r="4"/><path d="M18 17.5l3 3"/></svg><span>zoznam</span></button>`:`<div class="hcj"><b>✓</b><span>zhoda</span></div><div class="hco ph0"></div>`);
  df.forEach(x=>{const e=document.getElementById('d-'+x.d);if(e){e.classList.add('cmpd');const t=e.querySelector('.top');if(t&&!t.querySelector('.cmpx')){const c=document.createElement('button');c.type='button';c.className='cmpx';c.setAttribute('aria-label','Rozdiely v tento deň');c.onclick=ev=>{ev.stopPropagation();cmpOpen(x.d)};c.textContent='≠ '+x.l.length;t.appendChild(c)}}})}
 function cmpJump(){if(SET.view==='cal'){SET.view='list';setSave();draw()}const D=ALL[cur],O=cmpCur();if(!D||!O)return;const df=cmpDiff(D,O);if(!df.length)return;
  if(!window._cmpI||window._cmpI.k!==cur+'|'+df.length)window._cmpI={k:cur+'|'+df.length,i:-1};
