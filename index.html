@@ -1073,11 +1073,11 @@ html.jb{background:var(--bg)}html.jb body{background:none}
 #jbg>canvas:first-child{display:block;width:100%;height:100%}
 /* pohyb pozadia: jedno malé plátno .jbm, kreslí ho bgTick, v hlavičke je jeho výrez */
 .jbm{position:absolute;left:0;top:0;width:100vw;height:100vh;height:100lvh;will-change:transform}
-.jbh{display:none;position:absolute;inset:0;overflow:hidden;border-radius:inherit;z-index:-1;pointer-events:none}.jbh::after{content:"";position:absolute;inset:0;background:rgba(13,16,23,.56)}html.jb .jbh{display:block}
-html.jb{--gl:rgba(17,20,28,.5);--uc-bg:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03))}
+.jbh{display:none;position:absolute;inset:0;overflow:hidden;border-radius:inherit;z-index:-1;pointer-events:none}.jbh::after{content:"";position:absolute;inset:0;background:rgba(13,16,23,.68)}html.jb .jbh{display:block}
+html.jb{--gl:rgba(17,20,28,.7);--uc-bg:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03))}
 :where(html.jb) .day,html:where(.jb) body .days.cv.cv.cv.cv .mc-b .mc-g,html:where(.jb) body .days.cv.cv.cv.cv.cv.cv .mc-b .mc-i::after{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--gl)}
 :where(html.jb) .day.we{background:linear-gradient(180deg,rgba(139,140,255,.07),rgba(139,140,255,.04)),var(--gl)}
-:where(html.jb) .s:not(.off):not(.free){background:color-mix(in srgb,var(--c) 20%,rgba(17,20,28,.55))}
+:where(html.jb) .s:not(.off):not(.free){background:color-mix(in srgb,var(--c) 20%,rgba(17,20,28,.72))}
 /* hlavička a okná majú vlastnú špirálu, aby cez ne nepresvital text pod nimi */
 :where(html.jb) .hb,:where(html.jb) .hb.hcol{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--jbb,none) var(--hbx,0) 0/100vw 100vh no-repeat,var(--bg)}
 /* okná sú priehľadné: stránku za nimi rozmaže .pbd, samy pozadie nemajú */
@@ -1786,13 +1786,13 @@ float a=.5+.5*sin(q.x*1.7+t*.31),b=.5+.5*sin(q.y*1.9-t*.27+2.),c=.5+.5*sin((q.x+
 vec3 C=vec3(.92,.12,.62)*a*a*a+vec3(.04,.74,.86)*b*b*b*1.15+vec3(.25,.22,.98)*c*c*.62+vec3(.98,.38,.1)*d*d*d*d*.75+vec3(.1,.75,.42)*pow(b*(1.-a),2.)*.8;
 C*=.1+.62*smoothstep(.1,.95,.5+.5*sin(q.x*.9-q.y*1.1+t*.21));C=C/(1.+.45*C);
 float v=sin(q.x*1.15+q.y*.8+t*.24),g=abs(v)/max(length(vec2(dFdx(v),dFdy(v)))*m*.5,1e-3)*.5,z=pow(.5+.5*sin(q.x*2.1-q.y*1.3-t*1.25),5.);
-vec3 N=mix(vec3(1.,.22,.72),vec3(.2,.88,1.),.5+.5*sin(q.y*1.6+t*.5));C+=N*z*(.75*exp(-g*g*90000.)+.3*exp(-g*55.)+.12*exp(-g*14.));
+vec3 N=mix(vec3(1.,.22,.72),vec3(.2,.88,1.),.5+.5*sin(q.y*1.6+t*.5));C+=N*z*(.16*exp(-g*g*9000.)+.2*exp(-g*30.)+.14*exp(-g*10.));
 // celé logo sa otáča, pláva, dýcha a vlní, svetlo beží po jeho obryse
 float T=t-20.,n=T*.17,l=1.+.07*sin(T*.41);vec2 e=(u-S)*R/m-vec2(.13*sin(T*.29),.11*sin(T*.37));e+=.03*sin(e.yx*4.2+T*vec2(.9,.7))*min(1.,abs(T)*.5);e=mat2(cos(n),-sin(n),sin(n),cos(n))*e/l;
 vec2 y=e/2.28+.5,f=vec2(.004,0.);float w=atan(e.y,e.x),k=pow(.5+.5*cos(w-t*1.1),4.)+.7*pow(.5+.5*cos(w-t*1.1+3.14),6.);vec4 G=texture(O,y);float F=(G.r*2.+texture(O,y+f).r+texture(O,y-f).r+texture(O,y+f.yx).r+texture(O,y-f.yx).r)/6.;
 C=C*(1.-.25*F)+mix(vec3(.27,.13,.52),vec3(.13,.13,.55),.5+.5*sin(w+t*.4))*F*.85;
-C+=mix(vec3(1.,.3,.78),vec3(.25,.75,1.),.5+.5*sin(w*2.+t*.7))*G.g*(.1+k);
-C=min(C*.8,1.)+(h(gl_FragCoord.xy+fract(t))-.5)/255.;o=vec4(max(C,0.),max(C.r,max(C.g,C.b))*.55);}`;
+C+=mix(vec3(1.,.3,.78),vec3(.25,.75,1.),.5+.5*sin(w*2.+t*.7))*G.g*(.1+k)*.55;
+C=min(C*.46,1.)+(h(gl_FragCoord.xy+fract(t))-.5)/255.;o=vec4(max(C,0.),max(C.r,max(C.g,C.b))*.55);}`;
 function bgGL(w,h,O,cx,cy){const C=document.createElement('canvas');C.width=w;C.height=h;const g=C.getContext('webgl2',{antialias:false,depth:false,powerPreference:'low-power'});if(!g)return null;const P=g.createProgram();for(const [t,s] of [[g.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1),0,1);}'],[g.FRAGMENT_SHADER,BGS]]){const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);g.attachShader(P,x)}g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return null;g.useProgram(P);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,O);[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]].forEach(x=>g.texParameteri(g.TEXTURE_2D,...x));g.uniform2f(g.getUniformLocation(P,'R'),w,h);g.uniform2f(g.getUniformLocation(P,'S'),cx,cy);const T=g.getUniformLocation(P,'t');C.addEventListener('webglcontextlost',()=>{if(_bgM&&_bgM.M===C){window._bgNo=1;_bgK='';bgDraw()}});return {C,g,draw:t=>{g.uniform1f(T,t);g.drawArrays(g.TRIANGLES,0,3)}}}
 let _bgM=null,_bgS=0;addEventListener('scroll',()=>{_bgS=performance.now()},{passive:true});
 function bgMove(box,W,H,D,m,vn,cv,rnd,base){const L=[],q=.5,P=new Path2D(LOGO_SVG.match(/ d="([^"]+)"/)[1]),PX=512,pk=PX/2/1.14/52.63,logo=(f,st)=>{const C=cv(PX,PX),g=C.getContext('2d'),B=cv(170,170),b=B.getContext('2d');b.setTransform(pk/3,0,0,pk/3,85-50*pk/3,85-49.06*pk/3);b.fillStyle=f;b.fill(P);g.globalCompositeOperation='lighter';g.imageSmoothingQuality='high';if(st==='#0f0'){g.fillStyle='#000';g.fillRect(0,0,PX,PX)}g.drawImage(B,0,0,PX,PX);g.setTransform(pk,0,0,pk,PX/2-50*pk,PX/2-49.06*pk);g.strokeStyle=st;g.lineJoin='round';[[23,.03],[16,.045],[10,.07],[5.4,.12],[2.5,.2],[1.2,.5]].forEach(([w,a])=>{g.globalAlpha=a;g.lineWidth=w/pk;g.stroke(P)});return C},GL=window._bgNo?null:bgGL(W*q|0,H*q|0,logo('#f00','#0f0'),.5+23*m/W,.56),ph=()=>[rnd()*6.283,rnd()*6.283,rnd()*6.283,rnd()*6.283];
@@ -1801,7 +1801,7 @@ function bgMove(box,W,H,D,m,vn,cv,rnd,base){const L=[],q=.5,P=new Path2D(LOGO_SV
   g.putImageData(im,0,0);L.push({C,x:x*W*q,y:y*H*q,u,t,p:ph(),X:W*q*.36,Y:H*q*.2,k:0})});
  if(!GL)BGN.forEach(([x,y,l,u,c,t])=>{const w=l*D*q,h=36,C=cv(w*1.2,h),g=C.getContext('2d'),a=w*.1,b=w*1.1,G=g.createLinearGradient(a,0,b,0),k=v=>`rgba(${c.join()},${v})`;G.addColorStop(0,k(0));G.addColorStop(.3,k(1));G.addColorStop(.7,k(1));G.addColorStop(1,k(0));g.lineCap='round';g.strokeStyle=G;[[22,.03],[16,.04],[11,.06],[6.5,.09],[3.5,.16],[1.2,.65]].forEach(([z,A])=>{g.globalAlpha=A;g.lineWidth=z;g.beginPath();g.moveTo(a,h/2);g.lineTo(b,h/2);g.stroke()});L.push({C,x:x*W*q,y:y*H*q,u,t:t*2.3,p:ph(),X:W*q*.22,Y:H*q*.1,k:1})});
  if(!GL){const G=cv(1,1).getContext('2d').createLinearGradient(0,0,100,98);G.addColorStop(0,'rgba(255,80,200,.8)');G.addColorStop(.5,'rgba(90,120,255,.5)');G.addColorStop(1,'rgba(60,220,255,.8)');L.unshift({C:logo('rgba(74,50,150,.75)',G),k:2,x:W*q*.5+23*m*q,y:H*q*.56,s:228*m*q/PX,m:m*q})}
- const hb=document.querySelector('.hb'),M=GL?GL.C:cv(W*q,H*q),N=document.createElement('div'),Q=cv(W*q,H*q),x0=-hb.getBoundingClientRect().left+'px';M.className=Q.className='jbm';N.className='jbh';Q.style.left=x0;hb.style.setProperty('--hbx',x0);N.append(Q);hb.querySelectorAll('.jbh').forEach(e=>e.remove());hb.append(N);box.replaceChildren(base,M);
+ const hb=document.querySelector('.hb'),M=GL?GL.C:cv(W*q,H*q),N=document.createElement('div'),Q=cv(W*q,H*q),x0=-hb.getBoundingClientRect().left+'px';M.className=Q.className='jbm';N.className='jbh';Q.style.left=x0;hb.style.setProperty('--hbx',x0);N.append(Q);hb.querySelectorAll('.jbh').forEach(e=>e.remove());hb.append(N);if(!GL)M.style.opacity=Q.style.opacity=.55;box.replaceChildren(base,M);
  const old=_bgM&&_bgM.G;_bgM={L,G:GL,g:GL?null:M.getContext('2d'),h:Q.getContext('2d'),M,t:_bgM?_bgM.t:20,l:0};if(old)old.g.getExtension('WEBGL_lose_context')?.loseContext();bgPaint();if(!window._bgO){window._bgO=1;bgTick()}}
 function bgPaint(){const {L,G,g,h,M,t}=_bgM;h.globalCompositeOperation='copy';if(G){G.draw(t);h.drawImage(M,0,0);return}g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='copy';g.fillStyle='rgba(0,0,0,0)';g.fillRect(0,0,M.width,M.height);g.globalCompositeOperation='screen';
  L.forEach(e=>{if(e.k===2){const T=t-20,r=T*.08,z=e.s*(1+.07*Math.sin(T*.19));g.setTransform(Math.cos(r)*z,Math.sin(r)*z,-Math.sin(r)*z,Math.cos(r)*z,e.x+13*e.m*Math.sin(T*.13),e.y+11*e.m*Math.sin(T*.17));g.globalAlpha=1;g.drawImage(e.C,-e.C.width/2,-e.C.width/2);return}
