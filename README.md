@@ -17,11 +17,13 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Guľa s nálepkou](#hlavicka-gula-nalepka)
 - [Guľa s textom ako družica](#hlavicka-gula-druzica)
 - [Svietiaca guľa](#hlavicka-gula-svietiaca)
+- [Riadok s logami](#hlavicka-loga-riadok)
 
 **Drobnosti**  
 - [Ikonky: káva, slnko, oblak, mesiac](#ikonky-kava-slnko)
 - [Ikonky: prázdne slnko, plné slnko, mesiac](#ikonky-slnko-mesiac)
 - [Text pri prihlásení](#text-prihlasenia)
+- [Nové ikony appky](#ikona-appky)
 
 ## Celý vzhľad
 
@@ -149,6 +151,19 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 
 ![Svietiaca guľa – prehľad obrazoviek](obrazky/hlavicka-gula-svietiaca.jpg)
 
+<a id="hlavicka-loga-riadok"></a>
+### Riadok s logami
+
+- **Vetva:** [`archiv/hlavicka-loga-riadok`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-loga-riadok), krok `4bdfff8`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Nad mesiacom v rozbalenej hlavičke bol samostatný riadok, vľavo TV JOJ a vpravo 24. V zbalenej sa schoval.
+- **Prečo skončila:** Riadok zaberal miesto navyše a 24 sa opakovala. Logo TV JOJ sa presunulo do riadku s počtom služieb.
+- **Dá sa z nej vytiahnuť:** riadok s dvoma logami
+
+![Riadok s logami – detail](obrazky/hlavicka-loga-riadok-detail.jpg)
+
+![Riadok s logami – prehľad obrazoviek](obrazky/hlavicka-loga-riadok.jpg)
+
 ## Drobnosti
 
 <a id="ikonky-kava-slnko"></a>
@@ -189,6 +204,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 ![Text pri prihlásení – detail](obrazky/text-prihlasenia-detail.jpg)
 
 ![Text pri prihlásení – prehľad obrazoviek](obrazky/text-prihlasenia.jpg)
+
+<a id="ikona-appky"></a>
+### Nové ikony appky
+
+- **Vetva:** [`archiv/ikona-appky`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/ikona-appky), krok `926e439`, súbory `icons/ikona-kalendar-logo.svg` a `icons/ikona-logo.svg`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Kalendár s veľkým logom namiesto riadkov služieb a samotné logo.
+- **Prečo skončila:** Ikona sa nemala meniť, len doplniť. Do pôvodnej sa pridalo malé logo medzi riadky.
+- **Dá sa z nej vytiahnuť:** obe ikony ako vektor
+
+![Nové ikony appky](obrazky/ikona-appky.jpg)
 
 ## Neuložené
 

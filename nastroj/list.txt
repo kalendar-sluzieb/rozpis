@@ -11,3 +11,5 @@ hlavicka-gula-svietiaca e1ebb1e
 ikonky-kava-slnko 1b79410
 ikonky-slnko-mesiac 58f505a
 text-prihlasenia 40376fa
+hlavicka-loga-riadok 4bdfff8
+ikona-appky 926e439
