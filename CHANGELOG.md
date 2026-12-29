@@ -2,6 +2,9 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.254 – 29. 12. 2026
+- Okná s dlhším obsahom sa dajú potiahnutím hore zväčšiť takmer na celý displej. Potiahnutie dole ich zmenší a potom zavrie, ťuknutie na čiarku hore veľkosť prepína.
+
 ## 0.8.253 – 29. 12. 2026
 - Živá služba: keď práve robíš, hlavička ukazuje zostávajúci čas a priebeh. Po skončení sa plynule zmení na ďalšiu službu.
 - Každé okno sa dá zavrieť potiahnutím prsta dole.
