@@ -1,0 +1,13 @@
+vzhlad-prechody 4479bb3
+vzhlad-monochrom c951312
+vzhlad-bez-ramikov a5bcbc6
+vzhlad-podla-nastaveni 3e30d87
+vzhlad-3d cfc916c
+hlavicka-kruh bc21c47
+hlavicka-gula-prva 672bd72
+hlavicka-gula-nalepka b117843
+hlavicka-gula-druzica e39b464
+hlavicka-gula-svietiaca e1ebb1e
+ikonky-kava-slnko 1b79410
+ikonky-slnko-mesiac 58f505a
+text-prihlasenia 40376fa

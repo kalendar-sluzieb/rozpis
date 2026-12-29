@@ -1,0 +1,204 @@
+# Archív nepoužitých verzií
+
+Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetvu `archiv/…` s celou appkou v tom stave. Do appky sa nenasadzujú, tá ide len z `main`. Mená na obrázkoch sú vymyslené.
+
+## Obsah
+
+**Celý vzhľad**  
+- [Prechody namiesto rámikov](#vzhlad-prechody)
+- [Monochromatický vzhľad](#vzhlad-monochrom)
+- [Karty bez rámikov s ikonkami](#vzhlad-bez-ramikov)
+- [Celá appka v štýle Nastavení](#vzhlad-podla-nastaveni)
+- [Celá appka v 3D](#vzhlad-3d)
+
+**Hlavička**  
+- [Plochý kruh](#hlavicka-kruh)
+- [Prvá 3D guľa](#hlavicka-gula-prva)
+- [Guľa s nálepkou](#hlavicka-gula-nalepka)
+- [Guľa s textom ako družica](#hlavicka-gula-druzica)
+- [Svietiaca guľa](#hlavicka-gula-svietiaca)
+
+**Drobnosti**  
+- [Ikonky: káva, slnko, oblak, mesiac](#ikonky-kava-slnko)
+- [Ikonky: prázdne slnko, plné slnko, mesiac](#ikonky-slnko-mesiac)
+- [Text pri prihlásení](#text-prihlasenia)
+
+## Celý vzhľad
+
+<a id="vzhlad-prechody"></a>
+### Prechody namiesto rámikov
+
+- **Vetva:** [`archiv/vzhlad-prechody`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/vzhlad-prechody), krok `4479bb3`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Karty bez rámikov s farebnými prechodmi, krúžok zostávajúceho času v hlavičke, ikonky pri službách a štatistikách.
+- **Prečo skončila:** Nový vzhľad sa nepáčil.
+- **Dá sa z nej vytiahnuť:** krúžok času, ikonky štatistík, prechody na kartách
+
+![Prechody namiesto rámikov – prehľad obrazoviek](obrazky/vzhlad-prechody.jpg)
+
+<a id="vzhlad-monochrom"></a>
+### Monochromatický vzhľad
+
+- **Vetva:** [`archiv/vzhlad-monochrom`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/vzhlad-monochrom), krok `c951312`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Predošlý vzhľad, ale ovládanie je sivobiele a farbu majú len služby. V Nastaveniach je prepínač nového a pôvodného vzhľadu.
+- **Prečo skončila:** Nový vzhľad sa nepáčil.
+- **Dá sa z nej vytiahnuť:** sivobiele ovládanie, sivé koleso mien, prepínač vzhľadu
+
+![Monochromatický vzhľad – prehľad obrazoviek](obrazky/vzhlad-monochrom.jpg)
+
+<a id="vzhlad-bez-ramikov"></a>
+### Karty bez rámikov s ikonkami
+
+- **Vetva:** [`archiv/vzhlad-bez-ramikov`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/vzhlad-bez-ramikov), krok `a5bcbc6`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Pôvodný vzhľad, z nového zostali len karty služieb bez rámikov a ikonky rána, dňa a večera.
+- **Prečo skončila:** Nepáčilo sa.
+- **Dá sa z nej vytiahnuť:** karty bez rámikov, ikonky rána, dňa a večera
+
+![Karty bez rámikov s ikonkami – prehľad obrazoviek](obrazky/vzhlad-bez-ramikov.jpg)
+
+<a id="vzhlad-podla-nastaveni"></a>
+### Celá appka v štýle Nastavení
+
+- **Vetva:** [`archiv/vzhlad-podla-nastaveni`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/vzhlad-podla-nastaveni), krok `3e30d87`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Dlaždice z Nastavení a prihlásenia prenesené na hlavičku, dni aj ostatné okná.
+- **Prečo skončila:** Nepáčilo sa, Nastavenia ostali len pri sebe.
+- **Dá sa z nej vytiahnuť:** jednotné dlaždice v hlavičke a na dňoch
+
+![Celá appka v štýle Nastavení – prehľad obrazoviek](obrazky/vzhlad-podla-nastaveni.jpg)
+
+<a id="vzhlad-3d"></a>
+### Celá appka v 3D
+
+- **Vetva:** [`archiv/vzhlad-3d`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/vzhlad-3d), krok `cfc916c`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** WebGL kreslí dlaždice ako kvádre so svetlom, tieňom a hĺbkou, vlastné služby svietia. Scéna reaguje na posun, prst a náklon telefónu. **Štandardne vypnuté**, zapína sa v Nastavenia → Aplikácia → 3D vzhľad. Obsahuje aj svietiacu guľu.
+- **Prečo skončila:** Bol to test, do appky sa nechcel. Plynulosť a batéria na telefóne nie sú zmerané.
+- **Dá sa z nej vytiahnuť:** 3D PIN klávesnica, 3D koleso mien, svietiace služby, zatlačenie dlaždice pri dotyku
+
+![Celá appka v 3D – animácia](obrazky/vzhlad-3d.gif)
+
+![Celá appka v 3D – prehľad obrazoviek](obrazky/vzhlad-3d.jpg)
+
+## Hlavička
+
+<a id="hlavicka-kruh"></a>
+### Plochý kruh
+
+- **Vetva:** [`archiv/hlavicka-kruh`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-kruh), krok `bc21c47`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Stred zbalenej hlavičky ako kruh podľa prihlásenia: mesiac, služba a odpočet.
+- **Prečo skončila:** Nahradila ho guľa, tá sa tiež nepoužila.
+- **Dá sa z nej vytiahnuť:** kruhový stred bez WebGL
+
+![Plochý kruh – detail](obrazky/hlavicka-kruh-detail.jpg)
+
+![Plochý kruh – prehľad obrazoviek](obrazky/hlavicka-kruh.jpg)
+
+<a id="hlavicka-gula-prva"></a>
+### Prvá 3D guľa
+
+- **Vetva:** [`archiv/hlavicka-gula-prva`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-gula-prva), krok `672bd72`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Farebná guľa s vytlačenou službou, okolo nej obieha mesiac, deň, čas a odpočet. Bez WebGL, len CSS a SVG.
+- **Prečo skončila:** Obiehajúci text bol neprehľadný.
+- **Dá sa z nej vytiahnuť:** obiehajúci text v SVG
+
+![Prvá 3D guľa – animácia](obrazky/hlavicka-gula-prva.gif)
+
+![Prvá 3D guľa – prehľad obrazoviek](obrazky/hlavicka-gula-prva.jpg)
+
+<a id="hlavicka-gula-nalepka"></a>
+### Guľa s nálepkou
+
+- **Vetva:** [`archiv/hlavicka-gula-nalepka`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-gula-nalepka), krok `b117843`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Skutočná 3D guľa (WebGL) s nálepkou služby, mesiacom a odpočtom na povrchu, vzadu deň a čas. Otáča sa prstom so zotrvačnosťou a náklonom telefónu.
+- **Prečo skončila:** Nezapadala do appky, text nemal byť na guli.
+- **Dá sa z nej vytiahnuť:** otáčanie prstom, náklon telefónu, nálepka na guli
+
+![Guľa s nálepkou – animácia](obrazky/hlavicka-gula-nalepka.gif)
+
+![Guľa s nálepkou – prehľad obrazoviek](obrazky/hlavicka-gula-nalepka.jpg)
+
+<a id="hlavicka-gula-druzica"></a>
+### Guľa s textom ako družica
+
+- **Vetva:** [`archiv/hlavicka-gula-druzica`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-gula-druzica), krok `e39b464`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Tmavá guľa s nálepkou, okolo nej v priestore obieha pás textu: vpredu ju prekrýva, vzadu sa schová. Hlavička sa rozbaľuje potiahnutím nadol a úchytkou namiesto šípky.
+- **Prečo skončila:** Text mal obiehať v rovine a guľa bola malá.
+- **Dá sa z nej vytiahnuť:** pás textu v priestore, rozbalenie hlavičky potiahnutím
+
+![Guľa s textom ako družica – animácia](obrazky/hlavicka-gula-druzica.gif)
+
+![Guľa s textom ako družica – prehľad obrazoviek](obrazky/hlavicka-gula-druzica.jpg)
+
+<a id="hlavicka-gula-svietiaca"></a>
+### Svietiaca guľa
+
+- **Vetva:** [`archiv/hlavicka-gula-svietiaca`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-gula-svietiaca), krok `e1ebb1e`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Názov služby je vyrezaný do hrubého plášťa a jadro cez neho žiari ako planéta pred výbuchom. Lúče menia smer pri otáčaní, text obieha po obvode. Slabšia žiara je o krok skôr (`a07a727`).
+- **Prečo skončila:** Nakoniec sa guľa v hlavičke nechcela.
+- **Dá sa z nej vytiahnuť:** lúče, vyrezaný text so žiarou, kruh textu po obvode, rozbalenie potiahnutím
+
+![Svietiaca guľa – animácia](obrazky/hlavicka-gula-svietiaca.gif)
+
+![Svietiaca guľa – prehľad obrazoviek](obrazky/hlavicka-gula-svietiaca.jpg)
+
+## Drobnosti
+
+<a id="ikonky-kava-slnko"></a>
+### Ikonky: káva, slnko, oblak, mesiac
+
+- **Vetva:** [`archiv/ikonky-kava-slnko`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/ikonky-kava-slnko), krok `1b79410`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Ikonka pri názve služby podľa začiatku: káva, slnko, slnko s oblakom, mesiac.
+- **Prečo skončila:** Slnko s oblakom pôsobilo ako predpoveď počasia.
+- **Dá sa z nej vytiahnuť:** ikonka kávy, sada podľa času
+
+![Ikonky: káva, slnko, oblak, mesiac – detail](obrazky/ikonky-kava-slnko-detail.jpg)
+
+![Ikonky: káva, slnko, oblak, mesiac – prehľad obrazoviek](obrazky/ikonky-kava-slnko.jpg)
+
+<a id="ikonky-slnko-mesiac"></a>
+### Ikonky: prázdne slnko, plné slnko, mesiac
+
+- **Vetva:** [`archiv/ikonky-slnko-mesiac`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/ikonky-slnko-mesiac), krok `58f505a`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Od 4:00 prázdne slnko, od 9:30 plné slnko, od 13:00 mesiac.
+- **Prečo skončila:** Nahradili ich hodinky, tie sú v appke.
+- **Dá sa z nej vytiahnuť:** tri ikonky podľa začiatku služby
+
+![Ikonky: prázdne slnko, plné slnko, mesiac – detail](obrazky/ikonky-slnko-mesiac-detail.jpg)
+
+![Ikonky: prázdne slnko, plné slnko, mesiac – prehľad obrazoviek](obrazky/ikonky-slnko-mesiac.jpg)
+
+<a id="text-prihlasenia"></a>
+### Text pri prihlásení
+
+- **Vetva:** [`archiv/text-prihlasenia`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/text-prihlasenia), krok `40376fa`
+- **Dátum:** 28. 12. 2026
+- **Čo to je:** Nadpis „Tvoje služby vždy po ruke" a prehľad toho, čo sa dá po prihlásení robiť.
+- **Prečo skončila:** Nepáčil sa, ostal pôvodný text.
+- **Dá sa z nej vytiahnuť:** znenie textu
+
+![Text pri prihlásení – detail](obrazky/text-prihlasenia-detail.jpg)
+
+![Text pri prihlásení – prehľad obrazoviek](obrazky/text-prihlasenia.jpg)
+
+## Neuložené
+
+Len ako poznámka, kód sa nezachoval: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov. Bez kódu ostali aj nápady: budík pred službou, server na PIN-y.
+
+## Ako pridať ďalšiu vec
+
+1. Odmietnutú verziu ulož ako vetvu `archiv/<kategoria>-<nazov>` (`vzhlad`, `hlavicka`, `ikonky`, `text`, prípadne nová kategória).
+2. Obrázky sprav nástrojom v `nastroj/`: `shot.js` odfotí obrazovky s vymyslenými menami, `make.py` ich zloží. Pohyblivé veci aj ako GIF.
+3. Do tohto súboru pridaj názov, vetvu, dátum, popis, prečo skončila a čo sa z nej dá vytiahnuť.
+4. Nikdy sem nepatria skutočné mená na obrázkoch, kontakty, PIN-y ani ID neverejných tabuliek.
+
+Pri návrate sa z vetvy prenáša len daná vec do aktuálnej appky, nie celá stará verzia.
