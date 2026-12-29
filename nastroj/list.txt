@@ -16,3 +16,4 @@ ikona-appky 926e439
 hlavicka-logo-pocty 941c906
 hlavicka-logo-mesiac 52caa23
 vzhlad-joj-televizny 2a5fd82
+vzhlad-24-cisty 4e10170

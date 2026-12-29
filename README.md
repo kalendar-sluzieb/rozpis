@@ -11,6 +11,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Celá appka v štýle Nastavení](#vzhlad-podla-nastaveni)
 - [Celá appka v 3D](#vzhlad-3d)
 - [Televízny vzhľad JOJ](#vzhlad-joj-televizny)
+- [Čistý vzhľad 24](#vzhlad-24-cisty)
 
 **Hlavička**  
 - [Plochý kruh](#hlavicka-kruh)
@@ -97,6 +98,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** prelet šikmých pásov pri zmene mesiaca, točiaca sa špirála pri načítaní, červené „DNES“ s bodkou, obrázok na zdieľanie, farby kolesa mien
 
 ![Televízny vzhľad JOJ – prehľad obrazoviek](obrazky/vzhlad-joj-televizny.jpg)
+
+<a id="vzhlad-24-cisty"></a>
+### Čistý vzhľad 24
+
+- **Vetva:** [`archiv/vzhlad-24-cisty`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/vzhlad-24-cisty), krok `4e10170`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Celá appka v hlbokej modrej z loga 24, ploché karty bez rámikov, jedna červená, moje služby plnou farbou, písmo Geist, jemné šikmé svetlo za hlavičkou.
+- **Prečo skončila:** Nepáčila sa.
+- **Dá sa z nej vytiahnuť:** plná farba mojich služieb, hlboká modrá, svetlo za hlavičkou, točiaca sa špirála pri načítaní, obrázok na zdieľanie
+
+![Čistý vzhľad 24 – prehľad obrazoviek](obrazky/vzhlad-24-cisty.jpg)
 
 ## Hlavička
 
