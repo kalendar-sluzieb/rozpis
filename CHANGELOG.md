@@ -2,6 +2,11 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.260 – 29. 12. 2026
+- Nastavenia majú jednotný vzhľad: každá položka je rovnaká dlaždica s ikonkou, šípka znamená, že sa otvorí ďalšie okno.
+- Rovnaký vzhľad má aj výber zdroja dokumentu.
+- Prihlásenie: v strede kruhu s menami je logo.
+
 ## 0.8.259 – 29. 12. 2026
 - Pri každej službe sú malé hodinky, ručičky ukazujú jej začiatok.
 - 24R sa všade píše bez #1 a #2, aj v exporte do kalendára.

@@ -1074,7 +1074,7 @@ html body #days .day .s.free{padding-left:9px!important}.dp{width:12px;height:12
 </div>
 <script>
 const ALL={};
-const VERSION='0.8.259';setTimeout(()=>{document.getElementById('ver').textContent='verzia '+VERSION});const SC={'RN/TS':'b','SP1':'g','SP2':'g','SP3':'g','SP/RN':'p','TS/SP/RN':'p','24R #1':'rd','24R #2':'rd','24S':'rd','24P':'rd'};const slN=t=>String(t).replace(/ #\d$/,'');const DAYFULL={pi:'piatok',so:'sobota',ne:'nedeľa',po:'pondelok',ut:'utorok',st:'streda','št':'štvrtok'};let cur=null,who=null;const CC={b:'var(--b)',g:'var(--g)',y:'var(--y)',p:'var(--p)',w:'var(--w)',o:'var(--o)',r:'var(--r)'};
+const VERSION='0.8.260';setTimeout(()=>{document.getElementById('ver').textContent='verzia '+VERSION});const SC={'RN/TS':'b','SP1':'g','SP2':'g','SP3':'g','SP/RN':'p','TS/SP/RN':'p','24R #1':'rd','24R #2':'rd','24S':'rd','24P':'rd'};const slN=t=>String(t).replace(/ #\d$/,'');const DAYFULL={pi:'piatok',so:'sobota',ne:'nedeľa',po:'pondelok',ut:'utorok',st:'streda','št':'štvrtok'};let cur=null,who=null;const CC={b:'var(--b)',g:'var(--g)',y:'var(--y)',p:'var(--p)',w:'var(--w)',o:'var(--o)',r:'var(--r)'};
 const $=id=>document.getElementById(id);
 const LOADER='<div class="ldr" role="status" aria-label="Načítava sa"><div class="lb"><i></i><i></i><i></i><i></i><i></i></div></div>';
 const CAL_SVG='<svg class="ci" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4.5"/><path d="M3 10.5h18M8 3v4M16 3v4"/></svg>';
@@ -2247,7 +2247,7 @@ new MutationObserver(l=>l.forEach(q=>q.addedNodes.forEach(n=>{if(n.classList&&n.
 function cmpGo(d){cmpClose();setTimeout(()=>{const e=document.getElementById('d-'+d);if(e)e.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},RM?0:280)}
 {const _rf=refresh;refresh=function(f){const r=_rf.apply(this,arguments);try{cmpRefresh(f)}catch(e){}return r};const _rd=renderDays;renderDays=function(){const r=_rd.apply(this,arguments);try{cmpPaint()}catch(e){}return r};const _rh=renderHero;renderHero=function(){const r=_rh.apply(this,arguments);try{cmpPaint()}catch(e){}return r}}
 
-;(()=>{const BUILD='20261229T125125';let busy=0,last=0;
+;(()=>{const BUILD='20261229T134102';let busy=0,last=0;
 async function chk(){if(busy||BUILD.indexOf('__')===0)return;const n=Date.now();if(n-last<20000)return;last=n;busy=1;
  try{const r=await fetch('index.html?v='+n,{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/BUILD='([0-9T]+)'/);
   if(m&&m[1]!==BUILD){let c=0;try{c=+sessionStorage.getItem('kal_rl')||0}catch(e){}
