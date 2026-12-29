@@ -15,6 +15,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - Radšej odporúčanie než séria otázok.
 - **Každú zmenu appky daj najprv do interaktívneho náhľadu** (súkromný artifact „Náhľad rozpisu služieb" v účte vlastníka, stále ten istý odkaz). Screenshot nestačí.
 - **Nahrávaj až po výslovnom „nahraj"**, pri každej verzii zvlášť. Všeobecný súhlas sa neráta.
+- **Odmietnuté a vyhodené veci sa vždy archivujú** (trvalý súhlas vlastníka): vetva `archiv/<kategoria>-<nazov>` s celou appkou v tom stave a záznam vo vetve `archiv/prehlad` (README: obrázky, prípadne GIF, dátum, popis, prečo skončila, čo sa dá vytiahnuť). Mená na obrázkoch vymyslené, nástroj na fotenie je v `archiv/prehlad` v `nastroj/`. Archív nemaž. Keď sa má niečo vrátiť, prenes len danú vec do aktuálnej verzie.
 - Pred odovzdaním otestuj v reálnom prehliadači a povedz, čo si overil a čo nie.
 - Pri artifactoch hovor „vytvorený/aktualizovaný", nie „publikovaný".
 
