@@ -13,6 +13,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - Všetko po slovensky, stručne a k veci. Krátke zhrnutie výsledku, žiadne rozprávanie krokov.
 - Pokyny sú často diktované hlasom. Čítaj zámer, nie doslovné slová. Ak je zmena lacná, urob najrozumnejšiu verziu a povedz, čo si zvolil. Pýtaj sa len pri nevratných rozhodnutiach.
 - Radšej odporúčanie než séria otázok.
+- **„Vráť to, čo zmizlo":** hľadaj `Preč` v `CHANGELOG.md`, vezmi kód verzie pred ňou (`git show <commit>:index.html`) a prenes len danú vec. Ak tam nie je, pozri `archiv/prehlad`.
 - **Každú zmenu appky daj najprv do interaktívneho náhľadu** (súkromný artifact „Náhľad rozpisu služieb" v účte vlastníka, stále ten istý odkaz). Screenshot nestačí.
 - **Nahrávaj až po výslovnom „nahraj"**, pri každej verzii zvlášť. Všeobecný súhlas sa neráta.
 - **Odmietnuté a vyhodené veci sa vždy archivujú** (trvalý súhlas vlastníka): vetva `archiv/<kategoria>-<nazov>` s celou appkou v tom stave a záznam vo vetve `archiv/prehlad` (README: obrázky, prípadne GIF, dátum, popis, prečo skončila, čo sa dá vytiahnuť). Mená na obrázkoch vymyslené, nástroj na fotenie je v `archiv/prehlad` v `nastroj/`. Archív nemaž. Keď sa má niečo vrátiť, prenes len danú vec do aktuálnej verzie.
@@ -104,7 +105,7 @@ Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičko
 1. `git pull --rebase origin main`
 2. V `index.html` zvýš `VERSION` (posledné číslo +1) a nastav `BUILD='YYYYMMDDTHHMMSS'` na aktuálny čas. Bez zmeny `BUILD` sa zariadenia neaktualizujú.
 3. Rýchly test v prehliadači.
-4. Dopíš verziu navrch `CHANGELOG.md` (čo je nové a opravené, zrozumiteľne pre používateľa, bez osobných údajov a bezpečnostných detailov).
+4. Dopíš verziu navrch `CHANGELOG.md` (čo je nové a opravené, zrozumiteľne pre používateľa, bez osobných údajov a bezpečnostných detailov). Čo z appky zmizlo alebo sa nahradilo, zapíš riadkom `- **Preč:** …`. Pod nadpis predošlej verzie doplň odkaz `[kód <commit>]`, ak chýba.
 5. Pridaj zmenené súbory po jednom, commit `0.8.NNN: stručný popis po slovensky`, `git push origin HEAD:main`.
 6. Napíš číslo verzie a čo je v nej. Pages nasadí do 1–2 minút.
 

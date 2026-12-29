@@ -1,49 +1,79 @@
 # Zmeny
 
-Prehľad verzií appky, najnovšia hore.
+Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
 ## 0.8.262 – 29. 12. 2026
+[kód fa8c2de](https://github.com/kalendar-sluzieb/rozpis/tree/fa8c2de)
+
 - Služby, víkendy a karta dňa pod mini kalendárom sú bez farebného pásika na ľavom okraji.
 - Dnešný deň nemá rámček okolo celej karty. „Dnes" je štítok v štýle názvu dňa a svieti a pulzuje spolu s kalendárikom.
 - Víkendy a sviatky majú fialový kalendárik.
 - Opravené: dlhší názov sviatku pod mini kalendárom sa na úzkom displeji zmestí.
+- **Preč:** farebný pásik na ľavom okraji služieb, víkendových kariet a karty pod mini kalendárom.
+- **Preč:** fialový rámček okolo karty dnešného dňa.
+- **Preč:** bodka pri nápise „Dnes".
 
 ## 0.8.261 – 29. 12. 2026
+[kód d6fb776](https://github.com/kalendar-sluzieb/rozpis/tree/d6fb776)
+
 - Po odhlásení sa zo zariadenia vymažú aj uložené kontakty.
 
 ## 0.8.260 – 29. 12. 2026
+[kód 85220ac](https://github.com/kalendar-sluzieb/rozpis/tree/85220ac)
+
 - Nastavenia majú jednotný vzhľad: každá položka je rovnaká dlaždica s ikonkou, šípka znamená, že sa otvorí ďalšie okno.
 - Rovnaký vzhľad má aj výber zdroja dokumentu.
 - Prihlásenie: v strede kruhu s menami je logo.
+- **Preč:** pôvodný vzhľad Nastavení.
+- **Preč:** ikonka postavy v strede kruhu s menami.
 
 ## 0.8.259 – 29. 12. 2026
+[kód 5af04d1](https://github.com/kalendar-sluzieb/rozpis/tree/5af04d1)
+
 - Pri každej službe sú malé hodinky, ručičky ukazujú jej začiatok.
 - 24R sa všade píše bez #1 a #2, aj v exporte do kalendára.
 - Porovnanie s plánom: prehodené mená medzi dvoma 24R sa už neukazujú ako rozdiel.
 - Opravené: riadok s vlastnou službou bol zbytočne vyšší ako ostatné.
+- **Preč:** čísla #1 a #2 pri 24R.
 
 ## 0.8.258 – 29. 12. 2026
+[kód af35288](https://github.com/kalendar-sluzieb/rozpis/tree/af35288)
+
 - Mini kalendár: po prepnutí je v aktuálnom mesiaci vždy vybraný dnešný deň.
 - Detail mesiaca: medzi mesiacmi sa dá prechádzať potiahnutím prsta alebo šípkami.
 - Nová obrazovka pre mesiac, ktorý ešte nemá rozpis, nenašiel sa alebo sa nepodarilo načítať. Rovnaká je v rozpise aj v detaile mesiaca.
 - Admin panel: Detail mesiaca a Zdroj dokumentu majú rovnaké tlačidlá ako zvyšok nastavení a hneď vidno, ktorý zdroj sa číta.
+- **Preč:** pôvodná hláška pre mesiac bez rozpisu.
 
 ## 0.8.257 – 29. 12. 2026
+[kód 41ba1de](https://github.com/kalendar-sluzieb/rozpis/tree/41ba1de)
+
 - Nastavenia: voľba porovnávania rozpisu má rovnaký vzhľad ako tlačidlá exportu.
+- **Preč:** pôvodný vzhľad voľby porovnávania.
 
 ## 0.8.256 – 29. 12. 2026
+[kód 857ae48](https://github.com/kalendar-sluzieb/rozpis/tree/857ae48)
+
 - Admin panel: rozpis sa dá porovnávať s plánom alebo s dispozíciami, prípadne porovnávanie vypnúť. Aktívne je vždy len jedno.
 - Porovnanie s dispozíciami ukáže služby v dňoch, keď človek chcel voľno, nič nezadal alebo zadal inú službu. Má azúrovú farbu, plán zostáva žltý.
 - Oprava: porovnanie s plánom sa nezacyklí, keď plánovacia tabuľka nie je odomknutá.
+- **Preč:** samostatný prepínač „Porovnávať s plánom".
 
 ## 0.8.255 – 29. 12. 2026
+[kód 55b40b8](https://github.com/kalendar-sluzieb/rozpis/tree/55b40b8)
+
 - Hlavička pred dnešnou službou odpočítava, za koľko začína, namiesto textu „Pracuješ dnes“.
 - Tabuľka dispozícií: guma v ľavom hornom rohu zruší zvýraznený stĺpec aj riadok.
+- **Preč:** text „Pracuješ dnes" v hlavičke.
 
 ## 0.8.254 – 29. 12. 2026
+[kód 453a020](https://github.com/kalendar-sluzieb/rozpis/tree/453a020)
+
 - Okná s dlhším obsahom sa dajú potiahnutím hore zväčšiť takmer na celý displej. Potiahnutie dole ich zmenší a potom zavrie, ťuknutie na čiarku hore veľkosť prepína.
 
 ## 0.8.253 – 29. 12. 2026
+[kód bc0cfec](https://github.com/kalendar-sluzieb/rozpis/tree/bc0cfec)
+
 - Živá služba: keď práve robíš, hlavička ukazuje zostávajúci čas a priebeh. Po skončení sa plynule zmení na ďalšiu službu.
 - Každé okno sa dá zavrieť potiahnutím prsta dole.
 - Guličky dispozícií priletia pri otvorení karty k menám a po zavretí sa vrátia.
@@ -52,47 +82,70 @@ Prehľad verzií appky, najnovšia hore.
 - Tabuľka dispozícií: ťuknutie na meno zvýrazní stĺpec, na políčko stĺpec aj riadok, na deň otvorí jeho kartu.
 
 ## 0.8.252 – 29. 12. 2026
+[kód 44d4fb6](https://github.com/kalendar-sluzieb/rozpis/tree/44d4fb6)
+
 - Nové prihlasovanie: po ťuknutí na meno sa v tom istom okne plynule otvorí zadanie PIN-u a správny PIN potvrdí zelená fajka.
 - Koleso mien sa pomaly otáča, farby idú dookola ako dúha a mená sa prispôsobia veľkosti displeja.
 - Kratší text pri výbere mena.
 - Oprava: odkaz Obnoviť pôvodný PIN sa ukáže len tomu, kto si PIN na danom zariadení zmenil.
+- **Preč:** pôvodný výber mena a samostatné okno na PIN.
 
 ## 0.8.251 – 28. 12. 2026
+[kód 0a45e86](https://github.com/kalendar-sluzieb/rozpis/tree/0a45e86)
+
 - Tabuľka dispozícií má dole riadok Služby so súčtom zadaných služieb pre každého človeka.
 - Oprava: dve služby zadané v jednom políčku sa zobrazia správne. Políčko aj gulička sa rozdelia na dve farby a v karte dňa je človek pri oboch službách.
 - Nastavenia: Zobraziť dispozície je tlačidlo v rovnakom štýle ako export.
 
 ## 0.8.250 – 28. 12. 2026
+[kód 1f68336](https://github.com/kalendar-sluzieb/rozpis/tree/1f68336)
+
 - Nové: ťuknutím na počet služieb, krátkych, víkendov alebo služieb na 24ke v hlavičke rozpis skáče po týchto službách v zobrazenom mesiaci, od prvej po poslednú a znova dokola.
 - V mini kalendári sa namiesto skoku vyberie daný deň.
 
 ## 0.8.249 – 28. 12. 2026
+[kód 3047e75](https://github.com/kalendar-sluzieb/rozpis/tree/3047e75)
+
 - Nové: tabuľka dispozícií na celý mesiac v rovnakom rozložení ako pôvodný hárok. Je v Nastaveniach v sekcii Rozpis pre všetkých prihlásených, mesiace sa prepínajú šípkami alebo potiahnutím prsta.
 - Z karty dispozícií dňa zmizla veta o farbách v starších mesiacoch.
+- **Preč:** veta o farbách v karte dispozícií.
 
 ## 0.8.248 – 28. 12. 2026
+[kód c332905](https://github.com/kalendar-sluzieb/rozpis/tree/c332905)
+
 - Mini kalendár: po ťuknutí zapulzuje len vybraný deň, ostatné dni sa už nevykresľujú odznova.
 - Mini kalendár: „Zobraziť v rozpise" je ikona v riadku služby vedľa pridania do kalendára, veľké tlačidlo zmizlo.
+- **Preč:** veľké tlačidlo „Zobraziť v rozpise" pod mini kalendárom.
 
 ## 0.8.247 – 28. 12. 2026
+[kód ce24ca8](https://github.com/kalendar-sluzieb/rozpis/tree/ce24ca8)
+
 - Appka prehliadaču oznamuje, že je už tmavá, aby jej neprefarboval vzhľad (Samsung Internet).
 - Pribudol tento prehľad zmien.
 
 ## 0.8.246 – 28. 12. 2026
+[kód 59989e1](https://github.com/kalendar-sluzieb/rozpis/tree/59989e1)
+
 - Nové: po ťuknutí na guličky pri dni sa otvorí karta dispozícií, teda kto môže akú službu, kto chce voľno a kto nič nezadal. Farby konkrétnych služieb fungujú od januára 2027.
 - Oprava: guličky ukazujú všetky farby z hárka, časť sa predtým pri čítaní strácala.
 
 ## 0.8.245 – 28. 12. 2026
+[kód e521bdc](https://github.com/kalendar-sluzieb/rozpis/tree/e521bdc)
+
 - Nové: prepínač Animácie v nastaveniach.
 - Nastavenia: sekcia Aplikácia s novým poradím, Zdroje údajov samostatne a „Obnoviť všetko" ako prvý riadok.
 
 ## 0.8.244 – 28. 12. 2026
+[kód 0485b60](https://github.com/kalendar-sluzieb/rozpis/tree/0485b60)
+
 - Každý zdroj údajov sa dá obnoviť samostatne.
 - Nové poradie sekcií v nastaveniach.
 - 24ka sa pri chybe skúsi načítať znova.
 - Pri pláne sa ukáže dôvod, keď sa nenačíta.
 
 ## Do 0.8.243 – 27. a 28. 12. 2026
+[kód 8331a07](https://github.com/kalendar-sluzieb/rozpis/tree/8331a07)
+
 Zmeny po presune na GitHub, ešte bez zvyšovania čísla verzie:
 - Porovnávanie s plánom a skok po rozdieloch (admin).
 - Automatická aktualizácia appky a zoznamu hárkov.
@@ -101,3 +154,5 @@ Zmeny po presune na GitHub, ešte bez zvyšovania čísla verzie:
 - Prehľadnejší export, zdieľanie ako text rovno kopíruje.
 - Návod na pridanie na plochu podľa prehliadača.
 - Animácie, tmavšie karty, dlhé mená bez troch bodiek.
+- **Preč:** prehľad zmien v Nastaveniach (naposledy v kóde `54c2a58`).
+- **Preč:** žltý pruh pri rozdieloch oproti plánu (naposledy v kóde `2c5128b`).
