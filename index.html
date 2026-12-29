@@ -66,7 +66,7 @@ h2{font-size:18px;margin:26px 2px 10px}
 h1{transition:font-size .2s}.sub,.src{max-height:48px;overflow:hidden;transition:max-height .25s,opacity .25s,margin .25s}
 
 .src.ok,.src.err{cursor:pointer}u{text-decoration:none}
-.tdy{display:inline-flex;align-items:center;gap:5px;font:600 10px inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);align-self:center}.tdy i{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:pu 1.6s ease-in-out infinite}
+
 @keyframes pu{50%{opacity:.3;transform:scale(1.6)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes slR{0%{opacity:0;transform:translate3d(60px,0,0)}40%{opacity:1;transform:translate3d(-6px,0,0)}70%{transform:translate3d(2px,0,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
@@ -85,7 +85,7 @@ h1{transition:font-size .2s}.sub,.src{max-height:48px;overflow:hidden;transition
 .nb2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:4px}.nb2 span{font-weight:600;color:var(--mut);font-size:18px}.ns{color:var(--mut);font-size:13px;margin-top:2px}
 .who2{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}.who2 button{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;border-radius:99px;font:500 13px inherit;cursor:pointer}.who2 button:active{transform:scale(.95)}
 .jab{margin-top:8px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--accs);color:var(--acc);border-radius:99px;padding:8px 14px;font:600 13px inherit;cursor:pointer}.jab.on{background:var(--acc);color:#10131c}
-@media(prefers-reduced-motion:reduce){.nx2,.days.anim .day,.days.slr,.days.sll,.mlist,.tdy i,.nx,.today .dt :is(.ci,.tdy){animation:none!important}.s,.bar i,.who button,.pc,h1,.sub,.src{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.nx2,.days.anim .day,.days.slr,.days.sll,.mlist,.nx,.today .dt :is(.ci,.tdy){animation:none!important}.s,.bar i,.who button,.pc,h1,.sub,.src{transition:none!important}}
 
 .nx.c{display:flex;align-items:center;gap:8px;margin:6px 0 0;padding:7px 12px;border-radius:12px;animation:none;font-size:14px;min-width:0}
 .nx.c b{font-size:15px;letter-spacing:-.01em;white-space:nowrap}.nx.c .nk{font:600 10px inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap}.nx.c .nt{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -96,8 +96,10 @@ h1{transition:font-size .2s}.sub,.src{max-height:48px;overflow:hidden;transition
 .nx.c{gap:7px}.nx.c .nt{font-size:13px}.nx.c .sl{flex:none;font:700 12px inherit;letter-spacing:.02em;color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:7px;padding:2px 8px;white-space:nowrap}
 .dt{align-items:center;gap:8px}.ci{flex:none;color:var(--mut)}
 .we .ci{color:var(--acc)}
-.today .dt :is(.ci,.tdy){color:color-mix(in srgb,var(--acc) 82%,#fff);filter:drop-shadow(0 0 3px var(--acc));animation:glow 2s ease-in-out infinite}.today .dt .tdy{font-weight:700}.today .dt .tdy i{background:currentColor;animation:none}
-@keyframes glow{50%{color:color-mix(in srgb,var(--acc) 45%,#fff);filter:drop-shadow(0 0 3px var(--acc)) drop-shadow(0 0 10px var(--acc))}}
+.today .dt :is(.ci,.tdy){color:var(--acc);filter:drop-shadow(0 0 3px var(--acc));animation:glow 2s ease-in-out infinite}
+@media(max-width:350px){.day.today .dt{gap:5px}.day.today .dt .tag{padding-left:4px;padding-right:4px;letter-spacing:0}}
+.today .dt .tdy{background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 55%,transparent)}
+@keyframes glow{50%{color:color-mix(in srgb,var(--acc) 86%,#fff);filter:drop-shadow(0 0 4px var(--acc)) drop-shadow(0 0 11px var(--acc))}}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acts .jab{margin-top:0;display:inline-flex;align-items:center;gap:7px}.jab.cal{background:transparent}.jab.cal.ok{background:var(--g);border-color:var(--g);color:#10131c}
 .nx2{margin:6px 0 0;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13px;min-width:0;animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
 .st2{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;white-space:nowrap;color:var(--mut)}.st2::-webkit-scrollbar{display:none}.st2 b{color:var(--fg)}.st2 span:first-child b{font-size:14px}
@@ -570,7 +572,7 @@ html body .mc-i .day.mc-fr .slots{grid-template-columns:1fr 1fr}
 /* 0.8.168 lem a hlavička dňa */
 html body .days.cv.cv.cv.cv.cv.cv .mc-b .mc-i{position:relative;isolation:isolate;overflow:visible;border:0;background:none}
 html body .days.cv.cv.cv.cv.cv.cv .mc-b .mc-i::after{content:"";position:absolute;inset:0;border-radius:20px;z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 100%,#fff 3%),var(--card));border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-.mc-top{margin-bottom:8px}
+.mc-top{margin-bottom:8px}.mc-top .dt{flex-wrap:wrap}
 .mc-top .dt b{font-size:19px}
 .mc-top .mc-tg{margin:0}
 html body .mc-top .mc-tg.hol{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
@@ -1614,7 +1616,7 @@ const VICON=v=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function toggleView(){setView(SET.view==='cal'?'list':'cal')}
 function VTILE(){const sw=Date.now()-(window.VSW||0)<700;return `<div class="vsg${sw?' sw':''}" role="button" tabindex="0" onclick="event.stopPropagation();toggleView()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();toggleView()}"><span class="ibtn sq vt" aria-label="Zobrazenie: ${VLAB(SET.view)}. Klepni pre prepnutie.">${VICON(SET.view)}</span></div>`}
 const mcT=t=>{const m=String(t).match(/(\d+):(\d+)\D+(\d+):(\d+)/);if(!m)return '';const f=(h,mi)=>(+h)+(+mi?':'+mi:'');return f(m[1],m[2])+'–'+f(m[3],m[4])};
-function mcHead(y,m,d){const dow=new Date(y,m,d).getDay(),we=dow===0||dow===6||!!holName(y,m,d),now=new Date(),td=now.getFullYear()===y&&now.getMonth()===m&&now.getDate()===d,tg=dayTag(y,m,d);return `<div class="top mc-top${we?' we':''}${td?' today':''}"><div class="dt">${CAL_SVG}<b>${d}</b><em class="tag">${MC_DN[dow]}</em>${td?'<span class="tdy"><i></i>dnes</span>':''}${tg}</div></div>`}
+function mcHead(y,m,d){const dow=new Date(y,m,d).getDay(),we=dow===0||dow===6||!!holName(y,m,d),now=new Date(),td=now.getFullYear()===y&&now.getMonth()===m&&now.getDate()===d,tg=dayTag(y,m,d);return `<div class="top mc-top${we?' we':''}${td?' today':''}"><div class="dt">${CAL_SVG}<b>${d}</b><em class="tag">${MC_DN[dow]}</em>${td?'<em class="tag tdy">dnes</em>':''}${tg}</div></div>`}
 const HOLN={'1-1':'Deň vzniku Slovenskej republiky','1-6':'Zjavenie Pána','5-1':'Sviatok práce','5-8':'Deň víťazstva nad fašizmom','7-5':'Sviatok sv. Cyrila a Metoda','8-29':'Výročie SNP','9-1':'Deň Ústavy SR','9-15':'Sedembolestná Panna Mária','11-1':'Sviatok všetkých svatých','11-17':'Deň boja za slobodu a demokraciu','12-24':'Štedrý deň','12-25':'1. sviatok vianočný','12-26':'2. sviatok vianočný'};
 function holName(y,m,d){const f=HOLN[(m+1)+'-'+d];if(f)return f;const e=easter(y),gf=new Date(e);gf.setDate(e.getDate()-2);const em=new Date(e);em.setDate(e.getDate()+1);if(gf.getMonth()===m&&gf.getDate()===d)return 'Veľký piatok';if(em.getMonth()===m&&em.getDate()===d)return 'Veľkonočný pondelok';return ''}
 function dayTag(y,m,d){const h=holName(y,m,d);if(h)return `<span class="mc-tg hol">${h}</span>`;return ''}
@@ -1791,7 +1793,7 @@ function renderDays(D,VR,mode){if(SET.view==='cal'&&ja){if(MC.k!==D.key)MC={k:D.
  const dc=$('days');dc.className='days';if(mode==='slr'||mode==='sll')void dc.offsetWidth;dc.className='days'+(mode?' '+mode:'');
  let lastWk=null;
  dc.innerHTML=VR.map((r,ix)=>{const we=r.type>=3,isT=cm&&r.d==td,isP=cm&&r.d<td;const wkH=wkHead(D,r.d),wk=wkH!==lastWk?(lastWk=wkH):'';
-  return (wk?wk:'')+`<div class="day ${we?'we':''}${isT?' today':''}" id="d-${r.d}" style="--i:${Math.min(ix,10)}"><div class="top"><div class="dt">${CAL_SVG}<b>${r.d}</b><em class="tag">${DAYFULL[r.dn]||r.dn}</em>${isT?'<span class="tdy"><i></i>dnes</span>':''}</div>${r.dispo.length?`<button type="button" class="dots" onclick="dpOpen(${r.d})" aria-label="Dispozície, ${r.d}. deň">`:'<div class="dots">'}${(()=>{const h=Math.ceil(r.dispo.length/2),f=c=>`<i style="${CC[c[0]]?'background:'+dpBg(c):c=='1'?'background:var(--fg);opacity:.5':''}"></i>`;return '<div class="dr">'+r.dispo.slice(0,h).map(f).join('')+'</div><div class="dr">'+r.dispo.slice(h).map(f).join('')+'</div>'})()}${r.dispo.length?'</button>':'</div>'}</div>
+  return (wk?wk:'')+`<div class="day ${we?'we':''}${isT?' today':''}" id="d-${r.d}" style="--i:${Math.min(ix,10)}"><div class="top"><div class="dt">${CAL_SVG}<b>${r.d}</b><em class="tag">${DAYFULL[r.dn]||r.dn}</em>${isT?'<em class="tag tdy">dnes</em>':''}</div>${r.dispo.length?`<button type="button" class="dots" onclick="dpOpen(${r.d})" aria-label="Dispozície, ${r.d}. deň">`:'<div class="dots">'}${(()=>{const h=Math.ceil(r.dispo.length/2),f=c=>`<i style="${CC[c[0]]?'background:'+dpBg(c):c=='1'?'background:var(--fg);opacity:.5':''}"></i>`;return '<div class="dr">'+r.dispo.slice(0,h).map(f).join('')+'</div><div class="dr">'+r.dispo.slice(h).map(f).join('')+'</div>'})()}${r.dispo.length?'</button>':'</div>'}</div>
   <div class="slots">${r.items.map(s=>{if(s.off)return `<div class="s off"><small><span>${slN(s.slot)}</span></small><div class="n">nepracuje sa</div></div>`;const f=!s.n;const cls=['s',SC[s.slot]||s.col,f?'free':'',s.short?'sh':'',who?(s.n==who?'hi':'dim'):(ja&&SET.dim&&s.n!==ja?'dim2':''),(ja&&s.n===ja)?'me':''].join(' ');
    return `<div class="${cls}" data-s="${s.slot}" data-n="${f?'':s.n}"><small><span>${dpIc(s.t)}${slN(s.slot)}</span><span>${s.h} h</span></small><div class="n">${f?'voľná služba':s.n}</div><div class="tm">${s.t}</div>${tlBar(s.t)}</div>`}).join('')}</div>${deskBox(D.key,r.d)}</div>`}).join('');deskEnsure(D.key);
  if(window.MIO)window.MIO.disconnect();if('IntersectionObserver' in window&&!RM){dc.classList.add('ioa');const io=window.MIO=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const dy=e.target;io.unobserve(dy);dy.classList.add('in');dy.querySelectorAll('.s').forEach((s,j)=>{if(s.animate)s.animate([{transform:'translateY(6px) scale(.92)',offset:0},{transform:'scale(1.035)',offset:.55},{transform:'scale(.99)',offset:.8},{transform:'none',offset:1}],{duration:260,delay:j*25,easing:'ease-out',fill:'backwards'})})})},{threshold:.12});dc.querySelectorAll('.day').forEach(d=>io.observe(d))}}
