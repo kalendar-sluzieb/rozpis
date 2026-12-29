@@ -2,6 +2,12 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.262 – 29. 12. 2026
+- Služby, víkendy a karta dňa pod mini kalendárom sú bez farebného pásika na ľavom okraji.
+- Dnešný deň nemá rámček okolo celej karty. „Dnes" je štítok v štýle názvu dňa a svieti a pulzuje spolu s kalendárikom.
+- Víkendy a sviatky majú fialový kalendárik.
+- Opravené: dlhší názov sviatku pod mini kalendárom sa na úzkom displeji zmestí.
+
 ## 0.8.261 – 29. 12. 2026
 - Po odhlásení sa zo zariadenia vymažú aj uložené kontakty.
 
