@@ -93,8 +93,8 @@ Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičko
 
 ## 8. Štýl
 
-- Dva vzhľady, `SET.bg` (Nastavenia → Vzhľad): 0 „Pôvodný" (predvolený), 1 „So špirálou JOJ" (trieda `jb` na `html`, zapína `applyBg`). Každú zmenu vzhľadu skontroluj v oboch.
-- „So špirálou": tmavofialová špirála `#jbg`, vopred rozmazaný malý obrázok `--jbb` (WebP v kóde). Karty sú len priesvitné (`--gl`), hlavička, okná a výber mesiaca majú vlastnú kópiu obrázka, aby cez ne nepresvital text. `--uc-bg` je tu priesvitné, na plávajúce prvky ho nedávaj. Pravidlá píš cez `:where(html.jb)`, aby nemenili poradie štýlov. Na karty nedávaj `backdrop-filter`, na telefóne to sekalo.
+- Dva vzhľady, `SET.bg` (Nastavenia → Vzhľad): 0 „Pôvodný" (predvolený), 1 „Sklenený" (trieda `jb` na `html`, zapína `applyBg`). Každú zmenu vzhľadu skontroluj v oboch.
+- „Sklenený": tmavofialová špirála `#jbg`, vopred rozmazaný malý obrázok `--jbb` (WebP v kóde). Karty sú len priesvitné (`--gl`), hlavička, okná a výber mesiaca majú vlastnú kópiu obrázka, aby cez ne nepresvital text. `--uc-bg` je tu priesvitné, na plávajúce prvky ho nedávaj. Pravidlá píš cez `:where(html.jb)`, aby nemenili poradie štýlov. Na karty nedávaj `backdrop-filter`, na telefóne to sekalo.
 - Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
 - Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `RM` (`prefers-reduced-motion` alebo vypnuté Animácie, trieda `noan`).
