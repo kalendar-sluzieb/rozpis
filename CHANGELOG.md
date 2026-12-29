@@ -2,6 +2,21 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.263 – 29. 12. 2026
+
+- Červená špirála pred názvom mesiaca v hlavičke, celé logo TV JOJ hore v Nastaveniach a na zdieľanom obrázku, logo 24 pri redakcii 24ky.
+- Ikona appky má v rohu malú červenú špirálu. Na ploche sa môže zmeniť až po čase alebo po novom pridaní appky.
+- Počet voľných služieb v hlavičke je biely.
+- Admin panel: nové „Porovnanie plánu s dispozíciami" ukáže rozdiely jedným ťuknutím, aj keď je porovnávanie vypnuté.
+- V každom okne rozdielov sa mesiace prepínajú potiahnutím aj šípkami, názvy stĺpcov sú hore a ťuknutie na deň v zozname z hlavičky funguje aj v inom mesiaci.
+- Okná rozdielov majú nové názvy: „Plán vs rozpis", „Rozpis vs dispozície" a „Plán vs dispozície".
+- Porovnávanie sa zapína položkami „Zapnúť porovnávanie s plánom" a „Zapnúť porovnávanie s dispozíciami".
+- Lupa v hlavičke je väčšia a má popis „zoznam".
+- Opravené: po zapnutí porovnávania lupa občas ostala schovaná.
+- **Preč:** žltá farba porovnania s plánom, nahradila ju fialová.
+- **Preč:** fialová farba počtu voľných služieb.
+- **Preč:** farebné pásiky na ľavom okraji zdieľaného obrázka.
+
 ## 0.8.262 – 29. 12. 2026
 [kód fa8c2de](https://github.com/kalendar-sluzieb/rozpis/tree/fa8c2de)
 
