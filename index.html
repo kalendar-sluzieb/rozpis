@@ -1025,7 +1025,7 @@ html body .day .dots{display:flex;flex-direction:column;align-items:flex-end;gap
 .hq .hcm .hco:active{transform:scale(.9)}
 .cmpx.cmpp{animation:cmpp 1.3s ease-out}@keyframes cmpp{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(var(--cmc),.6)}22%{transform:scale(1.4);box-shadow:0 0 0 0 rgba(var(--cmc),.5)}45%{transform:scale(1);box-shadow:0 0 0 9px rgba(var(--cmc),0)}62%{transform:scale(1.22);box-shadow:0 0 0 0 rgba(var(--cmc),.35)}100%{transform:scale(1);box-shadow:0 0 0 8px rgba(var(--cmc),0)}}
 .day.cmph{animation:cmph 1.5s ease-out}@keyframes cmph{0%,35%{box-shadow:0 0 0 2px rgb(var(--cmc)),0 0 24px rgba(var(--cmc),.35)}100%{box-shadow:0 0 0 0 rgba(var(--cmc),0),0 0 0 rgba(var(--cmc),0)}}
-:root{--cmc:245,185,74}:root.cmd{--cmc:0,229,255}
+:root{--cmc:139,140,255}:root.cmd{--cmc:0,229,255}
 .hq .hcm.dif b{color:rgb(var(--cmc))}.hq .hcm.ok b{color:#4cd08a}
 .hq .hcm.dif .fd{background:rgb(var(--cmc))}
 .cmpx{border:0;font-family:inherit;cursor:pointer;margin-left:0;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:10px;background:rgba(var(--cmc),.16);color:rgb(var(--cmc));white-space:nowrap}
@@ -2161,7 +2161,7 @@ async function cmpRun(){if(!SET.cmp||!canDetail()||_cmpBusy)return;const oid=cmp
  try{await Promise.race([oid==='dispo'?cmpDispo(key):cmpFetch(key),new Promise((_,no)=>setTimeout(()=>no(new Error('časový limit')),25000))]);window._cmpErr=''}catch(e){CMP[ck]=null;_cmpBusy=0;if(cmpOid()!==oid){cmpPaint();return}window._cmpErr=(e&&e.message)||'chyba';if(e&&e.message==='plan'&&!PLAN_REAL&&!window._ppTry){window._ppTry=1;cmpPaint('Porovnávam…');planPin().then(ok=>{window._ppTry=0;if(ok)cmpRun();else{window._ppTry=2;cmpPaint('Plánovacia tabuľka nie je odomknutá. Otvor ju raz v Zdroji dokumentu.')}});return}cmpPaint(e&&e.message==='plan'?'Plánovacia tabuľka nie je odomknutá. Otvor ju raz v Zdroji dokumentu.':(oid==='dispo'?'Dispozície':'Druhú tabuľku')+' sa nepodarilo načítať: '+(window._cmpErr||''));return}
  _cmpBusy=0;cmpPaint()}
 function cmpSet(b,hq,nil,h){window._cmpLastH=h;if(b._h!==h){b._h=h;b.innerHTML=h}const prev=window._cmpNil;window._cmpNil=!!nil;
- if(hq.classList.contains('hcn')!==!!nil){if(prev!==undefined&&prev!==!!nil){b.dataset.pop='1';setTimeout(()=>{delete b.dataset.pop},900)}requestAnimationFrame(()=>hq.classList.toggle('hcn',!!nil))}}
+ if(hq.classList.contains('hcn')!==!!nil){if(prev!==undefined&&prev!==!!nil){b.dataset.pop='1';setTimeout(()=>{delete b.dataset.pop},900)}requestAnimationFrame(()=>hq.classList.toggle('hcn',!!window._cmpNil))}}
 function cmpPaint(msg){const D=ALL[cur];document.documentElement.classList.toggle('cmd',SET.cmp===2);
  document.querySelectorAll('.day.cmpd').forEach(e=>{e.classList.remove('cmpd');const c=e.querySelector('.cmpx');if(c)c.remove()});
  const ob=document.getElementById('cmpb');if(ob)ob.remove();
