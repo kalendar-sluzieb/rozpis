@@ -70,6 +70,9 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Karta dňa:** sloty RN/TS, SP1–SP3, SP/RN, TS/SP/RN, 24R #1, 24R #2, 24S, 24P a riadky 24ky.
 - **Dispozície:** guličky pri dni, vždy v dvoch riadkoch, zarovnané doprava, `ceil(n/2)` v prvom.
   Po ťuknutí `dpOpen(d)` ukáže, kto čo zadal. Číta `GVS.dispo` (gviz inak zahadzuje farebné štvorčeky v číselných stĺpcoch). Farby služieb sú čitateľné od januára 2027, predtým boli len podfarbením buniek.
+- **Prechody:** `dpFly` presúva guličky medzi dňom a kartou, `vmFrom`/`vmTo` držia ten istý deň pri prepnutí kalendár ↔ zoznam, `lgFly` a `lgGlow` po prihlásení, `shDrag` sťahuje každé okno `.psh` prstom (pripája ho `MutationObserver`, zatvára cez klik na `.pbd`).
+- **Živá služba:** `LIVE` a `liveTick` (15 s) ukazujú v hlavičke priebeh a zostávajúci čas, po skončení riadok plynule vymenia.
+- **Tabuľka dispozícií, ťuknutie:** `dtTap`/`dtMark`, meno zvýrazní stĺpec, políčko stĺpec aj riadok, deň riadok a otvorí kartu (`dpShow`).
 - **Export:** kalendár (ICS), text do schránky, obrázok.
 - **Tabuľka dispozícií:** Nastavenia → Rozpis, pre všetkých prihlásených. Celý mesiac v tvare hárka, vždy z hlavného dokumentu, mesiace šípkami aj potiahnutím (`dt*` funkcie). Dole riadok „Služby" ráta zadané služby na človeka (dve v jednom políčku sú dve, hárok má „Dni" a ráta jednu).
 - **Viac symbolov v jednom políčku:** `dpCode` vráti viac písmen (napr. `bg`), farbu delí `dpBg`, v stĺpci Spolu je človek raz a v karte dňa je pri každej svojej službe.
