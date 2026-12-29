@@ -1130,7 +1130,9 @@ async function boot(){try{history.scrollRestoration='manual'}catch(e){}await Pro
 function unlList(){try{return JSON.parse(LS('kal_unl')||'[]')}catch(e){return []}}
 const isUnl=n=>unlList().includes(n);
 function markUnl(n){const a=unlList();if(!a.includes(n))a.push(n);LS('kal_unl',JSON.stringify(a))}
-function relock(n){LS('kal_unl',JSON.stringify(unlList().filter(x=>x!==n)));LS('kal_vk','');LS('kal_desk','');setTimeout(()=>location.reload(),40)}
+function relock(n){LS('kal_unl',JSON.stringify(unlList().filter(x=>x!==n)));LS('kal_vk','');LS('kal_desk','');phWipe();setTimeout(()=>location.reload(),40)}
+// pri odhlásení sa vymažú aj kontakty
+function phWipe(){PHONES={};MAILS={};try{localStorage.removeItem('kal_ph');localStorage.removeItem('kal_ml')}catch(e){}}
 function lockLeft(){try{const o=JSON.parse(LS('kal_lock')||'null');return o&&o.until>Date.now()?Math.ceil((o.until-Date.now())/1000):0}catch(e){return 0}}
 function failPin(){let o;try{o=JSON.parse(LS('kal_lock')||'null')}catch(e){}o=o||{n:0,until:0};o.n++;if(o.n>=5){o.until=Date.now()+60000*Math.min(30,Math.pow(2,o.n-5))}LS('kal_lock',JSON.stringify(o))}
 function okPin(){LS('kal_lock','')}
@@ -1543,10 +1545,11 @@ function openLog(){if(document.getElementById('clg'))return;
  s.addEventListener('keydown',e=>{if(e.key==='Escape')closeLog()})}
 // ---- Kontakt na kolegu: po ťuknutí na cudziu službu v zozname ----
 let PHONES={},MAILS={},PHS=0;try{PHONES=JSON.parse(LS('kal_ph')||'{}')||{};MAILS=JSON.parse(LS('kal_ml')||'{}')||{}}catch(e){PHONES={};MAILS={}}
+if(!ja)phWipe();
 function phNorm(t){const f=String(t||'').split(/[,;\n\/]/)[0].replace(/[^\d+]/g,'');if(!f)return '';if(f.startsWith('+'))return f;if(f.startsWith('00'))return '+'+f.slice(2);if(f.startsWith('0'))return '+421'+f.slice(1);return f}
 async function phLoad(){if(PHS===1||PHS===2)return;PHS=1;try{const V=await GVS.vals(DOC_DEFAULT,'Strihači','A1:E60');const hr=V.findIndex(r=>(r||[]).some(c=>/^meno$/i.test(String(c).trim())));if(hr<0)throw new Error('hdr');const H=V[hr],ci=H.findIndex(c=>/^meno$/i.test(String(c).trim())),ti=H.findIndex(c=>/tel/i.test(String(c))),ei=H.findIndex(c=>/mail/i.test(String(c)));const o={},om={};
  for(let r=hr+1;r<V.length;r++){const row=V[r]||[],nm=String(row[ci]||'').trim(),ph=phNorm(row[ti]);if(!nm||!ph)continue;const c=CANON[fold(nm.split(/\s+/).pop())];if(c){o[c]=ph;const em=String(row[ei]||'').trim().split(/[\s,;]+/)[0];if(/^[^'"<>\s@]+@[^'"<>\s@]+$/.test(em))om[c]=em}}
- PHONES=o;MAILS=om;LS('kal_ph',JSON.stringify(o));LS('kal_ml',JSON.stringify(om));PHS=2}catch(e){console.log(e);PHS=0}}
+ if(!ja){PHS=0;return}PHONES=o;MAILS=om;LS('kal_ph',JSON.stringify(o));LS('kal_ml',JSON.stringify(om));PHS=2}catch(e){console.log(e);PHS=0}}
 setTimeout(()=>{if(ja)phLoad()},3000);
 function closeCt(){const s=document.getElementById('cts');if(!s)return;s.classList.remove('on');document.body.style.overflow='';setTimeout(()=>s.remove(),RM?0:260)}
 async function ctCopy(b,p){const lb=b.querySelector('.stg-x'),o=lb.textContent;let ok=false;try{await navigator.clipboard.writeText(p);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=p;a.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(_){}}lb.textContent=ok?'Skopírované ✓':'Nepodarilo sa skopírovať';setTimeout(()=>{lb.textContent=o},1800)}
