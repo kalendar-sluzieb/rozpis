@@ -67,7 +67,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 
 - **Otvorenie:** vždy dnešný mesiac a deň. Neexistujúci, nedohľadaný a nenačítaný mesiac má vlastnú obrazovku `emptyHTML(t,k)` (kalendár so skutočným rozložením dní), spoločnú pre rozpis aj Detail mesiaca.
 - **Zobrazenia:** kalendár a zoznam dní, pripnutá hlavička, mini kalendár.
-- **Zbalená hlavička:** v strede je 3D guľa vo farbe najbližšej služby (`--gc`), služba je ohnutá po jej povrchu (`orbHTML`, trieda `.orb`). Okolo obieha text s mesiacom, dňom, časom a odpočtom (`.orr`), `orbFit` ho roztiahne na celý kruh a začína mesiacom hore.
+- **Zbalená hlavička:** v strede je 3D guľa (WebGL, objekt `ORB`, funkcie `orb*`) vo farbe najbližšej služby. Vpredu mesiac, nálepka zhodná so štítkom `.sl` a odpočet, vzadu deň a čas (`data-b`). `orbTex` kreslí potlač z textov v `.orb`, `orbStep` pohyb: mierne kývanie, prst so zotrvačnosťou, náklon telefónu. Bez WebGL sa ukáže samotné `.orb`. Kreslí sa len keď je guľa vidno.
 - **Štatistiky v hlavičke:** služieb, krátkych, víkendov a na 24ke sú tlačidlá, `goMine(t)` skáče po daných službách od prvej dokola. V mini kalendári vyberá deň.
 - **Karta dňa:** sloty RN/TS, SP1–SP3, SP/RN, TS/SP/RN, 24R #1, 24R #2, 24S, 24P a riadky 24ky. Číslo pri 24R je len interný kľúč (`s.slot`), v UI, exporte aj porovnaní sa ukazuje cez `slN` ako „24R" a prehodené mená medzi dvoma 24R nie sú rozdiel. Pred názvom služby sú hodinky (`dpIc`), aby boli pod sebou zarovnané, ručičky ukazujú jej začiatok.
 - **Dispozície:** guličky pri dni, vždy v dvoch riadkoch, zarovnané doprava, `ceil(n/2)` v prvom.
