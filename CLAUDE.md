@@ -37,7 +37,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 | `vault.json` | Šifrovaná konfigurácia. |
 | `sw.js` | Service worker, network-first. |
 | `manifest.webmanifest`, `icons/` | PWA. |
-| `fonts/` | Písmo Archivo a jeho licencia. Do náhľadu ho treba pridať tiež. |
+| `fonts/` | Písmo Archivo a jeho licencia. V náhľade musí byť vložené priamo v stránke ako `data:`. |
 | `CHANGELOG.md` | Prehľad zmien po verziách. V appke sa nezobrazuje. |
 | `desk.json` | Verejný výťah 24ky, generuje bot. |
 | `sheets.json`, `plan-sheets.json` | Zoznamy hárkov (názov + gid), generuje bot. |
