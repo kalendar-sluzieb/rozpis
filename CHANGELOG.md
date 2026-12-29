@@ -2,6 +2,12 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.259 – 29. 12. 2026
+- Pri každej službe sú malé hodinky, ručičky ukazujú jej začiatok.
+- 24R sa všade píše bez #1 a #2, aj v exporte do kalendára.
+- Porovnanie s plánom: prehodené mená medzi dvoma 24R sa už neukazujú ako rozdiel.
+- Opravené: riadok s vlastnou službou bol zbytočne vyšší ako ostatné.
+
 ## 0.8.258 – 29. 12. 2026
 - Mini kalendár: po prepnutí je v aktuálnom mesiaci vždy vybraný dnešný deň.
 - Detail mesiaca: medzi mesiacmi sa dá prechádzať potiahnutím prsta alebo šípkami.
