@@ -85,7 +85,7 @@ h1{transition:font-size .2s}.sub,.src{max-height:48px;overflow:hidden;transition
 .nb2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:4px}.nb2 span{font-weight:600;color:var(--mut);font-size:18px}.ns{color:var(--mut);font-size:13px;margin-top:2px}
 .who2{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}.who2 button{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;border-radius:99px;font:500 13px inherit;cursor:pointer}.who2 button:active{transform:scale(.95)}
 .jab{margin-top:8px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--accs);color:var(--acc);border-radius:99px;padding:8px 14px;font:600 13px inherit;cursor:pointer}.jab.on{background:var(--acc);color:#10131c}
-@media(prefers-reduced-motion:reduce){.nx2,.days.anim .day,.days.slr,.days.sll,.mlist,.tdy i,.nx,.day.today .ci{animation:none!important}.s,.bar i,.who button,.pc,h1,.sub,.src{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.nx2,.days.anim .day,.days.slr,.days.sll,.mlist,.tdy i,.nx,.today .dt :is(.ci,.tdy){animation:none!important}.s,.bar i,.who button,.pc,h1,.sub,.src{transition:none!important}}
 
 .nx.c{display:flex;align-items:center;gap:8px;margin:6px 0 0;padding:7px 12px;border-radius:12px;animation:none;font-size:14px;min-width:0}
 .nx.c b{font-size:15px;letter-spacing:-.01em;white-space:nowrap}.nx.c .nk{font:600 10px inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap}.nx.c .nt{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -94,8 +94,10 @@ h1{transition:font-size .2s}.sub,.src{max-height:48px;overflow:hidden;transition
 
 .nx.c.pk{cursor:default;padding:5px 6px 5px 12px}.nx.c .who2{margin:0;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nx.c .who2::-webkit-scrollbar{display:none}.nx.c .who2 button{flex:none;padding:5px 11px;font-size:13px}
 .nx.c{gap:7px}.nx.c .nt{font-size:13px}.nx.c .sl{flex:none;font:700 12px inherit;letter-spacing:.02em;color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:7px;padding:2px 8px;white-space:nowrap}
-.dt{align-items:center;gap:8px}.ci{flex:none;color:var(--mut)}.day.today .ci{color:var(--acc);filter:drop-shadow(0 0 5px var(--acc));animation:glow 2.4s ease-in-out infinite}
-@keyframes glow{50%{filter:drop-shadow(0 0 10px var(--acc)) drop-shadow(0 0 2px var(--acc))}}
+.dt{align-items:center;gap:8px}.ci{flex:none;color:var(--mut)}
+.we .ci{color:var(--acc)}
+.today .dt :is(.ci,.tdy){color:color-mix(in srgb,var(--acc) 82%,#fff);filter:drop-shadow(0 0 3px var(--acc));animation:glow 2s ease-in-out infinite}.today .dt .tdy{font-weight:700}.today .dt .tdy i{background:currentColor;animation:none}
+@keyframes glow{50%{color:color-mix(in srgb,var(--acc) 45%,#fff);filter:drop-shadow(0 0 3px var(--acc)) drop-shadow(0 0 10px var(--acc))}}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acts .jab{margin-top:0;display:inline-flex;align-items:center;gap:7px}.jab.cal{background:transparent}.jab.cal.ok{background:var(--g);border-color:var(--g);color:#10131c}
 .nx2{margin:6px 0 0;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13px;min-width:0;animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
 .st2{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;white-space:nowrap;color:var(--mut)}.st2::-webkit-scrollbar{display:none}.st2 b{color:var(--fg)}.st2 span:first-child b{font-size:14px}
@@ -571,7 +573,6 @@ html body .days.cv.cv.cv.cv.cv.cv .mc-b .mc-i::after{content:"";position:absolut
 .mc-top{margin-bottom:8px}
 .mc-top .dt b{font-size:19px}
 .mc-top .mc-tg{margin:0}
-.mc-top.today .ci{color:var(--acc);filter:drop-shadow(0 0 5px var(--acc))}
 html body .mc-top .mc-tg.hol{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
 /* 0.8.167 dve samostatné karty */
 html body .days.cv.cv.cv.cv .mc-b{padding:0;background:none;border:0;box-shadow:none;border-radius:0}
