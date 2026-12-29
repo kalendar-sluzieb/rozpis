@@ -1070,13 +1070,16 @@ html body #days .day .s.free{padding-left:9px!important}.dp{width:12px;height:12
 /* vzhľad „Sklenený“ (SET.bg, trieda jb): špirála JOJ a sprej, kreslí ich bgDraw do plátna, --jbb je kópia pre hlavičku a okná. Žiadny backdrop-filter na kartách, na telefóne sekal */
 html.jb{background:var(--bg)}html.jb body{background:none}
 #jbg{display:none;position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;transform:translateZ(0)}html.jb #jbg{display:block}
-#jbg canvas{display:block;width:100%;height:100%}
+#jbg>canvas:first-child{display:block;width:100%;height:100%}
+/* pohyb pozadia: jedno malé plátno .jbm, kreslí ho bgTick, v hlavičke je jeho výrez */
+.jbm{position:absolute;left:0;top:0;width:100vw;height:100vh;height:100lvh;will-change:transform}
+.jbh{display:none;position:absolute;inset:0;overflow:hidden;border-radius:inherit;z-index:-1;pointer-events:none}.jbh::after{content:"";position:absolute;inset:0;background:rgba(13,16,23,.56)}html.jb .jbh{display:block}
 html.jb{--gl:rgba(17,20,28,.5);--uc-bg:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03))}
 :where(html.jb) .day,html:where(.jb) body .days.cv.cv.cv.cv .mc-b .mc-g,html:where(.jb) body .days.cv.cv.cv.cv.cv.cv .mc-b .mc-i::after{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--gl)}
 :where(html.jb) .day.we{background:linear-gradient(180deg,rgba(139,140,255,.07),rgba(139,140,255,.04)),var(--gl)}
 :where(html.jb) .s:not(.off):not(.free){background:color-mix(in srgb,var(--c) 20%,rgba(17,20,28,.55))}
 /* hlavička a okná majú vlastnú špirálu, aby cez ne nepresvital text pod nimi */
-:where(html.jb) .hb,:where(html.jb) .hb.hcol{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(rgba(13,16,23,.56),rgba(13,16,23,.56)),var(--jbb,none) 0 0/100vw 100vh no-repeat,var(--bg)}
+:where(html.jb) .hb,:where(html.jb) .hb.hcol{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--jbb,none) var(--hbx,0) 0/100vw 100vh no-repeat,var(--bg)}
 /* okná sú priehľadné: stránku za nimi rozmaže .pbd, samy pozadie nemajú */
 :where(html.jb) .ppn{--card:rgba(20,23,33,.36);--bg:rgba(9,11,17,.42);background:rgba(20,23,33,.42)}:where(html.jb) .pbd{inset:-48px;background:rgba(5,7,12,.2);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}:where(html.jb) .dtt thead th{background:#14161f}
 body:has(>.psh.on) #days :is(.dt,.tdy,.tl b)::before,body:has(>.psh.on) #days :is(.dt,.tdy,.tl b)::after{animation-play-state:paused!important}
@@ -1769,6 +1772,26 @@ document.getElementById('brm').innerHTML=BR('brl',104,'','');document.documentEl
 // pozadie Skleneného: kreslí sa v rozlíšení displeja, farby sa rátajú s desatinnou presnosťou a jemným zrnom, preto nemá pásy ani kocky
 // škvrny a ťahy spreja: x, y (podiel displeja), veľkosť, farba, sila, uhol, pretiahnutie
 const BGF=[[.93,.2,.28,[150,34,120],.62,-.5,1.5],[.06,.86,.3,[20,110,130],.56,.6,1.4],[.12,.4,.19,[60,60,190],.5,0,1],[.88,.63,.16,[205,84,40],.5,-.7,2],[.55,.98,.22,[165,40,160],.5,.1,1.9],[.1,.1,.15,[24,120,150],.48,-.6,2.1],[.6,.42,.13,[190,44,120],.4,.8,2.2],[.36,.7,.14,[40,110,200],.42,-.5,2.3],[.97,.9,.16,[36,140,110],.44,0,1],[.42,.24,.11,[215,120,50],.32,.5,2.2]];
+// pohyblivé škvrny: x, y, veľkosť, farba, sila, uhol, pretiahnutie, obeh v s
+const BGL=[[.85,.2,.3,[214,44,160],.5,-.5,1.5,31],[.1,.8,.32,[20,150,175],.5,.6,1.4,37],[.15,.35,.26,[70,80,235],.5,0,1.2,29],[.8,.62,.22,[235,105,45],.42,-.7,1.8,34],[.5,.95,.27,[190,45,200],.45,.1,1.7,41],[.45,.1,.22,[24,170,190],.42,-.6,1.8,26],[.55,.48,.2,[236,50,110],.36,.8,1.8,33],[.3,.62,.18,[60,205,140],.34,-.5,1.8,28]];
+// neónové trubice: x, y, dĺžka, uhol, farba, obeh v s
+const BGN=[[.72,.3,.42,-.62,[255,70,190],13],[.2,.66,.36,-.5,[60,225,255],17],[.7,.86,.34,.4,[255,140,70],19]];
+let _bgM=null,_bgS=0;addEventListener('scroll',()=>{_bgS=performance.now()},{passive:true});
+function bgMove(box,W,H,D,m,vn,cv,rnd,base){const L=[],q=.5,ph=()=>[rnd()*6.283,rnd()*6.283,rnd()*6.283,rnd()*6.283];
+ BGL.forEach(([x,y,r,c,s,u,l,t],i)=>{const R=r*D*q,a=Math.ceil(R*2.7*l),b=Math.ceil(R*2.7),C=cv(a,b),g=C.getContext('2d'),im=g.createImageData(a,b),d=im.data;
+  for(let j=0,o=0;j<b;j++)for(let k=0;k<a;k++,o+=4){const X=k-a/2,Y=j-b/2,z=Math.hypot(X/l,Y)/R,e=Math.max(0,1-(2*X/a)**2)*Math.max(0,1-(2*Y/b)**2),n=.62+.76*(vn(k/19+i*9+40,j/19+40)*.65+vn(k/8+40,j/8+i*7+40)*.35);d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255*s*n*Math.exp(-z*z*3.4)*Math.min(1,e*3)+Math.random()-.5}
+  g.putImageData(im,0,0);L.push({C,x:x*W*q,y:y*H*q,u,t,p:ph(),X:W*q*.36,Y:H*q*.2,k:0})});
+ BGN.forEach(([x,y,l,u,c,t])=>{const w=l*D*q,h=36,C=cv(w*1.2,h),g=C.getContext('2d'),a=w*.1,b=w*1.1,G=g.createLinearGradient(a,0,b,0),k=v=>`rgba(${c.join()},${v})`;G.addColorStop(0,k(0));G.addColorStop(.3,k(1));G.addColorStop(.7,k(1));G.addColorStop(1,k(0));g.lineCap='round';g.strokeStyle=G;[[22,.03],[16,.04],[11,.06],[6.5,.09],[3.5,.16],[1.2,.65]].forEach(([z,A])=>{g.globalAlpha=A;g.lineWidth=z;g.beginPath();g.moveTo(a,h/2);g.lineTo(b,h/2);g.stroke()});L.push({C,x:x*W*q,y:y*H*q,u,t:t*2.3,p:ph(),X:W*q*.22,Y:H*q*.1,k:1})});
+ // svetlo obiehajúce po obryse špirály: tri osvetlené časti, ktoré sa postupne rozsvecujú
+ const P=new Path2D(LOGO_SVG.match(/ d="([^"]+)"/)[1]),k=1.9*m*q;[[.86,.3,[255,80,200]],[.2,.42,[90,120,255]],[.62,.82,[60,220,255]]].forEach(([x,y,c],i)=>{const C=cv(W*q,H*q),g=C.getContext('2d'),ox=(W*.5-72*m)*q,oy=(H*.56-93.2*m)*q,X=(x*W*q-ox)/k,Y=(y*H*q-oy)/k,G=g.createRadialGradient(X,Y,0,X,Y,.45*D*q/k);G.addColorStop(0,`rgba(${c.join()},1)`);G.addColorStop(.5,`rgba(${c.join()},.5)`);G.addColorStop(1,`rgba(${c.join()},0)`);g.setTransform(k,0,0,k,ox,oy);g.strokeStyle=G;g.lineJoin='round';[[17,.03],[12,.045],[7.5,.07],[4,.12],[1.8,.2],[.9,.5]].forEach(([w,a])=>{g.globalAlpha=a;g.lineWidth=w/k;g.stroke(P)});L.push({C,k:2,i})});
+ const hb=document.querySelector('.hb'),M=cv(W*q,H*q),N=document.createElement('div'),Q=cv(W*q,H*q),x0=-hb.getBoundingClientRect().left+'px';M.className=Q.className='jbm';N.className='jbh';Q.style.left=x0;hb.style.setProperty('--hbx',x0);N.append(Q);hb.querySelectorAll('.jbh').forEach(e=>e.remove());hb.append(N);box.replaceChildren(base,M);
+ _bgM={L,g:M.getContext('2d'),h:Q.getContext('2d'),M,t:_bgM?_bgM.t:20,l:0};bgPaint();if(!window._bgO){window._bgO=1;bgTick()}}
+function bgPaint(){const {L,g,h,M,t}=_bgM;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='copy';g.fillStyle='rgba(0,0,0,0)';g.fillRect(0,0,M.width,M.height);g.globalCompositeOperation='screen';
+ L.forEach(e=>{if(e.k===2){g.setTransform(1,0,0,1,0,0);g.globalAlpha=RM?.4:.08+.92*Math.max(0,Math.cos((t/12-e.i/3)*6.283))**1.5;g.drawImage(e.C,0,0);return}
+  const w=t*6.283/e.t,[a,b,c,d]=e.p,n=e.k?.12:.09,r=e.u+(e.k?.28:.5)*Math.sin(w*.7+c),z=1+n*Math.sin(w*1.3+d),x=e.x+e.X*(.7*Math.sin(w+a)+.3*Math.sin(w*2.3+b)),y=e.y+e.Y*(.7*Math.cos(w*.8+b)+.3*Math.sin(w*1.9+c)),co=Math.cos(r)*z,si=Math.sin(r)*z;g.setTransform(co,si,-si,co,x,y);g.globalAlpha=e.k?(RM?.4:.1+.9*(.5+.5*Math.sin(w*2.3+d))**2):.72+.28*Math.sin(w*1.7+d);g.drawImage(e.C,-e.C.width/2,-e.C.height/2)});
+ h.globalCompositeOperation='copy';h.drawImage(M,0,0)}
+// 30 prekreslení za sekundu, pri posúvaní 10, pod otvoreným oknom, výberom mesiaca a bez animácií stojí
+function bgTick(){const go=n=>{const o=_bgM,ml=document.getElementById('mlist'),on=SET.bg&&!RM&&!document.querySelector('.psh.on')&&(!ml||ml.hidden),sc=n-_bgS<160;if(on){o.t+=Math.min(.12,(n-(o.l||n))/1000);bgPaint()}o.l=on?n:0;setTimeout(()=>requestAnimationFrame(go),on?(sc?92:25):250)};requestAnimationFrame(go)}
 let _bgT=0,_bgK='';
 async function bgDraw(){const box=document.getElementById('jbg');if(!SET.bg||!box)return;const W=box.clientWidth,H=box.clientHeight,key=W+'x'+H;if(!W||!H||key===_bgK)return;_bgK=key;const my=++_bgT,q=1/4,w=Math.ceil(W*q)+2,h=Math.ceil(H*q)+2,m=Math.min(W,H)/100;
  const rnd=(s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(24);
@@ -1783,7 +1806,7 @@ async function bgDraw(){const box=document.getElementById('jbg');if(!SET.bg||!bo
  const F=new Float32Array(w*h*3),D=Math.sqrt(W*H);
  const drip=BGF.slice(0,4).flatMap(([x,y,r],i)=>[0,1].map(j=>({x:x*W+(x>.5?-1:1)*(18+j*31+i*7),y:y*H+r*D*.2,l:H*(.07+.05*rnd()),i})));
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=(y*w+x),X=x/q,Y=y/q,t=Math.min(1,Math.max(0,(X/W+Y/H)/2)),a=M[o]*.8,p=t<.5?t*2:2-t*2;let R=13+a*(74-31*p-13),G=16+a*(52-20*p-16),B=23+a*(146-50*p-23);
-  BGF.forEach(([fx,fy,r,c,s,u,l],i)=>{const dx=X-fx*W,dy=Y-fy*H,co=Math.cos(u),si=Math.sin(u),d=Math.hypot((dx*co+dy*si)/l,dy*co-dx*si)/(r*D);if(d<1.5){const n=.62+.76*(vn(X/38+i*9,Y/38)*.65+vn(X/15,Y/15+i*7)*.35),z=s*.55*n*(Math.exp(-d*d*5)*.75+Math.exp(-d*d*16)*.5);R+=c[0]*z*(1-R/255);G+=c[1]*z*(1-G/255);B+=c[2]*z*(1-B/255)}});
+  BGF.forEach(([fx,fy,r,c,s,u,l],i)=>{const dx=X-fx*W,dy=Y-fy*H,co=Math.cos(u),si=Math.sin(u),d=Math.hypot((dx*co+dy*si)/l,dy*co-dx*si)/(r*D);if(d<1.5){const n=.62+.76*(vn(X/38+i*9,Y/38)*.65+vn(X/15,Y/15+i*7)*.35),z=s*.24*n*(Math.exp(-d*d*5)*.75+Math.exp(-d*d*16)*.5);R+=c[0]*z*(1-R/255);G+=c[1]*z*(1-G/255);B+=c[2]*z*(1-B/255)}});
   drip.forEach(e=>{const u=(Y-e.y)/e.l;if(u>-.4&&u<1){const z=.13*Math.exp(-((X-e.x)**2)/14)*(u<0?1+u*2.5:1-u*u),c=BGF[e.i][3];if(z>0){R+=c[0]*z;G+=c[1]*z;B+=c[2]*z}}});
   F[o*3]=R;F[o*3+1]=G;F[o*3+2]=B}
  const specks=[];for(let i=0;i<260;i++){const f=BGF[i%BGF.length],a=rnd()*6.283,d=f[2]*D*(.12+.62*Math.sqrt(-Math.log(1-rnd()*.98))*.6),z=rnd();const u=Math.cos(a)*d*f[6],t=Math.sin(a)*d;specks.push([f[0]*W+u*Math.cos(f[5])-t*Math.sin(f[5]),f[1]*H+u*Math.sin(f[5])+t*Math.cos(f[5]),.35+z*z*z*2.1,f[3],.12+rnd()*.3])}
@@ -1795,8 +1818,8 @@ async function bgDraw(){const box=document.getElementById('jbg');if(!SET.bg||!bo
      d[e++]=F[a]*A+F[a+3]*Q+F[b]*C+F[b+3]*E+z+.5;d[e++]=F[a+1]*A+F[a+4]*Q+F[b+1]*C+F[b+4]*E+z+.5;d[e++]=F[a+2]*A+F[a+5]*Q+F[b+2]*C+F[b+5]*E+z+.5;d[e++]=255}}
    x2.putImageData(im,0,y0);await new Promise(r=>setTimeout(r))}
   x2.scale(S,S);specks.forEach(([x,y,r,c,a])=>{x2.fillStyle=`rgba(${c.map(n=>Math.min(255,n+50|0)).join()},${a})`;x2.beginPath();x2.arc(x,y,r,0,7);x2.fill()});return c};
- const c=await paint(Math.min(2,Math.max(1,devicePixelRatio||1)));if(!c)return;box.replaceChildren(c);if(!RM&&c.animate)c.animate([{opacity:0},{opacity:1}],{duration:350});
- // kópia pre hlavičku a okná
+ const c=await paint(Math.min(2,Math.max(1,devicePixelRatio||1)));if(!c)return;bgMove(box,W,H,D,m,vn,cv,rnd,c);if(!RM&&box.animate)box.animate([{opacity:0},{opacity:1}],{duration:350});
+ // kópia pre hlavičku
  const s=await paint(1);if(s)s.toBlob(b=>{if(!b||my!==_bgT)return;const u=URL.createObjectURL(b);document.documentElement.style.setProperty('--jbb',`url(${u})`);if(window._bgU)URL.revokeObjectURL(window._bgU);window._bgU=u})}
 addEventListener('resize',()=>{clearTimeout(window._bgR);window._bgR=setTimeout(bgDraw,250)});
 window._bgRdy=1;bgDraw();
