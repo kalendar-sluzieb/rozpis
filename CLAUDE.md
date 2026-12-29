@@ -82,7 +82,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Admin panel:** Detail mesiaca (vlastný mesiac `DET.k`, šípky aj potiahnutie cez spoločné `dtSwipe(c,fn)`), Zdroj dokumentu, Porovnávať rozpis: `SET.cmp` 0 vypnuté, 1 s plánom, 2 s dispozíciami, vždy len jedno (`cmpMode`, ostatné `cmp*` funkcie, `CMP`, `CMPT`, `CMPK`). Pri dispozíciách (`cmpDiffD`) je rozdiel služba v deň, keď človek chcel voľno, nič nezadal alebo zadal inú službu (`DPS`). Kto v hárku dispozícií nie je, ten sa preskočí. Farba prvkov porovnania je `--cmc`: plán fialová, dispozície azúrová (trieda `cmd`).
 - **Okno rozdielov:** jedno `#pds` (`pd*` funkcie) pre všetko, `PD.t`: 0 plán ↔ dispozície z Admin panela (nezávisle od `SET.cmp` a čítaného dokumentu), 1 a 2 ako `SET.cmp` (lupa v hlavičke, „≠“ pri dni cez `PD.o`). Má vlastný mesiac `PD.k`, šípky aj potiahnutie, rozpis v pozadí sa nemení. Ťuknutie na deň (`cmpGo`) naň skočí aj v inom mesiaci.
 - **Logá:** `BR_TV` (hore v Nastaveniach, zdieľaný obrázok), v riadku s mesiacom `#brm` je len špirála a `BR_24` (tlačidlo `.dkb` na oddeľovači `.dsk`, cez `--br24`), vektory v kóde. V ikone appky je len špirála.
-- **Nastavenia, poradie:** Účet → Rozpis (dispozície) → Admin panel → Aplikácia (moje služby, vibrácie, animácie, plocha) → Export → Zdroje údajov → verzia.
+- **Nastavenia, poradie:** Účet → Rozpis (dispozície) → Admin panel → Vzhľad → Aplikácia (moje služby, vibrácie, animácie, plocha) → Export → Zdroje údajov → verzia.
 - **Nastavenia, vzhľad:** každá položka je rovnaká dlaždica `.stg-i` (ikonka vľavo, text, vpravo prepínač, šípka alebo nič). Tlačidlá skladá `sRow(ikonka,text,akcia,{r,s,c,a})`, ikonky sú v `SIC`. Šípka znamená, že sa otvorí ďalšie okno.
 - **Okná nad sebou:** `setAct` otvorí kartu nad Nastaveniami a tie ostanú otvorené. Každé zatvorenie okna volá `shBack()` (posúvanie stránky, obnova Nastavení, fokus). Vysunutie zospodu zaisťuje `MutationObserver` pri `shDrag`: pred triedou `on` si vynúti východiskový štýl, bez toho sa animácia občas preskočí.
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
@@ -93,7 +93,8 @@ Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičko
 
 ## 8. Štýl
 
-- Pozadie: obrovská tmavofialová špirála JOJ `#jbg` (vektor z `LOGO_SVG`, premenná `--jbg`), karty sú sklo (`--gl`, `--gb`). Hlavička, okná a výber mesiaca neprepúšťajú obsah pod sebou, majú vlastnú rozmazanú špirálu `--jbb`. `--uc-bg` je priesvitné, na plávajúce prvky ho nedávaj.
+- Dva vzhľady, `SET.bg` (Nastavenia → Vzhľad): 0 „Pôvodný" (predvolený), 1 „So špirálou JOJ" (trieda `jb` na `html`, zapína `applyBg`). Každú zmenu vzhľadu skontroluj v oboch.
+- „So špirálou": tmavofialová špirála `#jbg` (`--jbg` z `LOGO_SVG`), karty sú sklo (`--gl`, `--gb`). Hlavička, okná a výber mesiaca neprepúšťajú obsah pod sebou, majú vlastnú rozmazanú špirálu `--jbb`. `--uc-bg` je tu priesvitné, na plávajúce prvky ho nedávaj. Pravidlá píš cez `:where(html.jb)`, aby nemenili poradie štýlov.
 - Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
 - Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `RM` (`prefers-reduced-motion` alebo vypnuté Animácie, trieda `noan`).
