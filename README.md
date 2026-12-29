@@ -12,6 +12,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Celá appka v 3D](#vzhlad-3d)
 - [Televízny vzhľad JOJ](#vzhlad-joj-televizny)
 - [Čistý vzhľad 24](#vzhlad-24-cisty)
+- [Pozadia Farebný sprej a Tehlová stena](#pozadie-sprej-a-tehly)
 
 **Hlavička**  
 - [Plochý kruh](#hlavicka-kruh)
@@ -109,6 +110,19 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** plná farba mojich služieb, hlboká modrá, svetlo za hlavičkou, točiaca sa špirála pri načítaní, obrázok na zdieľanie
 
 ![Čistý vzhľad 24 – prehľad obrazoviek](obrazky/vzhlad-24-cisty.jpg)
+
+<a id="pozadie-sprej-a-tehly"></a>
+### Pozadia Farebný sprej a Tehlová stena
+
+- **Vetva:** [`archiv/pozadie-sprej-a-tehly`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/pozadie-sprej-a-tehly), krok `d01a306` (Nastavenia → Vzhľad → Sklenený → Pozadie)
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Dve z troch skúšobných pozadí pre vzhľad Sklenený: sýtejšie škvrny spreja a sprej na naznačených tehlách.
+- **Prečo skončili:** Vybral sa jemný sprej, doplnený o viac farieb.
+- **Dá sa z nich vytiahnuť:** kreslenie tehál (`V.br` v `bgDraw`), sýtejšie farby (`BGV`)
+
+![Farebný sprej](obrazky/pozadie-sprej-a-tehly-1.jpg)
+
+![Tehlová stena](obrazky/pozadie-sprej-a-tehly-2.jpg)
 
 ## Hlavička
 
