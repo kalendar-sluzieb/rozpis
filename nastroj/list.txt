@@ -15,3 +15,4 @@ hlavicka-loga-riadok 4bdfff8
 ikona-appky 926e439
 hlavicka-logo-pocty 941c906
 hlavicka-logo-mesiac 52caa23
+vzhlad-joj-televizny 2a5fd82

@@ -10,6 +10,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Karty bez rámikov s ikonkami](#vzhlad-bez-ramikov)
 - [Celá appka v štýle Nastavení](#vzhlad-podla-nastaveni)
 - [Celá appka v 3D](#vzhlad-3d)
+- [Televízny vzhľad JOJ](#vzhlad-joj-televizny)
 
 **Hlavička**  
 - [Plochý kruh](#hlavicka-kruh)
@@ -85,6 +86,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 ![Celá appka v 3D – animácia](obrazky/vzhlad-3d.gif)
 
 ![Celá appka v 3D – prehľad obrazoviek](obrazky/vzhlad-3d.jpg)
+
+<a id="vzhlad-joj-televizny"></a>
+### Televízny vzhľad JOJ
+
+- **Vetva:** [`archiv/vzhlad-joj-televizny`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/vzhlad-joj-televizny), krok `2a5fd82`
+- **Dátum:** 29. 12. 2026
+- **Čo to je:** Celá appka podľa vysielacej grafiky JOJ a JOJ 24: modré prechody, kosodĺžniky, červené lomky, deň ako titulok v správach, veľká špirála v pozadí, zúžené písmo Archivo.
+- **Prečo skončila:** Pôsobila zastarane, ako televízna appka spred dvadsiatich rokov. Modrá mala byť oveľa tmavšia.
+- **Dá sa z nej vytiahnuť:** prelet šikmých pásov pri zmene mesiaca, točiaca sa špirála pri načítaní, červené „DNES“ s bodkou, obrázok na zdieľanie, farby kolesa mien
+
+![Televízny vzhľad JOJ – prehľad obrazoviek](obrazky/vzhlad-joj-televizny.jpg)
 
 ## Hlavička
 
