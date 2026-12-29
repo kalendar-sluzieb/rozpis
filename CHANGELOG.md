@@ -3,6 +3,7 @@
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
 ## 0.8.267 – 29. 12. 2026
+[kód ec8ca53](https://github.com/kalendar-sluzieb/rozpis/tree/ec8ca53)
 
 - Nastavenia → Vzhľad: na výber je Pôvodný a nový Sklenený, s veľkou fialovou špirálou na pozadí a priesvitnými kartami. Každý si vyberá sám, predvolený ostáva Pôvodný.
 - Appka je plynulejšia: posúvanie zoznamu je hladšie a v pokoji takmer nezaťažuje telefón.
