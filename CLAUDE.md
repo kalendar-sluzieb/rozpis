@@ -89,12 +89,13 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **24ka, zasunutie:** ťuknutie kdekoľvek na sekciu 24ky (`.dsk`, `dkTog`) zasunie alebo vysunie redakciu vo všetkých dňoch naraz aj pod mini kalendárom, pamätá si to `SET.dkh` (trieda `dkh` na `html`), predvolene vysunuté.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
-Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, vzhľad celej appky v štýle JOJ a JOJ 24 (televízny s kosodĺžnikmi aj čistý v hlbokej modrej), karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky.
+Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, vzhľad celej appky v štýle JOJ a JOJ 24 (televízny s kosodĺžnikmi aj čistý v hlbokej modrej), karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky, tehlová stena v pozadí.
 
 ## 8. Štýl
 
 - Dva vzhľady, `SET.bg` (Nastavenia → Vzhľad): 0 „Pôvodný" (predvolený), 1 „Sklenený" (trieda `jb` na `html`, zapína `applyBg`). Každú zmenu vzhľadu skontroluj v oboch.
-- „Sklenený": tmavofialová špirála `#jbg`, vopred rozmazaný malý obrázok `--jbb` (WebP v kóde). Karty sú len priesvitné (`--gl`), hlavička, okná a výber mesiaca majú vlastnú kópiu obrázka, aby cez ne nepresvital text. `--uc-bg` je tu priesvitné, na plávajúce prvky ho nedávaj. Pravidlá píš cez `:where(html.jb)`, aby nemenili poradie štýlov. Na karty nedávaj `backdrop-filter`, na telefóne to sekalo.
+- „Sklenený": pozadie `#jbg` kreslí `bgDraw` do plátna v rozlíšení displeja (najviac 2×): špirála z `LOGO_SVG` a farebné ťahy spreja `BGF`. Počíta sa v malom s desatinnou presnosťou a zväčší so zrnom, preto nemá pásy ani kocky. Nenahrádzaj ho stlačeným obrázkom. Kreslí sa len pri zapnutí a zmene veľkosti okna. `--jbb` je jeho kópia pre hlavičku, okná a výber mesiaca, aby cez ne nepresvital text.
+- Karty Skleneného sú len priesvitné (`--gl`), nedávaj na ne `backdrop-filter`, na telefóne to sekalo. `--uc-bg` je tu priesvitné, na plávajúce prvky ho nedávaj. Pravidlá píš cez `:where(html.jb)`, aby nemenili poradie štýlov.
 - Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
 - Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `RM` (`prefers-reduced-motion` alebo vypnuté Animácie, trieda `noan`).
