@@ -77,7 +77,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Tabuľka dispozícií:** Nastavenia → Rozpis, pre všetkých prihlásených. Celý mesiac v tvare hárka, vždy z hlavného dokumentu, mesiace šípkami aj potiahnutím (`dt*` funkcie). Dole riadok „Služby" ráta zadané služby na človeka (dve v jednom políčku sú dve, hárok má „Dni" a ráta jednu).
 - **Viac symbolov v jednom políčku:** `dpCode` vráti viac písmen (napr. `bg`), farbu delí `dpBg`, v stĺpci Spolu je človek raz a v karte dňa je pri každej svojej službe.
 - **Admin panel:** Detail mesiaca (vlastný mesiac `DET.k`, šípky aj potiahnutie cez spoločné `dtSwipe(c,fn)`), Zdroj dokumentu, Porovnávať rozpis: `SET.cmp` 0 vypnuté, 1 s plánom, 2 s dispozíciami, vždy len jedno (`cmpMode`, ostatné `cmp*` funkcie, `CMP`, `CMPT`, `CMPK`). Pri dispozíciách (`cmpDiffD`) je rozdiel služba v deň, keď človek chcel voľno, nič nezadal alebo zadal inú službu (`DPS`). Kto v hárku dispozícií nie je, ten sa preskočí. Farba prvkov porovnania je `--cmc`: plán žltá, dispozície azúrová (trieda `cmd`).
-- **Nastavenia, poradie:** Účet → Rozpis (dispozície) → Admin panel → Aplikácia (moje služby, vibrácie, nový vzhľad, animácie, plocha) → Export → Zdroje údajov → verzia.
+- **Nastavenia, poradie:** Účet → Rozpis (dispozície) → Admin panel → Aplikácia (moje služby, vibrácie, animácie, plocha) → Export → Zdroje údajov → verzia.
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
@@ -85,7 +85,6 @@ Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičko
 
 ## 8. Štýl
 
-- **Nový vzhľad** je vrstva štýlov na konci `<style>` pod triedou `nv` na `<html>`: plochy bez rámikov, prechody, krúžok času pri najbližšej službe (`lvRing`, od 360 px), ikonky rána/dňa/večera (`dpIc`) a štatistík. UI je monochromatické (`--acc` je takmer biela), farbu majú len dôležité veci: služby, prebiehajúca služba, porovnanie, chyby. Prepína ho `SET.nv` v Nastaveniach → Aplikácia (`applyNv`), bez triedy `nv` je pôvodný vzhľad.
 - Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
 - Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `RM` (`prefers-reduced-motion` alebo vypnuté Animácie, trieda `noan`).
