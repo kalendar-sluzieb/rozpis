@@ -20,7 +20,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 
 ## 3. Tvrdé obmedzenia
 
-1. Google tabuľky sú **len na čítanie**. Neupravovať ich ani nemeniť ich zdieľanie.
+1. Google tabuľky (Google Sheets) sú **len na čítanie** a berú sa ako nemenné. Nikdy ich neupravuj, nepresúvaj v nich údaje, nevytváraj ich kópie ani nemeň ich zdieľanie. Úpravu tabuľky ani **nenavrhuj a nespomínaj** ako možnosť, a to ani pre vlastníka, z akéhokoľvek dôvodu. Riešenie hľadaj vždy na strane appky, botov alebo repozitára. Ak tam žiadne nie je, povedz to rovno a tabuľku nechaj tak.
 2. Do repozitára, commitov, náhľadu ani chatu nepatria: PIN-y, heslá, tokeny, telefóny, e-maily ani ID neverejných tabuliek.
 3. Kontakty sa nikdy nekódujú pevne. Appka ich číta naživo a ukazuje až po prihlásení. V náhľade a testoch musia byť vymyslené.
 4. ID neverejných tabuliek patria len do šifrovaného `vault.json` a do GitHub secrets.
@@ -83,7 +83,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
-Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku.
+Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky.
 
 ## 8. Štýl
 
