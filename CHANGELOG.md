@@ -2,6 +2,9 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.261 – 29. 12. 2026
+- Po odhlásení sa zo zariadenia vymažú aj uložené kontakty.
+
 ## 0.8.260 – 29. 12. 2026
 - Nastavenia majú jednotný vzhľad: každá položka je rovnaká dlaždica s ikonkou, šípka znamená, že sa otvorí ďalšie okno.
 - Rovnaký vzhľad má aj výber zdroja dokumentu.

@@ -67,8 +67,6 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 
 - **Otvorenie:** vždy dnešný mesiac a deň. Neexistujúci, nedohľadaný a nenačítaný mesiac má vlastnú obrazovku `emptyHTML(t,k)` (kalendár so skutočným rozložením dní), spoločnú pre rozpis aj Detail mesiaca.
 - **Zobrazenia:** kalendár a zoznam dní, pripnutá hlavička, mini kalendár.
-- **Zbalená hlavička:** v strede je tmavá 3D guľa (WebGL, objekt `ORB`, funkcie `orb*`). Názov služby je do nej vyrezaný (vpredu aj vzadu), cez výrezy svieti jadro farbou služby tak silno, že hrubý plášť v žiare zaniká (prepálenie do biela), a vychádzajú lúče, ktoré shader ráta v priestore, takže sa pri otáčaní odkláňajú. Po jej obvode obieha v rovine (2D, nie v priestore) hustý kruh rovnakých veľkých písmen: mesiac bielou, odpočet farbou služby, bez bodiek. `orbTex` kreslí masku výrezu a pás z textov v `.orb`, `orbStep` pohyb: mierne kývanie, prst so zotrvačnosťou, náklon telefónu. Bez WebGL sa ukáže samotné `.orb`. Kreslí sa len keď je guľa vidno. Rozbaľuje sa úchytkou (`#hbt`) alebo potiahnutím nadol, zbaľuje šípkou.
-- **3D vzhľad (test, `SET.d3`):** štandardne vypnutý, v náhľade zapnutý cez `window.PRE3`. Objekt `D3`, funkcie `d3*`: WebGL kreslí dlaždice ako kvádre v spoločnom priestore (stránka, hlavička, otvorené okno), texty ostávajú v DOM. Ktoré prvky a ako hlboko: `D3P` a `d3Desc`. Štýly `.d3` len vypínajú plochú podobu.
 - **Štatistiky v hlavičke:** služieb, krátkych, víkendov a na 24ke sú tlačidlá, `goMine(t)` skáče po daných službách od prvej dokola. V mini kalendári vyberá deň.
 - **Karta dňa:** sloty RN/TS, SP1–SP3, SP/RN, TS/SP/RN, 24R #1, 24R #2, 24S, 24P a riadky 24ky. Číslo pri 24R je len interný kľúč (`s.slot`), v UI, exporte aj porovnaní sa ukazuje cez `slN` ako „24R" a prehodené mená medzi dvoma 24R nie sú rozdiel. Pred názvom služby sú hodinky (`dpIc`), aby boli pod sebou zarovnané, ručičky ukazujú jej začiatok.
 - **Dispozície:** guličky pri dni, vždy v dvoch riadkoch, zarovnané doprava, `ceil(n/2)` v prvom.
@@ -85,7 +83,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
-Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky.
+Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky.
 
 ## 8. Štýl
 
