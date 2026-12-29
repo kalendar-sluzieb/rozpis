@@ -2,6 +2,12 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.258 – 29. 12. 2026
+- Mini kalendár: po prepnutí je v aktuálnom mesiaci vždy vybraný dnešný deň.
+- Detail mesiaca: medzi mesiacmi sa dá prechádzať potiahnutím prsta alebo šípkami.
+- Nová obrazovka pre mesiac, ktorý ešte nemá rozpis, nenašiel sa alebo sa nepodarilo načítať. Rovnaká je v rozpise aj v detaile mesiaca.
+- Admin panel: Detail mesiaca a Zdroj dokumentu majú rovnaké tlačidlá ako zvyšok nastavení a hneď vidno, ktorý zdroj sa číta.
+
 ## 0.8.257 – 29. 12. 2026
 - Nastavenia: voľba porovnávania rozpisu má rovnaký vzhľad ako tlačidlá exportu.
 
