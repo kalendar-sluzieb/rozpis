@@ -2,6 +2,15 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.268 – 29. 12. 2026
+[kód fdb5b6f](https://github.com/kalendar-sluzieb/rozpis/tree/fdb5b6f)
+
+- Sklenený vzhľad má farebnejšie pozadie s rozmazanými ťahmi spreja a je ostrejšie, bez viditeľných kociek.
+- Sklenený vzhľad: vysúvacie okná sú priehľadné, vidno cez ne rozmazaný rozpis.
+- Logo TV JOJ je v Nastaveniach aj dole, medzi zdrojmi údajov a verziou.
+- **Preč:** špirála v logu 24 pri redakcii 24ky, ostalo len 24 s červeným pásikom.
+- **Preč:** vlastné pozadie so špirálou vo vysúvacích oknách Skleneného vzhľadu.
+
 ## 0.8.267 – 29. 12. 2026
 [kód ec8ca53](https://github.com/kalendar-sluzieb/rozpis/tree/ec8ca53)
 
