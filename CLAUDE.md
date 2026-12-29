@@ -78,6 +78,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Viac symbolov v jednom políčku:** `dpCode` vráti viac písmen (napr. `bg`), farbu delí `dpBg`, v stĺpci Spolu je človek raz a v karte dňa je pri každej svojej službe.
 - **Admin panel:** Detail mesiaca (vlastný mesiac `DET.k`, šípky aj potiahnutie cez spoločné `dtSwipe(c,fn)`), Zdroj dokumentu, Porovnávať rozpis: `SET.cmp` 0 vypnuté, 1 s plánom, 2 s dispozíciami, vždy len jedno (`cmpMode`, ostatné `cmp*` funkcie, `CMP`, `CMPT`, `CMPK`). Pri dispozíciách (`cmpDiffD`) je rozdiel služba v deň, keď človek chcel voľno, nič nezadal alebo zadal inú službu (`DPS`). Kto v hárku dispozícií nie je, ten sa preskočí. Farba prvkov porovnania je `--cmc`: plán žltá, dispozície azúrová (trieda `cmd`).
 - **Nastavenia, poradie:** Účet → Rozpis (dispozície) → Admin panel → Aplikácia (moje služby, vibrácie, animácie, plocha) → Export → Zdroje údajov → verzia.
+- **Nastavenia, vzhľad:** každá položka je rovnaká dlaždica `.stg-i` (ikonka vľavo, text, vpravo prepínač, šípka alebo nič). Tlačidlá skladá `sRow(ikonka,text,akcia,{r,s,c,a})`, ikonky sú v `SIC`. Šípka znamená, že sa otvorí ďalšie okno.
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
