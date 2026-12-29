@@ -83,7 +83,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
-Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky.
+Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky.
 
 ## 8. Štýl
 
