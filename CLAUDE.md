@@ -85,6 +85,7 @@ Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičko
 
 ## 8. Štýl
 
+- **Nový vzhľad** je vrstva štýlov na konci `<style>` pod triedou `nv` na `<html>`: plochy bez rámikov, prechody, krúžok času pri najbližšej službe (`lvRing`, od 360 px), ikonky rána/dňa/večera (`dpIc`) a štatistík. Bez triedy `nv` je pôvodný vzhľad.
 - Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
 - Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `RM` (`prefers-reduced-motion` alebo vypnuté Animácie, trieda `noan`).
