@@ -37,7 +37,6 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 | `vault.json` | Šifrovaná konfigurácia. |
 | `sw.js` | Service worker, network-first. |
 | `manifest.webmanifest`, `icons/` | PWA. |
-| `fonts/` | Písmo Geist a jeho licencia. V náhľade musí byť vložené priamo v stránke ako `data:`. |
 | `CHANGELOG.md` | Prehľad zmien po verziách. V appke sa nezobrazuje. |
 | `desk.json` | Verejný výťah 24ky, generuje bot. |
 | `sheets.json`, `plan-sheets.json` | Zoznamy hárkov (názov + gid), generuje bot. |
@@ -90,14 +89,11 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **24ka, zasunutie:** ťuknutie kdekoľvek na sekciu 24ky (`.dsk`, `dkTog`) zasunie alebo vysunie redakciu vo všetkých dňoch naraz aj pod mini kalendárom, pamätá si to `SET.dkh` (trieda `dkh` na `html`), predvolene vysunuté.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
-Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, televízny vzhľad JOJ (kosodĺžniky, pásy, svetlejšia modrá), karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky.
+Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, vzhľad celej appky v štýle JOJ a JOJ 24 (televízny s kosodĺžnikmi aj čistý v hlbokej modrej), karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky.
 
 ## 8. Štýl
 
-- Vzhľad 24: druhý blok `<style id="joj">` na konci štýlov (prebíja staršie pravidlá). Hypermoderný, čistý, plochý: podklad `--bg` (`#00002b`, modrá z loga 24), karty `--card`, biele písmo, jediná výrazná červená `--jr` (dnešok, zapnuté). Bez rámikov, prechodov, tieňov a lomiek. Písmo `fonts/geist.woff2` (Geist, licencia OFL).
-- Moja služba je plná farba, ostatné len jemný odtieň. Rohy 14 px (služby, dni), 20 až 30 px (karty, okná).
-- Šikmé svetlo za hlavičkou je `#hbl`, pri zmene mesiaca ho posunie `jojTurn(smer)`.
-- Mobile-first (~390 px), safe-area.
+- Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
 - Texty v UI krátke, bez výkričníkov. Animácie rešpektujú `RM` (`prefers-reduced-motion` alebo vypnuté Animácie, trieda `noan`).
 
