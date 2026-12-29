@@ -2,6 +2,9 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.257 – 29. 12. 2026
+- Nastavenia: voľba porovnávania rozpisu má rovnaký vzhľad ako tlačidlá exportu.
+
 ## 0.8.256 – 29. 12. 2026
 - Admin panel: rozpis sa dá porovnávať s plánom alebo s dispozíciami, prípadne porovnávanie vypnúť. Aktívne je vždy len jedno.
 - Porovnanie s dispozíciami ukáže služby v dňoch, keď človek chcel voľno, nič nezadal alebo zadal inú službu. Má azúrovú farbu, plán zostáva žltý.
