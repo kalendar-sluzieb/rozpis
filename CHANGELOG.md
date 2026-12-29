@@ -2,6 +2,10 @@
 
 Prehľad verzií appky, najnovšia hore.
 
+## 0.8.255 – 29. 12. 2026
+- Hlavička pred dnešnou službou odpočítava, za koľko začína, namiesto textu „Pracuješ dnes“.
+- Tabuľka dispozícií: guma v ľavom hornom rohu zruší zvýraznený stĺpec aj riadok.
+
 ## 0.8.254 – 29. 12. 2026
 - Okná s dlhším obsahom sa dajú potiahnutím hore zväčšiť takmer na celý displej. Potiahnutie dole ich zmenší a potom zavrie, ťuknutie na čiarku hore veľkosť prepína.
 
