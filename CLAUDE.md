@@ -89,7 +89,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **24ka, zasunutie:** ťuknutie kdekoľvek na sekciu 24ky (`.dsk`, `dkTog`) zasunie alebo vysunie redakciu vo všetkých dňoch naraz aj pod mini kalendárom, pamätá si to `SET.dkh` (trieda `dkh` na `html`), predvolene vysunuté.
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
-Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, vzhľad celej appky v štýle JOJ a JOJ 24 (televízny s kosodĺžnikmi aj čistý v hlbokej modrej), karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky, tehlová stena v pozadí.
+Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, vzhľad celej appky v štýle JOJ a JOJ 24 (televízny s kosodĺžnikmi aj čistý v hlbokej modrej), karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky, tehlová stena v pozadí, v Sklenenom svetlo pod prstom, odlesk cez dnešok po otvorení, pružné okná so zmenšením appky, posun pozadia pri posúvaní a prerolovanie čísel.
 
 ## 8. Štýl
 
@@ -99,8 +99,8 @@ Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičko
 - Karty Skleneného sú len priesvitné (`--gl`), nedávaj na ne `backdrop-filter`, na telefóne to sekalo. `--uc-bg` je tu priesvitné, na plávajúce prvky ho nedávaj. Pravidlá píš cez `:where(html.jb)`, aby nemenili poradie štýlov.
 - Šrafovanie neexistujúcich služieb a dní bez služby je len v Pôvodnom, Sklenený ho vypína cez `--hs`.
 - V Sklenenom žiadne animácie s obrysom (krúžok, rámik okolo dňa), vlastník ich nechce: vždy mäkká žiara (`jgl`, `fpg`). Označená vlastná služba (`.s.open`, vybraný deň v kalendári) pulzuje cez `jgp`. Podklad pozadia je takmer čierny a svietia len farby (umocnenie `C` na konci `BGS`), na displejoch s P3 v širších farbách (`BGP`).
-- Sklo v Sklenenom: odlesk na hornej hrane (`--gle`, `--glr`), svetlo pod prstom a jeden odlesk cez dnešok po otvorení (prvok `x-tg`), prerolovanie čísel (`numRoll`), okná s dopružením a zmenšená appka za nimi (nie pri `#dps`, `#psh`, `#pin`, tam sa meria poloha pre prelety).
-- Pozadie sa jemne prikláňa k farbe najbližšej služby (`bgTint`, v shaderi `K`) a pri posúvaní ide pomalšie než karty (`BGV`, v shaderi `V`): medzi prekresleniami ho posúva `transform`, preto má plátno 10 % presah hore aj dole. Záloha bez WebGL2 sa neposúva.
+- Sklo v Sklenenom: odlesk na hornej hrane (`--gle`, `--glr`), jemná vinetácia pozadia (`--vg`). Pozadie sa výrazne prikláňa k farbe najbližšej služby (`bgTint`, v shaderi `K`).
+- Zmena mesiaca v Sklenenom (`jslOut`, `jslIn`): kópia viditeľných kariet odíde nabok a nové prídu vedľa nej, bez miznutia. `jsShow` bráni tomu, aby sa viditeľné služby pri prekreslení po načítaní znova schovali.
 - V Sklenenom má zásuvka 24ky pri animácii jeden panel, ktorý mení výšku (`dkj`), lebo dva priesvitné kusy cez seba menia odtieň. Skok na službu bliká cez `fpg` rovnako ako stred zbalenej hlavičky (`ctrGlow`), raz, s jedným decentným popnutím. Logo 24 je v ňom vo farbe textu 24ky (`--br24j`).
 - Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
