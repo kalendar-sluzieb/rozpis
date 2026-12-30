@@ -1299,15 +1299,20 @@ function setAct(a){if(a==='out'){closeSet();setTimeout(()=>setMe(''),RM?0:280);r
  document.addEventListener('click',e=>{if(Date.now()-blk<500&&e.target.closest&&e.target.closest('#snv')){e.stopPropagation();e.preventDefault()}},true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#snv'))e.preventDefault()},true)})();
 (function(){const IDS=['snv','fab'],P=()=>SET.pos||(SET.pos={});
- function place(id){const el=document.getElementById(id),p=P()[id];if(!el||!p)return;el.style.right='auto';el.style.bottom='auto';el.style.left=(p[0]*100)+'%';el.style.top=(p[1]*100)+'%';el.style.transform='translate('+(-p[0]*100)+'%,'+(-p[1]*100)+'%)';el.style.alignItems=p[0]<.5?'flex-start':'flex-end'}
+ // vždy pri ľavom alebo pravom okraji, výška voľná: pos = [0 vľavo | 1 vpravo, podiel výšky 0–1]
+ function place(id){const el=document.getElementById(id),p=P()[id];if(!el||!p)return;const l=p[0]<.5,m=`max(16px,env(safe-area-inset-${l?'left':'right'},0px))`,c=el.style;c.left=l?m:'auto';c.right=l?'auto':m;c.bottom='auto';c.top=`calc(8px + ${p[1]}*(100% - 26px - env(safe-area-inset-bottom,0px)))`;c.transform=`translateY(${-p[1]*100}%)`;c.alignItems=l?'flex-start':'flex-end'}
+ // druhé tlačidlá na tej istej strane neprekryje, posunie sa nad ne alebo pod ne
+ function clear(el,y,h,l,mn,mx){const o=document.getElementById(el.id==='snv'?'fab':'snv');if(!o||o.hidden)return y;const r=o.getBoundingClientRect();if(!r.height||(r.left+r.width/2<innerWidth/2)!==l||y>=r.bottom+10||y+h<=r.top-10)return y;const up=r.top-10-h,dn=r.bottom+10;return up<mn?dn:dn>mx?up:Math.abs(up-y)<Math.abs(dn-y)?up:dn}
  IDS.forEach(place);addEventListener('load',()=>IDS.forEach(place));
  let t=0,drag=null,sx=0,sy=0,blk=0;
  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#snv button,#fab button');if(!b)return;const el=b.closest('#snv,#fab');sx=e.clientX;sy=e.clientY;clearTimeout(t);
   t=setTimeout(()=>{const r=el.getBoundingClientRect();drag={el,l0:r.left,t0:r.top,w:r.width,h:r.height};el.classList.add('snvd');el.style.transition='none';el.style.right='auto';el.style.bottom='auto';el.style.transform='none';el.style.left=r.left+'px';el.style.top=r.top+'px';hap(14);try{b.setPointerCapture(e.pointerId)}catch(_){}},380)},true);
  document.addEventListener('pointermove',e=>{if(!drag){if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)clearTimeout(t);return}
   e.preventDefault();const x=Math.max(8,Math.min(innerWidth-drag.w-8,drag.l0+e.clientX-sx)),y=Math.max(8,Math.min(innerHeight-drag.h-8,drag.t0+e.clientY-sy));drag.el.style.left=x+'px';drag.el.style.top=y+'px';drag.el.style.alignItems=(x+drag.w/2)<innerWidth/2?'flex-start':'flex-end'},{passive:false,capture:true});
- const end=()=>{clearTimeout(t);if(!drag)return;const d=drag;drag=null;blk=Date.now();const el=d.el,fx=Math.max(0,Math.min(1,(parseFloat(el.style.left)||0)/Math.max(1,innerWidth-d.w))),fy=Math.max(0,Math.min(1,(parseFloat(el.style.top)||0)/Math.max(1,innerHeight-d.h)));
-  P()[el.id]=[+fx.toFixed(4),+fy.toFixed(4)];setSave();hap(10);el.style.transition='';el.classList.remove('snvd');place(el.id)};
+ const end=()=>{clearTimeout(t);if(!drag)return;const d=drag;drag=null;blk=Date.now();const el=d.el,x=parseFloat(el.style.left)||0,l=x+d.w/2<innerWidth/2,mn=8,mx=innerHeight-d.h-18;let y=parseFloat(el.style.top)||0;
+  y=y<mn+40?mn:y>mx-40?mx:y;y=Math.max(mn,Math.min(mx,clear(el,y,d.h,l,mn,mx)));P()[el.id]=[l?0:1,+((y-mn)/Math.max(1,mx-mn)).toFixed(4)];setSave();hap(10);
+  el.classList.remove('snvd');const a=el.getBoundingClientRect();el.style.transition='';place(el.id);const z=el.getBoundingClientRect();
+  if(!RM&&el.animate)el.animate([{translate:`${a.left-z.left}px ${a.top-z.top}px`},{translate:'0 0'}],{duration:340,easing:'cubic-bezier(.3,1.35,.5,1)'})};
  document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
  document.addEventListener('click',e=>{if(Date.now()-blk<500&&e.target.closest&&e.target.closest('#snv,#fab')){e.stopPropagation();e.preventDefault()}},true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#snv,#fab'))e.preventDefault()},true)})();
