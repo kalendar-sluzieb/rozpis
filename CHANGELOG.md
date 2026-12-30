@@ -2,6 +2,18 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.271 – 30. 12. 2026
+
+- Pôvodný vzhľad má rovnaké animácie ako Sklenený: plynulá zmena mesiaca, pulzovanie označenej služby, jemné skákanie po službách a mäkká žiara.
+- Predošlá a Ďalšia služba sú jedno malé tlačidlo so šípkami.
+- Tlačidlo Dnes je zobrazené stále a ukazuje, ktorým smerom je dnešok.
+- Plávajúce tlačidlá majú v Sklenenom vzhľade rovnaké sklo ako karty.
+- Nastavenia → Plávajúce tlačidlá: Dnes, Hore aj Predošlá a ďalšia služba sa dajú skryť.
+- Nastavenia → Aplikácia: svietenie najbližšej služby v zbalenej hlavičke sa dá vypnúť.
+- Opravené: v kalendári šípky na predošlú a ďalšiu službu nezmiznú v mesiaci bez tvojich služieb.
+- **Preč:** nápisy Predošlá a Ďalšia na plávajúcich tlačidlách.
+- **Preč:** farebné rámiky a krúžky v animáciách Pôvodného vzhľadu a jeho výrazné trojité popnutie služby.
+
 ## 0.8.270 – 30. 12. 2026
 [kód 730eab9](https://github.com/kalendar-sluzieb/rozpis/tree/730eab9)
 
