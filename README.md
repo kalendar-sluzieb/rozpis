@@ -13,6 +13,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Televízny vzhľad JOJ](#vzhlad-joj-televizny)
 - [Čistý vzhľad 24](#vzhlad-24-cisty)
 - [Pozadia Farebný sprej a Tehlová stena](#pozadie-sprej-a-tehly)
+- [Efekty skla v Sklenenom](#efekty-sklo)
 
 **Hlavička**  
 - [Plochý kruh](#hlavicka-kruh)
@@ -123,6 +124,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 ![Farebný sprej](obrazky/pozadie-sprej-a-tehly-1.jpg)
 
 ![Tehlová stena](obrazky/pozadie-sprej-a-tehly-2.jpg)
+
+<a id="efekty-sklo"></a>
+### Efekty skla v Sklenenom
+
+- **Vetva:** [`archiv/efekty-sklo`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/efekty-sklo), krok `cd0dfa0` (Nastavenia → Vzhľad → Sklenený)
+- **Dátum:** 30. 12. 2026
+- **Čo to je:** Päť skúšobných efektov: šikmý odlesk cez dnešný deň po otvorení appky, svetlo pod prstom, prerolovanie čísel v hlavičke, okná s dopružením a zmenšením rozpisu za nimi, pomalší posun pozadia pri posúvaní.
+- **Prečo skončili:** Vlastník ich nechcel, ostal len odlesk na hrane kariet a farba pozadia podľa služby.
+- **Dá sa z nich vytiahnuť:** odlesk a svetlo pod prstom (`x-tg`), čísla (`numRoll`), okná (`.ppn`, `.app` s `transform`), posun pozadia (`BGV`, v shaderi `V`)
+
+![Odlesk po otvorení, svetlo pod prstom, prerolovanie čísel](obrazky/efekty-sklo.jpg)
 
 ## Hlavička
 
