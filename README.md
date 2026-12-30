@@ -29,6 +29,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 **Drobnosti**  
 - [Ikonky: káva, slnko, oblak, mesiac](#ikonky-kava-slnko)
 - [Ikonky: prázdne slnko, plné slnko, mesiac](#ikonky-slnko-mesiac)
+- [Dnes a Hore v jednom tlačidle](#tlacidlo-dnes-hore-spolu)
 - [Text pri prihlásení](#text-prihlasenia)
 - [Nové ikony appky](#ikona-appky)
 
@@ -281,6 +282,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 ![Ikonky: prázdne slnko, plné slnko, mesiac – detail](obrazky/ikonky-slnko-mesiac-detail.jpg)
 
 ![Ikonky: prázdne slnko, plné slnko, mesiac – prehľad obrazoviek](obrazky/ikonky-slnko-mesiac.jpg)
+
+<a id="tlacidlo-dnes-hore-spolu"></a>
+### Dnes a Hore v jednom tlačidle
+
+- **Vetva:** [`archiv/tlacidlo-dnes-hore-spolu`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/tlacidlo-dnes-hore-spolu), krok `ca0002d`
+- **Dátum:** 30. 12. 2026
+- **Čo to je:** Jedno plávajúce tlačidlo, ktoré sa mení podľa miesta: mimo dneška Dnes so šípkou, na dnešku Hore, úplne hore Dnes s terčíkom.
+- **Prečo skončila:** Vlastník chcel zasa dve samostatné tlačidlá.
+- **Dá sa z nej vytiahnuť:** prepínanie textu a ikonky s oneskorením, aby druhé ťuknutie netrafilo iné tlačidlo (`#tdb`, `set`, `upd`)
+
+![Dnes a Hore v jednom tlačidle, štyri stavy](obrazky/tlacidlo-dnes-hore-spolu.jpg)
 
 <a id="text-prihlasenia"></a>
 ### Text pri prihlásení
