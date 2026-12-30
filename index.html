@@ -1087,8 +1087,9 @@ body:has(>.psh.on) #days :is(.dt,.tdy,.tl b)::before,body:has(>.psh.on) #days :i
 .dkm.dkj.dkj{background:none!important;border-color:transparent!important;box-shadow:none!important}.dkm.dkj.dkj::after{visibility:hidden}
 /* skok na službu bliká ako stred zbalenej hlavičky (ctrGlow), len rýchlejšie */
 @keyframes fpg{50%{border-color:var(--c,var(--acc));box-shadow:0 0 18px 2px color-mix(in srgb,var(--c,var(--acc)) 85%,transparent),0 0 42px 7px color-mix(in srgb,var(--c,var(--acc)) 45%,transparent)}}
-:where(html.jb) .day .s.fpulse{animation:fpg .6s ease-in-out 2}
-:where(html.jb) .days.cv .mc-g .mc-d.pl{animation:mcpl .42s ease-out,fpg .58s ease-in-out}
+:where(html.jb) .day .s.fpulse{animation:fpg .9s ease-in-out}
+@keyframes mcpj{45%{transform:scale(1.06)}}
+:where(html.jb) .days.cv .mc-g .mc-d.pl{animation:mcpj .5s ease-in-out,fpg .58s ease-in-out}
 html.jb{--br24:var(--br24j)!important}
 :where(html.jb) .mlist{background:rgba(17,20,28,.76);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 :where(html.jb) #hbt{background:#1c1f2b}
@@ -1905,7 +1906,7 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
  if(!ja||c.dataset.n!==ja||c.classList.contains('free')||c.classList.contains('off')){closeActs(null);return}
  if(c.classList.contains('open')){closeActs(null);return}
  closeActs(c);hap(6);c.classList.add('open');const b=document.createElement('button');b.type='button';b.className='s-ac';b.setAttribute('aria-label','Pridať do kalendára');b.setAttribute('onclick','event.stopPropagation();addCalCell(this)');b.innerHTML=CAL_PLUS+'<span>Do kalendára</span>';c.appendChild(b)});
-function bnc(el){if(RM||!el.animate)return;try{el.style.position=el.style.position||'relative';el.style.zIndex='5';const a=el.animate([{transform:'scale(1)'},{transform:'scale(1.16)',offset:.18},{transform:'scale(.94)',offset:.36},{transform:'scale(1.12)',offset:.54},{transform:'scale(.97)',offset:.72},{transform:'scale(1.03)',offset:.87},{transform:'scale(1)'}],{duration:1100,easing:'ease-out',composite:'replace'});a.onfinish=a.oncancel=()=>{el.style.zIndex=''}}catch(e){}}
+function bnc(el){if(RM||!el.animate)return;try{el.style.position=el.style.position||'relative';el.style.zIndex='5';const a=SET.bg?el.animate([{transform:'scale(1)'},{transform:'scale(1.05)',offset:.4},{transform:'scale(1)'}],{duration:700,easing:'ease-in-out'}):el.animate([{transform:'scale(1)'},{transform:'scale(1.16)',offset:.18},{transform:'scale(.94)',offset:.36},{transform:'scale(1.12)',offset:.54},{transform:'scale(.97)',offset:.72},{transform:'scale(1.03)',offset:.87},{transform:'scale(1)'}],{duration:1100,easing:'ease-out',composite:'replace'});a.onfinish=a.oncancel=()=>{el.style.zIndex=''}}catch(e){}}
 function pulseMine(d){const day=$('d-'+d);if(!day||!ja)return;const L=[...day.querySelectorAll('.s[data-n]')].filter(el=>el.dataset.n===ja);if(!L.length)return;setTimeout(()=>L.forEach(el=>{el.classList.remove('fpulse');void el.offsetWidth;el.classList.add('fpulse');bnc(el)}),RM?0:350)}
 function wkHead(D,d){const dt=new Date(D.y,D.m,d),dow=(dt.getDay()+6)%7,mon=new Date(D.y,D.m,d-dow),sun=new Date(D.y,D.m,d-dow+6);
  const th=new Date(mon);th.setDate(mon.getDate()+3);const y0=new Date(th.getFullYear(),0,1),wn=Math.ceil(((th-y0)/864e5+1)/7);
