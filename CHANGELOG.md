@@ -3,6 +3,7 @@
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
 ## 0.8.274 – 30. 12. 2026
+[kód 7d130da](https://github.com/kalendar-sluzieb/rozpis/tree/7d130da)
 
 - **Porovnania v hlavičke (admin):** tri lupy Rozpis vs Plán, Rozpis vs Dispo a Plán vs Dispo. Každá otvorí zoznam rozdielov, ťuknutie na deň naň skočí v rozpise.
 - **Plávajúce tlačidlá:** po presunutí sa prichytia k bližšiemu okraju a navzájom sa neprekryjú. Hore a Dnes sú v jednej úzkej kapsule, Hore sa vysunie až po posunutí, Dnes je vidno vždy. V Nastaveniach sa dajú vypnúť zvlášť.
