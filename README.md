@@ -30,6 +30,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Ikonky: káva, slnko, oblak, mesiac](#ikonky-kava-slnko)
 - [Ikonky: prázdne slnko, plné slnko, mesiac](#ikonky-slnko-mesiac)
 - [Dnes a Hore v jednom tlačidle](#tlacidlo-dnes-hore-spolu)
+- [Značky rozdielov pri dňoch](#porovnanie-znacky-pri-dnoch)
 - [Prepínač porovnávania a počet rozdielov](#porovnanie-prepinac-a-pocet)
 - [Text pri prihlásení](#text-prihlasenia)
 - [Nové ikony appky](#ikona-appky)
@@ -294,6 +295,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** prepínanie textu a ikonky s oneskorením, aby druhé ťuknutie netrafilo iné tlačidlo (`#tdb`, `set`, `upd`)
 
 ![Dnes a Hore v jednom tlačidle, štyri stavy](obrazky/tlacidlo-dnes-hore-spolu.jpg)
+
+<a id="porovnanie-znacky-pri-dnoch"></a>
+### Značky rozdielov pri dňoch
+
+- **Vetva:** [`archiv/porovnanie-znacky-pri-dnoch`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/porovnanie-znacky-pri-dnoch), krok `fd4e525`
+- **Dátum:** 30. 12. 2026
+- **Čo to je:** Pri dni značka „≠“ s počtom rozdielov, fialová s plánom, azúrová s dispozíciami, ťuknutie otvorilo len ten deň. V hlavičke dve lupy a porovnanie plánu s dispozíciami v Admin paneli. Porovnávalo sa samo na pozadí.
+- **Prečo skončila:** Vlastník značky pri dňoch nechcel. Všetky tri porovnania sú teraz lupy v hlavičke.
+- **Dá sa z nej vytiahnuť:** značky pri dňoch (`.cmpx`, `.cmpw`), porovnávanie na pozadí (`cmpRun`, `cmpRefresh`, `cmpKeys`), okno len pre jeden deň (`PD.o`)
+
+![Značky rozdielov pri dňoch](obrazky/porovnanie-znacky-pri-dnoch.jpg)
 
 <a id="porovnanie-prepinac-a-pocet"></a>
 ### Prepínač porovnávania a počet rozdielov
