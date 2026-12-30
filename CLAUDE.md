@@ -98,6 +98,7 @@ Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičko
 - Pozadie nesmie prebiť text (vlastníkovi už raz prekážalo): celkový jas je násobok `C` na konci shadera `BGS`, neóny nech sú mäkké, bez ostrých čiar. Celé pozadie je zámerne rozmazané (logo rozmaže `logo`, žiadne ostré bodky ani hrany), aby panely pôsobili ako matné sklo.
 - Karty Skleneného sú len priesvitné (`--gl`), nedávaj na ne `backdrop-filter`, na telefóne to sekalo. `--uc-bg` je tu priesvitné, na plávajúce prvky ho nedávaj. Pravidlá píš cez `:where(html.jb)`, aby nemenili poradie štýlov.
 - Šrafovanie neexistujúcich služieb a dní bez služby je len v Pôvodnom, Sklenený ho vypína cez `--hs`.
+- V Sklenenom žiadne animácie s obrysom (krúžok, rámik okolo dňa), vlastník ich nechce: vždy mäkká žiara (`jgl`, `fpg`). Označená vlastná služba (`.s.open`, vybraný deň v kalendári) pulzuje cez `jgp`. Podklad pozadia je takmer čierny a svietia len farby (umocnenie `C` na konci `BGS`), na displejoch s P3 v širších farbách (`BGP`).
 - V Sklenenom má zásuvka 24ky pri animácii jeden panel, ktorý mení výšku (`dkj`), lebo dva priesvitné kusy cez seba menia odtieň. Skok na službu bliká cez `fpg` rovnako ako stred zbalenej hlavičky (`ctrGlow`), raz, s jedným decentným popnutím. Logo 24 je v ňom vo farbe textu 24ky (`--br24j`).
 - Tmavá téma, akcent `--acc`, mobile-first (~390 px), safe-area.
 - Vanilla JS bez závislostí, globálne funkcie, krátky kód, minimum komentárov.
