@@ -2,6 +2,20 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.269 – 30. 12. 2026
+
+Všetko sa týka Skleneného vzhľadu, Pôvodný ostáva bez zmeny.
+
+- Pozadie sa hýbe: farby sa prelievajú, neóny sa vlnia a pláva v nich veľké rozmazané logo. Podklad je takmer čierny a svietia len farby.
+- Označená vlastná služba aj vybraný deň so službou v kalendári svietia a pulzujú rovnako ako stred zbalenej hlavičky.
+- Pri skákaní po službách služba raz jemne popne a zažiari vo svojej farbe.
+- Logo 24 má rovnaké farby ako text redakcie 24ky.
+- Karty sú menej priehľadné, aby sa text dobre čítal.
+- Opravené: karta dňa pri zasúvaní a vysúvaní 24ky už nemení odtieň.
+- **Preč:** nehybné pozadie so škvrnami a kvapkami spreja.
+- **Preč:** šrafovanie služieb, ktoré sa v daný deň nerobia, a dní bez služby v kalendári.
+- **Preč:** farebné rámiky a krúžky v animáciách, namiesto nich je mäkká žiara.
+
 ## 0.8.268 – 29. 12. 2026
 [kód fdb5b6f](https://github.com/kalendar-sluzieb/rozpis/tree/fdb5b6f)
 
