@@ -3,6 +3,7 @@
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
 ## 0.8.273 – 30. 12. 2026
+[kód 28f0e12](https://github.com/kalendar-sluzieb/rozpis/tree/28f0e12)
 
 - Pozadie sa dá vybrať zvlášť v Nastaveniach → Vzhľad, v ktoromkoľvek vzhľade: Dark, Ambient, Aurora, Underwater a Sunset, ktorý sa mení podľa hodiny. Kým si nič nevyberieš, ostáva pozadie ako doteraz.
 - Vzhľady majú nové názvy a ikonky: Pôvodný je Dark, Sklenený je Glass.
