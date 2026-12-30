@@ -2,6 +2,16 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.274 – 30. 12. 2026
+
+- **Porovnania v hlavičke (admin):** tri lupy Rozpis vs Plán, Rozpis vs Dispo a Plán vs Dispo. Každá otvorí zoznam rozdielov, ťuknutie na deň naň skočí v rozpise.
+- **Plávajúce tlačidlá:** po presunutí sa prichytia k bližšiemu okraju a navzájom sa neprekryjú. Hore a Dnes sú v jednej úzkej kapsule, Hore sa vysunie až po posunutí, Dnes je vidno vždy. V Nastaveniach sa dajú vypnúť zvlášť.
+- **Voľná služba v mini kalendári:** svietiaca bodka v rohu dňa.
+- **Vzhľad Dark** má vždy tmavé pozadie, výber pozadia je len pri vzhľade Glass.
+- **Preč:** v Admin paneli voľba Porovnávať rozpis a riadok Porovnanie plánu s dispozíciami, v hlavičke počet rozdielov, pri dňoch značky „≠“ (nahradili ich lupy).
+- **Preč:** nápis „voľná“ v rámiku v mini kalendári (nahradila ho bodka).
+- **Preč:** široké samostatné tlačidlá Dnes a Hore (nahradila ich kapsula).
+
 ## 0.8.273 – 30. 12. 2026
 [kód 28f0e12](https://github.com/kalendar-sluzieb/rozpis/tree/28f0e12)
 
