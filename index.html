@@ -971,10 +971,9 @@ html body #days .day{padding-left:8px;padding-right:8px}
 html body #days .day .s:not(.off){padding-left:6px;padding-right:6px;column-gap:4px}
 html body #days .day .s .tm{font-size:10px}
 .dummy{}
-@keyframes bw{from{clip-path:inset(-20px 100% -20px -20px)}to{clip-path:inset(-20px -20px -20px -20px)}}
+.tlw .day:not(.tln) .tl b{clip-path:inset(0 100% 0 0)}
 @keyframes ttin{from{opacity:0;transform:translateX(var(--dx,0px));filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
 @media(prefers-reduced-motion:no-preference){
-.days.ioa .day.in .s:not(.off) .tl b,.days.anim .day .s:not(.off) .tl b{animation:bw .75s cubic-bezier(.2,.7,.2,1) .15s both}
 h1.tt{animation:ttin .32s cubic-bezier(.2,.8,.3,1)}
 }
 @keyframes kitt{50%{transform:translateX(229.4%)}}
@@ -1270,7 +1269,7 @@ applySkin();
 const ICOL={purple:['#8E44AD','Fialová'],blue:['#3498DB','Modrá'],green:['#2ECC71','Zelená'],yellow:['#F1C40F','Žltá'],red:['#E74C3C','Červená'],teal:['#1ABC9C','Tyrkysová'],slot:['#8E44AD','Farebné podľa služby']};
 const SLOTGRAD='conic-gradient(#3498DB 0 25%,#2ECC71 0 50%,#F1C40F 0 75%,#E74C3C 0)';
 function icsCol(s){if(SET.col!=='slot')return ICOL[SET.col]?SET.col:'purple';if(/^24/.test(s.slot))return 'red';return({b:'blue',g:'green',y:'yellow',p:'purple',w:'gray',o:'orange',r:'red'})[SC[s.slot]||s.col]||'purple'}
-function applyAn(){RM=RMS||!SET.an;document.documentElement.classList.toggle('noan',RM);if(RM){if(window.MIO)window.MIO.disconnect();document.querySelectorAll('.ioa').forEach(e=>e.classList.remove('ioa'))}}applyAn();
+function applyAn(){RM=RMS||!SET.an;document.documentElement.classList.toggle('noan',RM);if(RM){if(window.MIO)window.MIO.disconnect();document.querySelectorAll('.ioa,.tlw').forEach(e=>e.classList.remove('ioa','tlw'))}}applyAn();
 function applyGlo(){document.documentElement.classList.toggle('nog',!SET.glo)}applyGlo();
 // pozadie: kým si ho nikto nevyberie, ide podľa vzhľadu
 const WP=()=>SET.wp>=0&&SET.wp<5?+SET.wp:SET.bg?1:0;
@@ -1883,7 +1882,7 @@ function bgMove(box,W,H,D,m,vn,cv,rnd,base){const L=[],q=.3,wp=WP(),pal=BGW[wp][
  if(!GL&&!pal)BGN.forEach(([x,y,l,u,c,t])=>{const w=l*D*q,h=36,C=cv(w*1.2,h),g=C.getContext('2d'),a=w*.1,b=w*1.1,G=g.createLinearGradient(a,0,b,0),k=v=>`rgba(${c.join()},${v})`;G.addColorStop(0,k(0));G.addColorStop(.3,k(1));G.addColorStop(.7,k(1));G.addColorStop(1,k(0));g.lineCap='round';g.strokeStyle=G;[[22,.03],[16,.04],[11,.06],[6.5,.09],[3.5,.12]].forEach(([z,A])=>{g.globalAlpha=A;g.lineWidth=z;g.beginPath();g.moveTo(a,h/2);g.lineTo(b,h/2);g.stroke()});L.push({C,x:x*W*q,y:y*H*q,u,t:t*2.3,p:ph(),X:W*q*.22,Y:H*q*.1,k:1})});
  if(!GL&&!pal){const G=cv(1,1).getContext('2d').createLinearGradient(0,0,100,98);G.addColorStop(0,'rgba(255,80,200,.8)');G.addColorStop(.5,'rgba(90,120,255,.5)');G.addColorStop(1,'rgba(60,220,255,.8)');L.unshift({C:logo('rgba(74,50,150,.75)',G),k:2,x:W*q*.5+23*m*q,y:H*q*.56,s:228*m*q/PX,m:m*q})}
  const hb=document.querySelector('.hb'),M=GL?GL.C:cv(W*q,H*q),N=document.createElement('div'),Q=cv(W*q,H*q),x0=-hb.getBoundingClientRect().left+'px';M.className=Q.className='jbm';N.className='jbh';Q.style.left=x0;hb.style.setProperty('--hbx',x0);N.append(Q);hb.querySelectorAll('.jbh').forEach(e=>e.remove());hb.append(N);if(!GL)M.style.opacity=Q.style.opacity=.55;box.replaceChildren(base,M);
- const old=_bgM&&_bgM.G;_bgM={L,G:GL,g:GL?null:M.getContext('2d'),h:Q.getContext('2d',BGP?{colorSpace:'display-p3'}:undefined),M,t:_bgM?_bgM.t:20,l:0};if(old)old.g.getExtension('WEBGL_lose_context')?.loseContext();bgPaint();if(!window._bgO){window._bgO=1;bgTick()}}
+ const old=_bgM&&_bgM.G;_bgM={L,G:GL,g:GL?null:M.getContext('2d'),h:Q.getContext('2d',BGP?{colorSpace:'display-p3'}:undefined),M,t:_bgM?_bgM.t:20,l:0};if(old)old.g.getExtension('WEBGL_lose_context')?.loseContext();bgPaint();window._bgOK=1;if(!window._bgO){window._bgO=1;bgTick()}}
 function bgPaint(){const {L,G,g,h,M,t}=_bgM;h.globalCompositeOperation='copy';_bgC=_bgC.map((v,i)=>RM||(i<3&&_bgC[3]<.01)?_bgD[i]:v+(_bgD[i]-v)*.05);if(G){G.draw(t,_bgC);h.drawImage(M,0,0);return}g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='copy';g.fillStyle='rgba(0,0,0,0)';g.fillRect(0,0,M.width,M.height);g.globalCompositeOperation='screen';
  L.forEach(e=>{if(e.k===2){const T=t-20,r=T*.08,z=e.s*(1+.07*Math.sin(T*.19));g.setTransform(Math.cos(r)*z,Math.sin(r)*z,-Math.sin(r)*z,Math.cos(r)*z,e.x+13*e.m*Math.sin(T*.13),e.y+11*e.m*Math.sin(T*.17));g.globalAlpha=1;g.drawImage(e.C,-e.C.width/2,-e.C.width/2);return}
   const w=t*6.283/e.t,[a,b,c,d]=e.p,n=e.k?.12:.09,r=e.u+(e.k?.28:.5)*Math.sin(w*.7+c),z=1+n*Math.sin(w*1.3+d),x=e.x+e.X*(.7*Math.sin(w+a)+.3*Math.sin(w*2.3+b)),y=e.y+e.Y*(.7*Math.cos(w*.8+b)+.3*Math.sin(w*1.9+c)),co=Math.cos(r)*z,si=Math.sin(r)*z;g.setTransform(co,si,-si,co,x,y);g.globalAlpha=e.k?(RM?.4:.1+.9*(.5+.5*Math.sin(w*2.3+d))**2):.72+.28*Math.sin(w*1.7+d);g.drawImage(e.C,-e.C.width/2,-e.C.height/2)});
@@ -1987,14 +1986,22 @@ function tlBar(t){const m=/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/.exec(
  let a=+m[1]*60+ +m[2],b=+m[3]*60+ +m[4];const seg=(l,w)=>w>0.2?`<b style="left:${l}%;width:${w}%"></b>`:'';
  const A=cl(a);let out;if(b>a){const B=cl(b);out=seg(A,B-A)}else out=seg(A,100-A)+seg(0,cl(b));
  return `<div class="tl" aria-hidden="true">${out}</div>`}
+// nabehnutie mini časovej osi: keď deň ostane na displeji (nie pri prelete), po príprave pozadia a po posune mesiaca. TL drží, čo už nabehlo, aby sa pri prekreslení nezačínalo odznova
+let TL={k:'',t:{}},TIO=null;const TLA=[{clipPath:'inset(-20px 100% -20px -20px)'},{clipPath:'inset(-20px -20px -20px -20px)'}];
+function tlPlay(e,t0=0){e.classList.add('tln');if(RM||!e.animate)return;const w=t0?0:JSL?Math.max(0,JSD-(performance.now()-JSL.s)):0;e.querySelectorAll('.s:not(.off) .tl b').forEach(b=>{const a=b.animate(TLA,{duration:750,delay:150+w,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});if(t0)a.currentTime=t0})}
+function tlWatch(dc,k,re){if(TIO)TIO.disconnect();if(!('IntersectionObserver' in window)||RM)return;if(re||TL.k!==k)TL={k,t:{}};const T=TL.t,t0=performance.now();dc.classList.add('tlw');
+ const go=e=>{if(!e.isConnected||e.classList.contains('tln'))return;if(WP()&&!window._bgOK&&performance.now()-t0<1200){setTimeout(go,60,e);return}T[e.id]=performance.now();tlPlay(e)};
+ const io=TIO=new IntersectionObserver(es=>es.forEach(x=>{const e=x.target;clearTimeout(e._tl);if(x.isIntersecting)e._tl=setTimeout(()=>{io.unobserve(e);go(e)},90)}),{threshold:.2});
+ dc.querySelectorAll('.day').forEach(e=>{const p=T[e.id]&&t0-T[e.id];if(!p)io.observe(e);else if(p<900)tlPlay(e,p);else e.classList.add('tln')})}
 function renderDays(D,VR,mode){if(SET.view==='cal'&&ja){if(MC.k!==D.key)MC={k:D.key,sel:mcDefault(D),req:{}};const c0=$('days');if(!mode&&c0.classList.contains('cv')&&$('mcv')&&$('mcv').dataset.k===D.key){renderMc();return}c0.className='days cv';if(mode==='slr'||mode==='sll'){void c0.offsetWidth;c0.className='days cv '+mode}c0.innerHTML=`<div class="mc-b" id="mcv" data-k="${D.key}"></div>`;renderMc();return}const now=new Date(),ty=now.getFullYear(),tm=now.getMonth(),td=now.getDate(),cm=D.y==ty&&D.m==tm;
- const dc=$('days');dc.className='days';if(mode==='slr'||mode==='sll')void dc.offsetWidth;dc.className='days'+(mode?' '+mode:'');
+ const dc=$('days'),cv0=dc.classList.contains('cv');dc.className='days';if(mode==='slr'||mode==='sll')void dc.offsetWidth;dc.className='days'+(mode?' '+mode:'');
  let lastWk=null;
  dc.innerHTML=VR.map((r,ix)=>{const we=r.type>=3,isT=cm&&r.d==td,isP=cm&&r.d<td;const wkH=wkHead(D,r.d),wk=wkH!==lastWk?(lastWk=wkH):'';
   return (wk?wk:'')+`<div class="day ${we?'we':''}${isT?' today':''}" id="d-${r.d}" style="--i:${Math.min(ix,10)}"><div class="top"><div class="dt">${CAL_SVG}<b>${r.d}</b><em class="tag">${DAYFULL[r.dn]||r.dn}</em>${isT?'<em class="tag tdy">dnes</em>':''}</div>${r.dispo.length?`<button type="button" class="dots" onclick="dpOpen(${r.d})" aria-label="Dispozície, ${r.d}. deň">`:'<div class="dots">'}${(()=>{const h=Math.ceil(r.dispo.length/2),f=c=>`<i style="${CC[c[0]]?'background:'+dpBg(c):c=='1'?'background:var(--fg);opacity:.5':''}"></i>`;return '<div class="dr">'+r.dispo.slice(0,h).map(f).join('')+'</div><div class="dr">'+r.dispo.slice(h).map(f).join('')+'</div>'})()}${r.dispo.length?'</button>':'</div>'}</div>
   <div class="slots">${r.items.map(s=>{if(s.off)return `<div class="s off"><small><span>${slN(s.slot)}</span></small><div class="n">nepracuje sa</div></div>`;const f=!s.n;const cls=['s',SC[s.slot]||s.col,f?'free':'',s.short?'sh':'',who?(s.n==who?'hi':'dim'):(ja&&SET.dim&&s.n!==ja?'dim2':''),(ja&&s.n===ja)?'me':''].join(' ');
    return `<div class="${cls}" data-s="${s.slot}" data-n="${f?'':s.n}"><small><span>${dpIc(s.t)}${slN(s.slot)}</span><span>${s.h} h</span></small><div class="n">${f?'voľná služba':s.n}</div><div class="tm">${s.t}</div>${tlBar(s.t)}</div>`}).join('')}</div>${deskBox(D.key,r.d)}</div>`}).join('');deskEnsure(D.key);
  if(window.MIO)window.MIO.disconnect();if('IntersectionObserver' in window&&!RM){dc.classList.add('ioa');const io=window.MIO=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const dy=e.target;io.unobserve(dy);dy.classList.add('in');dy.querySelectorAll('.s').forEach((s,j)=>{if(s.animate)s.animate([{transform:'translateY(6px) scale(.92)',offset:0},{transform:'scale(1.035)',offset:.55},{transform:'scale(.99)',offset:.8},{transform:'none',offset:1}],{duration:260,delay:j*25,easing:'ease-out',fill:'backwards'})})})},{threshold:.12});dc.querySelectorAll('.day').forEach(d=>io.observe(d))}
+ tlWatch(dc,D.key,cv0);
  if(window.VIO)window.VIO.disconnect();if('IntersectionObserver' in window&&!RM){const v=window.VIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('ofs',!e.isIntersecting)),{rootMargin:'80px'});dc.querySelectorAll('.day').forEach(d=>d.querySelector('.s.me')&&v.observe(d))}}
 const ADMINS=['Pevný','Benkovská'];const canDetail=()=>{const r=ADMINS.includes(ja);if(r&&!PLAN_REAL&&PLAN_V)PLAN_REAL=PLAN_V;return r};
 function renderHero(D){if(!D||!D.rows)return;const free=D.total-D.filled,pct=Math.round(100*D.filled/D.total),cd=!!ja,sig=cur+'|'+D.filled+'|'+D.total+'|'+cd+'|'+(typeof SET!=='undefined'?SET.cmp:0);
