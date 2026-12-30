@@ -30,6 +30,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Ikonky: káva, slnko, oblak, mesiac](#ikonky-kava-slnko)
 - [Ikonky: prázdne slnko, plné slnko, mesiac](#ikonky-slnko-mesiac)
 - [Dnes a Hore v jednom tlačidle](#tlacidlo-dnes-hore-spolu)
+- [Sunset podľa hodiny](#pozadie-sunset-podla-hodiny)
 - [Značky rozdielov pri dňoch](#porovnanie-znacky-pri-dnoch)
 - [Prepínač porovnávania a počet rozdielov](#porovnanie-prepinac-a-pocet)
 - [Text pri prihlásení](#text-prihlasenia)
@@ -295,6 +296,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** prepínanie textu a ikonky s oneskorením, aby druhé ťuknutie netrafilo iné tlačidlo (`#tdb`, `set`, `upd`)
 
 ![Dnes a Hore v jednom tlačidle, štyri stavy](obrazky/tlacidlo-dnes-hore-spolu.jpg)
+
+<a id="pozadie-sunset-podla-hodiny"></a>
+### Sunset podľa hodiny
+
+- **Vetva:** [`archiv/pozadie-sunset-podla-hodiny`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/pozadie-sunset-podla-hodiny), krok `7d130da` (verzia 0.8.274)
+- **Dátum:** 30. 12. 2026
+- **Čo to je:** Pozadie Sunset sa menilo podľa hodiny: večer hviezdy a mesiac, cez deň modrá obloha, západ len okolo šiestej večer.
+- **Prečo skončila:** Večer vyzeralo inak než v ukážke a pôsobilo ako chyba. Teraz je to stály západ slnka.
+- **Dá sa z nej vytiahnuť:** nočná a denná obloha ako samostatné pozadia
+
+![Sunset o 20:20, na poludnie a o 17:50](obrazky/pozadie-sunset-podla-hodiny.jpg)
 
 <a id="porovnanie-znacky-pri-dnoch"></a>
 ### Značky rozdielov pri dňoch
