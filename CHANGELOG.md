@@ -2,6 +2,20 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.272 – 30. 12. 2026
+[kód 8a2e512](https://github.com/kalendar-sluzieb/rozpis/tree/8a2e512)
+
+- Šípky na predošlú a ďalšiu službu sú nad sebou v jednej úzkej kapsule.
+- Všetky vysúvacie okná sa hneď otvoria tak vysoko, aby ukázali čo najviac, a potiahnutím dole sa rovno zatvoria.
+- Tabuľka dispozícií je nižšia, bežný mesiac sa zmestí na displej celý.
+- Dispozície: políčko Voľno je svetlejšie a má jemný lem, nevyplnené políčko je bez lemu.
+- Dispozície v Sklenenom vzhľade sú čistejšie: bez tmavého pozadia pod menami, s oblejšími políčkami a jemne vyplneným dneškom.
+- Nastavenia → Aplikácia: položka sa volá Pulzujúci info panel a po vypnutí panel jemne svieti, len nepulzuje.
+- Opravené: pri presúvaní šípok sa okolo nich neukáže hranatý rám.
+- **Preč:** medzistupeň výšky okien (zväčšenie potiahnutím hore alebo ťuknutím na rúčku).
+- **Preč:** guma v tabuľke dispozícií, nahradila ju metlička.
+- **Preč:** farebný obrys plávajúcich tlačidiel pri presúvaní, nahradila ho jemná žiara.
+
 ## 0.8.271 – 30. 12. 2026
 [kód 7d9a78e](https://github.com/kalendar-sluzieb/rozpis/tree/7d9a78e)
 
