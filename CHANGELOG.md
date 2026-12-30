@@ -2,6 +2,16 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.270 – 30. 12. 2026
+[kód 730eab9](https://github.com/kalendar-sluzieb/rozpis/tree/730eab9)
+
+Všetko sa týka Skleneného vzhľadu, Pôvodný ostáva bez zmeny.
+
+- Pozadie sa ladí do farby najbližšej služby a na okrajoch jemne tmavne.
+- Karty, dlaždice a okná majú na hornej hrane jemný odlesk skla.
+- Pri zmene mesiaca starý mesiac plynule odíde nabok a nový príde hneď vedľa neho.
+- Opravené: pri zmene mesiaca rozpis na chvíľu zmizol a blikol.
+
 ## 0.8.269 – 30. 12. 2026
 [kód cd36c38](https://github.com/kalendar-sluzieb/rozpis/tree/cd36c38)
 
