@@ -14,6 +14,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Čistý vzhľad 24](#vzhlad-24-cisty)
 - [Pozadia Farebný sprej a Tehlová stena](#pozadie-sprej-a-tehly)
 - [Efekty skla v Sklenenom](#efekty-sklo)
+- [Pozadia Strižňa, Zvuková vlna a Svetlá štúdia](#pozadia-strizna-zvuk-svetla)
 
 **Hlavička**  
 - [Plochý kruh](#hlavicka-kruh)
@@ -135,6 +136,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nich vytiahnuť:** odlesk a svetlo pod prstom (`x-tg`), čísla (`numRoll`), okná (`.ppn`, `.app` s `transform`), posun pozadia (`BGV`, v shaderi `V`)
 
 ![Odlesk po otvorení, svetlo pod prstom, prerolovanie čísel](obrazky/efekty-sklo.jpg)
+
+<a id="pozadia-strizna-zvuk-svetla"></a>
+### Pozadia Strižňa, Zvuková vlna a Svetlá štúdia
+
+- **Vetva:** [`archiv/pozadia-strizna-zvuk-svetla`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/pozadia-strizna-zvuk-svetla), krok `fb34462`
+- **Dátum:** 30. 12. 2026
+- **Čo to je:** Tri pohyblivé pozadia na výber v Nastaveniach: rozmazaná časová os zo strižne s hlavou prehrávača, tri svietiace zväzky zvukových vĺn a rozostrené farebné svetlá.
+- **Prečo skončila:** Vo výbere ostali len Dark, Ambient, Aurora, Underwater a Sunset.
+- **Dá sa z nej vytiahnuť:** každé pozadie zvlášť, je to jeden riadok v zozname `BGW`
+
+![Pozadia Strižňa, Zvuková vlna a Svetlá štúdia](obrazky/pozadia-strizna-zvuk-svetla.jpg)
 
 ## Hlavička
 
