@@ -30,6 +30,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Ikonky: káva, slnko, oblak, mesiac](#ikonky-kava-slnko)
 - [Ikonky: prázdne slnko, plné slnko, mesiac](#ikonky-slnko-mesiac)
 - [Dnes a Hore v jednom tlačidle](#tlacidlo-dnes-hore-spolu)
+- [Prepínač porovnávania a počet rozdielov](#porovnanie-prepinac-a-pocet)
 - [Text pri prihlásení](#text-prihlasenia)
 - [Nové ikony appky](#ikona-appky)
 
@@ -293,6 +294,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** prepínanie textu a ikonky s oneskorením, aby druhé ťuknutie netrafilo iné tlačidlo (`#tdb`, `set`, `upd`)
 
 ![Dnes a Hore v jednom tlačidle, štyri stavy](obrazky/tlacidlo-dnes-hore-spolu.jpg)
+
+<a id="porovnanie-prepinac-a-pocet"></a>
+### Prepínač porovnávania a počet rozdielov
+
+- **Vetva:** [`archiv/porovnanie-prepinac-a-pocet`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/porovnanie-prepinac-a-pocet), krok `085f658`
+- **Dátum:** 30. 12. 2026
+- **Čo to je:** V Admin paneli výber Vypnuté / s plánom / s dispozíciami, vždy len jedno. V hlavičke počet dní s rozdielom a vedľa neho lupa so zoznamom.
+- **Prečo skončila:** Obe porovnania sú zapnuté stále a v hlavičke sú namiesto počtu dve lupy.
+- **Dá sa z nej vytiahnuť:** skákanie po dňoch s rozdielom ťuknutím na počet (`cmpJump`), fajka pri zhode, preškrtnutý kruh, keď nie je s čím porovnať
+
+![Prepínač porovnávania a počet rozdielov v hlavičke](obrazky/porovnanie-prepinac-a-pocet.jpg)
 
 <a id="text-prihlasenia"></a>
 ### Text pri prihlásení
