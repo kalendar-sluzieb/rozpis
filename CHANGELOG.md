@@ -3,6 +3,7 @@
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
 ## 0.8.282 – 31. 12. 2026
+[kód 2f7df82](https://github.com/kalendar-sluzieb/rozpis/tree/2f7df82)
 
 - Prechod medzi zoznamom a kalendárom je plynulý, hlavička a plávajúce tlačidlá už neuskočia a kalendár sa na konci nerozsvieti druhýkrát.
 - Po prvom otvorení sa neukáže nesprávny text, že ďalšia služba nie je naplánovaná, kým sa ďalší mesiac načítava.
