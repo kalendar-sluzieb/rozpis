@@ -1328,10 +1328,12 @@ async function resetPin(){const n=ja;if(!n||!getOv(n))return;
 function updPinBtn(){const w=document.getElementById('chp');if(w)w.hidden=!(ja&&(ja in PINS))}
 if(ja&&!isUnl(ja)){ja='';LS('kal_ja','')}
 
-const SET0={hap:1,col:'purple',al:0,dim:1,view:'list',skin:'dark',an:1,dkh:0,bg:0,glo:1,fbd:1,fbu:1,fbn:1};
+const SET0={hap:1,col:'purple',al:0,dim:1,view:'list',skin:'dark',an:1,dkh:0,bg:2,glo:1,fbd:1,fbu:1,fbn:1};
 let SET=(()=>{try{return{...SET0,...JSON.parse(localStorage.getItem('kal_set')||'{}')}}catch(e){return{...SET0}}})();
 // vzhľad Glass skončil: kto ho mal, dostane Moderný
 if(+SET.bg===1)SET.bg=2;
+// predvolený je Moderný, Klasický ostane len tomu, kto si ho vybral (bgc)
+if(!SET.bg&&!SET.bgc)SET.bg=2;
 const setSave=()=>{try{localStorage.setItem('kal_set',JSON.stringify(SET))}catch(e){}};
 function applySkin(){const s='dark',d=document.documentElement;if(s==='w11'||s==='xmas'||s==='sea'||s==='batman'||s==='meadow')d.setAttribute('data-skin',s);else d.removeAttribute('data-skin');let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=({w11:'#f3f3f3',xmas:'#0b1a14',sea:'#06202b',batman:'#0a0a0c',meadow:'#eaf5dc'})[s]||'#0d1017'}
 applySkin();
@@ -1354,7 +1356,7 @@ const SPIN_SVG='<svg class="spn2" width="18" height="18" viewBox="0 0 24 24" fil
 function shGone(s){if(RM||!s.getAnimations){s.remove();return}const P=s.querySelector('.ppn');void getComputedStyle(P).transform;const A=[P,s.querySelector('.pbd')].flatMap(e=>e.getAnimations()).filter(a=>a.effect.getTiming().iterations!==Infinity);Promise.race([Promise.allSettled(A.map(a=>a.finished)),new Promise(r=>setTimeout(r,1500))]).then(()=>s.remove())}
 function shBack(){const L=document.querySelectorAll('.psh.on'),t=L[L.length-1];document.body.style.overflow=t?'hidden':'';if(!t)return;if(t.id==='ssh')renderSet();const c=t.querySelector('.pcl');if(c)c.focus({preventScroll:true})}
 function closeSet(){const s=document.getElementById('ssh');if(!s)return;s.classList.remove('on');shBack();shGone(s)}
-function setOpt(k,v){SET[k]=v;setSave();if(k==='an')applyAn();hap(6);renderSet();if(k==='dim')applyWho();if(k==='bg'||k==='wp')applyBg();if(k==='bg'){hbAp();if(window.renderMc)renderMc()}if(k==='glo')applyGlo();if(/^fb/.test(k)){updTdb();updNav()}if(k==='skin')applySkin();if(k==='tdc')renderToday()}
+function setOpt(k,v){SET[k]=v;if(k==='bg')SET.bgc=1;setSave();if(k==='an')applyAn();hap(6);renderSet();if(k==='dim')applyWho();if(k==='bg'||k==='wp')applyBg();if(k==='bg'){hbAp();if(window.renderMc)renderMc()}if(k==='glo')applyGlo();if(/^fb/.test(k)){updTdb();updNav()}if(k==='skin')applySkin();if(k==='tdc')renderToday()}
 function setAct(a){if(a==='out'){closeSet();setTimeout(()=>setMe(''),RM?0:280);return}({pin:changePin,prs:resetPin,inst:installApp,det:openDetail,dtb:dtOpen,log:openLog,doc:openDocSheet})[a]()}
 (function(){return;const S=()=>document.getElementById('snv');
  const apply=()=>{const e=S();if(e)e.classList.toggle('snvl',SET.snvSide==='l')};apply();
@@ -2346,8 +2348,8 @@ function cmpDiffD(D,O){const old=!Object.values(O.by).some(l=>l.some(c=>c!=='1'&
  D.rows.forEach(a=>{const q=O.by[a.d];if(!q)return;const l=[];a.items.forEach(it=>{const i=it.off||!it.n?-1:O.dnm.indexOf(it.n);if(i<0)return;const c=q[i]||'.';if(c==='1'||c.includes(DPS[it.slot]))return;
   l.push({slot:it.slot,p:it.n,c,s:c==='.'?(old?'Nevyplnené':'Nezadané'):[...c].map(x=>(DPG.find(g=>g[0]===x)||[])[1]).join(' / ')})});if(l.length)out.push({d:a.d,dn:a.dn,l})});return out}
 const CMPS='<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h14M4 10.5h5M4 15.5h3"/><circle cx="15" cy="14.5" r="4"/><path d="M18 17.5l3 3"/></svg>';
-function cmpPaint(){const D=ALL[cur],h=$('hero'),b=document.getElementById('cmpc'),ok=canDetail()&&D&&D.rows&&h.firstChild;h.classList.toggle('adm',!!ok);if(!ok){if(b)b.remove();return}
- if(!b)h.insertAdjacentHTML('beforeend',`<button type="button" class="hq hco" id="cmpc" onclick="hap(8);pdOpen(SET.pdt??1)" aria-label="Porovnať rozpis, plán a dispozície">${CMPS}<span>Porovnať</span></button>`)}
+function cmpPaint(){const D=ALL[cur],h=$('hero'),b=document.getElementById('cmpc'),t=!(D&&D.rows&&h.firstChild)?0:canDetail()?1:ja&&isUnl(ja)?2:0;h.classList.toggle('adm',!!t);if(b&&+b.dataset.t!==t)b.remove();else if(b)return;
+ if(t)h.insertAdjacentHTML('beforeend',`<button type="button" class="hq hco" id="cmpc" data-t="${t}" ${t===1?`onclick="hap(8);pdOpen(SET.pdt??1)" aria-label="Porovnať rozpis, plán a dispozície">${CMPS}<span>Porovnať</span>`:`onclick="hap(8);dtOpen()" aria-label="Zobraziť dispozície"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SIC.grid}</svg><span>Dispozície</span>`}</button>`)}
 // jedno okno pre všetky rozdiely, má vlastný mesiac PD.k; PD.t: 0 plán ↔ dispozície, 1 plán ↔ rozpis, 2 rozpis ↔ dispozície, vždy rovnako bez ohľadu na čítaný dokument
 const PD={t:0,k:'',K:[],e:''};
 const pdDoc=(id,k)=>id===DOC_ID?ALL[k]:CMP[id+'|'+k];
