@@ -1049,7 +1049,7 @@ html.wb #jbg::after{content:"";position:absolute;inset:0;background:var(--vg)}
 html.wb .jbh::after{background:var(--vg) var(--hbx,0) 0/100vw 100vh no-repeat,rgba(13,16,23,.68)}
 /* zmena mesiaca: starý odíde nabok a nový príde vedľa neho, nič nemizne (jsl) */
 html .days.slr,html .days.sll{animation:none}.jsg{position:fixed!important;inset:0;margin:0!important;display:block!important;pointer-events:none;z-index:auto}.jsg>*{position:absolute!important;margin:0!important;animation:none!important}
-#days.jso{overflow-x:clip}html.rb{overflow-x:clip}
+#days.jso{overflow-x:clip}.hbg,.hba>.hcard{will-change:opacity}.hbf>*,.mtb>img{will-change:transform}html.rb{overflow-x:clip}
 /* dni ďaleko od displeja sa pri zmene mesiaca rozložia až po animácii (cqRun) */
 #days>.cq{content-visibility:auto;contain-intrinsic-height:auto var(--dh,430px)}
 /* skok na službu bliká ako stred zbalenej hlavičky (ctrGlow), len rýchlejšie */
@@ -1531,7 +1531,7 @@ function openSettings(){if(document.getElementById('ssh'))return;
  // tog() prehrá celý pohyb, tog(1) ho zastaví na začiatku a vráti ovládanie pre prst: at(0–1), go(dokončiť)
  const inv=p=>{let a=0,z=1;for(let i=0;i<16;i++){const m=(a+z)/2;(3*(1-m)*(1-m)*m*.72+3*(1-m)*m*m+m*m*m<p)?a=m:z=m}return 3*(1-a)*(1-a)*a*.32+a*a*a};
  const tog=dr=>{if(hb._e)hb._e();const y0=scrollY;if(!dr)hap(6);SET.hc=SET.hc?0:1;setSave();if(RM||!hb.animate){ap();upd();return}
-  const M0=pick(),r0=R(hb),b0=R(b),cs=getComputedStyle(hb),dy=document.getElementById('days'),K=[...dy.querySelectorAll('.day,.mc-g')].find(e=>R(e).bottom>r0.bottom),k0=K?R(K).top:0;
+  const DE=document.documentElement,M0=pick(),r0=R(hb),b0=R(b),cs=getComputedStyle(hb),dy=document.getElementById('days'),K=[...dy.querySelectorAll('.day,.mc-g')].find(e=>R(e).bottom>r0.bottom),k0=K?R(K).top:0;
   const P=document.createElement('i');P.className='hbp';P.style.cssText=`height:${r0.height}px;background:${cs.background.replace(/"/g,"'")};border-bottom:${cs.borderBottom};border-radius:${cs.borderRadius};box-shadow:${cs.boxShadow};-webkit-backdrop-filter:${cs.backdropFilter};backdrop-filter:${cs.backdropFilter}`;
   Object.values(M0).forEach(([e])=>e.dataset.f=1);const G=hb.cloneNode(true);Object.values(M0).forEach(([e])=>delete e.dataset.f);G.querySelectorAll('.jbh,#hbt,.mlist').forEach(e=>e.remove());
   ap();hb.classList.add('nt','hba');const J=hb.querySelector('.jbh'),H=hb.querySelector('.hcard'),r1=R(hb),M1=pick(),dl=r0.height-r1.height,A=[],run=(e,f,o)=>A.push(e.animate(f,{duration:T,easing:E,fill:'both',...o})),L=document.createElement('div');
@@ -1543,10 +1543,11 @@ function openSettings(){if(document.getElementById('ssh'))return;
   run(b,{translate:[`0 ${b0.top-R(b).top}px`,'0 0']});run(b.firstChild,{transform:SET.hc?['none','scaleY(-1)']:['scaleY(-1)','none']});
   run(G,{opacity:[1,0]},{duration:170,easing:'ease-out'});if(dl>0)run(G,{clipPath:['inset(0 0 0 0)',`inset(0 0 ${dl}px 0)`]});
   run(H,{opacity:[0,1]},{duration:270,delay:110,easing:'ease-out'});if(dl<0)run(H,{clipPath:[`inset(-60px -40px ${R(H).bottom-r1.top-r0.height}px)`,`inset(-60px -40px ${R(H).bottom-r1.bottom}px)`]});
-  if(K)run(dy,{transform:[`translateY(${k0-R(K).top}px)`,'none']});if(window.mtRun)mtRun();
-  const end=hb._e=()=>{if(hb._e!==end)return;hb._e=null;clearTimeout(tm);G.remove();L.remove();P.remove();Object.values(M1).forEach(([e])=>e.style.visibility='');hb.classList.remove('hba');A.forEach(a=>a.cancel());void hb.offsetHeight;hb.classList.remove('nt');upd()},tm=dr?0:setTimeout(end,T+300);if(!dr){Promise.all(A.map(a=>a.finished)).then(end,()=>{});return}
+  // karty pod hlavičkou stoja, rozdiel výšky vyrovná posun stránky. Len celkom hore, kde to nejde, sa zoznam hýbe s ňou
+  DE.style.overflowAnchor='none';if(K&&y0>Math.abs(dl)+20)scrollBy({top:R(K).top-k0,behavior:'instant'});const mk=K?k0-R(K).top:0;if(Math.abs(mk)>1){dy.style.willChange='transform';run(dy,{transform:[`translateY(${mk}px)`,'none']})}if(window.mtRun)mtRun();
+  const end=hb._e=()=>{if(hb._e!==end)return;hb._e=null;clearTimeout(tm);G.remove();L.remove();P.remove();dy.style.willChange='';requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!hb._e)DE.style.overflowAnchor=''}));Object.values(M1).forEach(([e])=>e.style.visibility='');hb.classList.remove('hba');A.forEach(a=>a.cancel());void hb.offsetHeight;hb.classList.remove('nt');upd()},tm=dr?0:setTimeout(end,T+300);if(!dr){Promise.all(A.map(a=>a.finished)).then(end,()=>{});return}
   // obsah sa prelína podľa prsta, nie podľa času
-  let P0=0;const at=p=>{P0=p;const t=Math.min(T-1,inv(p)*T);A.forEach(a=>{const d=a.effect.getTiming().duration;a.currentTime=d===170?Math.min(1,p*2)*170:d===270?110+269*Math.max(0,(p-.3)/.7):t});if(window.mtRun)mtRun()};A.forEach(a=>a.pause());at(0);
+  let P0=0;const at=p=>{P0=p;const t=Math.min(T-1,inv(p)*T);A.forEach(a=>{const d=a.effect.getTiming().duration;a.currentTime=d===170?Math.min(1,Math.max(0,(p-.12)/.5))*170:d===270?110+269*Math.min(1,Math.max(0,(p-.2)/.55)):t});if(window.mtRun&&Math.abs(mk)>1)mtRun()};A.forEach(a=>a.pause());at(0);
   return{h:Math.max(60,Math.abs(dl)),at,go:ok=>{const f=P0,z=ok?1:0,D=Math.max(140,340*Math.abs(z-f)),s=performance.now(),st=()=>{if(hb._e!==end)return;const x=Math.min(1,(performance.now()-s)/D);at(f+(z-f)*(1-Math.pow(1-x,3)));if(x<1){requestAnimationFrame(st);return}if(ok)hap(6);else{SET.hc=SET.hc?0:1;setSave();ap()}end();if(!ok)scrollTo({top:y0,behavior:'instant'})};st()}}};
  b.onclick=()=>tog();
  // potiahnutie kdekoľvek na hlavičke: hore zasunie, dole vysunie. Poslucháč pohybu musí byť na hlavičke stále, pridaný až po dotyku by telefón nemusel nechať zastaviť posúvanie stránky
