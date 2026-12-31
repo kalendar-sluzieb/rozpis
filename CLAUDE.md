@@ -37,7 +37,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 | `vault.json` | Šifrovaná konfigurácia. |
 | `sw.js` | Service worker, network-first. |
 | `manifest.webmanifest`, `icons/` | PWA. |
-| `CHANGELOG.md` | Prehľad zmien po verziách. V appke sa nezobrazuje. |
+| `CHANGELOG.md` | Prehľad zmien po verziách. Číta ho aj appka (Nastavenia → Zoznam zmien), drž preto formát `## verzia – dátum` a odrážky `- `. |
 | `desk.json` | Verejný výťah 24ky, generuje bot. |
 | `sheets.json`, `plan-sheets.json` | Zoznamy hárkov (názov + gid), generuje bot. |
 | `tools/*.mjs` | Skripty pre GitHub Actions. |
@@ -85,7 +85,8 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Porovnávanie** (len admini): v rozbalenej hlavičke `#cmpc` (`cmpPaint`) sú tri lupy vo farbe `--acc` bez počtu rozdielov: Rozpis vs Plán, Rozpis vs Dispo, Plán vs Dispo. Nič sa neporovnáva na pozadí, pri dňoch nie sú značky a v Nastaveniach o tom nič nie je (chce to vlastník). Údaje aj PIN si pýta až okno po ťuknutí.
 - **Okno rozdielov:** jedno `#pds` (`pd*` funkcie), `PD.t`: 0 plán ↔ dispozície, 1 plán ↔ rozpis, 2 rozpis ↔ dispozície, rovnako bez ohľadu na čítaný dokument (`pdDoc`). Pri dispozíciách (`cmpDiffD`) je rozdiel služba v deň, keď človek chcel voľno, nič nezadal alebo zadal inú službu (`DPS`). Kto v hárku dispozícií nie je, ten sa preskočí. Okno má vlastný mesiac `PD.k`, šípky aj potiahnutie, rozpis v pozadí sa nemení. Ťuknutie na deň (`cmpGo`) naň skočí aj v inom mesiaci.
 - **Logá:** `BR_TV` (hore v Nastaveniach aj dole nad verziou, zdieľaný obrázok), v riadku s mesiacom `#brm` je len špirála a `BR_24` (len 24 s červeným pásikom, bez špirály, tlačidlo `.dkb` na oddeľovači `.dsk`, cez `--br24`), vektory v kóde. V ikone appky je len špirála.
-- **Nastavenia, poradie:** Účet → Rozpis (dispozície) → Admin panel → Vzhľad → Aplikácia (moje služby, vibrácie, animácie, pulzujúci info panel `SET.glo`, vypnutý len jemne svieti, plocha) → Plávajúce tlačidlá → Export → Zdroje údajov → logo TV JOJ → verzia.
+- **Nastavenia, poradie:** Účet → Rozpis (dispozície) → Admin panel → Vzhľad → Aplikácia (moje služby, vibrácie, animácie, pulzujúci info panel `SET.glo`, vypnutý len jemne svieti, plocha) → Plávajúce tlačidlá → Export → Zdroje údajov → O appke (Zoznam zmien) → logo TV JOJ → verzia.
+- **Zoznam zmien:** `openLog`, `logFill`, `logParse`. Vždy živo z `CHANGELOG.md`, ukazuje len číslo verzie a texty zmien, bez úvodu, dátumov a odkazov na kód.
 - **Nastavenia, vzhľad:** každá položka je rovnaká dlaždica `.stg-i` (ikonka vľavo, text, vpravo prepínač, šípka alebo nič). Tlačidlá skladá `sRow(ikonka,text,akcia,{r,s,c,a})`, ikonky sú v `SIC`. Šípka znamená, že sa otvorí ďalšie okno.
 - **Okná nad sebou:** `setAct` otvorí kartu nad Nastaveniami a tie ostanú otvorené. Každé zatvorenie okna volá `shBack()` (posúvanie stránky, obnova Nastavení, fokus). Vysunutie zospodu zaisťuje `MutationObserver` pri `shDrag`: pred triedou `on` si vynúti východiskový štýl, bez toho sa animácia občas preskočí.
 - **Zdroje údajov:** každý riadok má vlastné obnovenie (`srcRef`), prvý riadok „Obnoviť všetko“ obnoví všetky (`srcAll`). Riadky: odhlásený 1, prihlásený 2, admin 3.
@@ -93,7 +94,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 - **Plávajúce tlačidlá:** dve rovnaké kapsuly: `#fab` (hore `#upb` Hore, dole `#tdb` Dnes, ikonka s malým popisom) a `#snv` (šípky nad sebou, Predošlá a Ďalšia služba). Dnes je vidno vždy (vlastník na tom trvá), šípka ukazuje smer, terčík (`here`) len keď si naozaj na dnešku (`dirT`: vidno aspoň 60 % karty, v kalendári je vybraný). Hore sa vysunie až po posunutí (`off`). Vypínajú sa v Nastaveniach (`SET.fbd`, `fbu`, `fbn`), podržaním sa presúvajú a po pustení sa prichytia k bližšiemu ľavému alebo pravému okraju, výška je voľná (`SET.pos` = strana 0/1, podiel výšky), navzájom sa neprekryjú (`clear`).
 - **24ka:** stavy `DKS` 0 nič, 1 načítava, 2 hotovo, 3 chyba (opakuje sa po 4/8/12/16 s).
 
-Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, changelog v appke, nový vzhľad s prechodmi, monochromatické UI, vzhľad celej appky v štýle JOJ a JOJ 24 (televízny s kosodĺžnikmi aj čistý v hlbokej modrej), karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky, tehlová stena v pozadí, v Glass svetlo pod prstom, odlesk cez dnešok po otvorení, pružné okná so zmenšením appky, posun pozadia pri posúvaní, prerolovanie čísel, pozadia Strižňa, Zvuková vlna a Svetlá štúdia, Dnes a Hore v jednom meniacom sa tlačidle.
+Odmietnuté, nerobiť bez vyzvania: plávajúci „ostrov" so zbalenou hlavičkou, One UI štýl, šedé off-bunky, zvýraznenie sviatkov, nový vzhľad s prechodmi, monochromatické UI, vzhľad celej appky v štýle JOJ a JOJ 24 (televízny s kosodĺžnikmi aj čistý v hlbokej modrej), karty bez rámikov, ikonky vychádzajúceho slnka, kávy a oblaku, prenesenie dlaždíc z Nastavení na zvyšok appky, guľa alebo kruh v strede zbalenej hlavičky, 3D vzhľad appky, tehlová stena v pozadí, v Glass svetlo pod prstom, odlesk cez dnešok po otvorení, pružné okná so zmenšením appky, posun pozadia pri posúvaní, prerolovanie čísel, pozadia Strižňa, Zvuková vlna a Svetlá štúdia, Dnes a Hore v jednom meniacom sa tlačidle.
 
 ## 8. Štýl
 

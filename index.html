@@ -407,10 +407,8 @@ h1{white-space:nowrap}@media(max-width:350px){h1{font-size:20px}.nb{width:40px}}
 .hb .nx.c .pav{background:none!important;border:0!important;box-shadow:none!important;color:var(--acc);width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center}
 .hb .nx.c .pav svg{width:26px;height:26px;display:block}
 .mc-i:has(>p:empty){display:none}
-.clg{display:grid;gap:8px;padding-bottom:6px}
-.cle{background:var(--uc-bg);border:var(--uc-bd);border-radius:14px;padding:10px 14px}
-.cle h4{margin:0 0 3px;font:700 13px inherit;letter-spacing:.02em;color:var(--acc)}
-.cle p{margin:0;font-size:14px;line-height:1.4;color:var(--fg)}
+.clg{display:grid;gap:8px;padding-bottom:6px}.cle{background:var(--uc-bg);border:var(--uc-bd);border-radius:14px;padding:11px 14px 12px}.cle h4{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.cle :is(ul,p){margin:0;padding:0;list-style:none;font-size:14px;line-height:1.42;color:var(--fg)}.cle p{color:var(--mut);margin-bottom:6px}.cle li{position:relative;padding-left:14px;overflow-wrap:anywhere}.cle li+li{margin-top:6px}.cle li:before{content:"";position:absolute;left:1px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--mut)}.clg .cl0{margin:0;padding:26px 0 30px;text-align:center;color:var(--mut);font-size:14px}
 .dsk .dk{white-space:nowrap}.dsk .dk.dk3{flex-basis:100%;font-size:10.5px;letter-spacing:-.1px}
 html body #snv{left:max(16px,env(safe-area-inset-left,0px));right:auto;top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:none;align-items:flex-start}
 html body .hb.hcol #nxs .nx.c .ctr .cm{font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--fg);opacity:1}
@@ -1095,7 +1093,7 @@ html.jb .dtt td:not(.dts){border-radius:5px}html.jb .dtt td:not(.c):not(.k):not(
 html.jb .dtt tr.we td:not(.c):not(.k):not(.n):not(.dts){background:color-mix(in srgb,var(--acc) 30%,transparent)}html.jb .dtt tr.we td.n{background:color-mix(in srgb,var(--acc) 6%,transparent)}html.jb .dtt tr.we .dtd{background:none}
 html.jb .dtt tr.td .dtd{box-shadow:none;background:color-mix(in srgb,var(--acc) 34%,transparent);color:#fff;font-weight:700}
 html.jb .dtx{border-color:transparent;border-radius:50%;box-shadow:var(--glr)}html.jb .dtx[aria-disabled=true]{box-shadow:none}
-html.jb .dtl i{border-radius:6px}html.jb #ssh .ppn{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s}html.jb #ssh:has(~:is(#dtb,#dsh,#pds).on) .ppn{opacity:0}
+html.jb .dtl i{border-radius:6px}html.jb #ssh .ppn{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s}html.jb #ssh:has(~:is(#dtb,#dsh,#pds,#clg).on) .ppn{opacity:0}
 /* plávajúce tlačidlá: Predošlá a Ďalšia sú jedna kapsula so šípkami */
 #tdb .dn,#tdb.here .ar{display:none}#tdb.here .dn{display:inline}
 /* Hore a Dnes: kapsula ako šípky, Hore sa vysunie, až keď je kam ísť */
@@ -1125,7 +1123,7 @@ html.nog .hb.hcol #nxs .nx.c:not(.pk)>.ctr{animation:none}
 </div>
 <script>
 const ALL={};
-const VERSION='0.8.276';setTimeout(()=>{document.getElementById('ver').textContent='verzia '+VERSION});const SC={'RN/TS':'b','SP1':'g','SP2':'g','SP3':'g','SP/RN':'p','TS/SP/RN':'p','24R #1':'rd','24R #2':'rd','24S':'rd','24P':'rd'};const slN=t=>String(t).replace(/ #\d$/,'');const DAYFULL={pi:'piatok',so:'sobota',ne:'nedeľa',po:'pondelok',ut:'utorok',st:'streda','št':'štvrtok'};let cur=null,who=null;const CC={b:'var(--b)',g:'var(--g)',y:'var(--y)',p:'var(--p)',w:'var(--w)',o:'var(--o)',r:'var(--r)'};
+const VERSION='0.8.277';setTimeout(()=>{document.getElementById('ver').textContent='verzia '+VERSION});const SC={'RN/TS':'b','SP1':'g','SP2':'g','SP3':'g','SP/RN':'p','TS/SP/RN':'p','24R #1':'rd','24R #2':'rd','24S':'rd','24P':'rd'};const slN=t=>String(t).replace(/ #\d$/,'');const DAYFULL={pi:'piatok',so:'sobota',ne:'nedeľa',po:'pondelok',ut:'utorok',st:'streda','št':'štvrtok'};let cur=null,who=null;const CC={b:'var(--b)',g:'var(--g)',y:'var(--y)',p:'var(--p)',w:'var(--w)',o:'var(--o)',r:'var(--r)'};
 const $=id=>document.getElementById(id);
 const LOADER='<div class="ldr" role="status" aria-label="Načítava sa"><div class="lb"><i></i><i></i><i></i><i></i><i></i></div></div>';
 const CAL_SVG='<svg class="ci" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4.5"/><path d="M3 10.5h18M8 3v4M16 3v4"/></svg>';
@@ -1416,7 +1414,7 @@ function setReset(){if(!window.RSC){window.RSC=1;renderSet();setTimeout(()=>{if(
  applyBg();try{applySkin()}catch(e){}try{applyWho()}catch(e){}renderSet();setTimeout(()=>{try{location.reload()}catch(e){}},350)}
 function setRefresh(){refresh(true);setTimeout(renderSet,1500)}
 // jednotná dlaždica nastavení: ikonka, text, prípadne ovládanie vpravo
-const SIC={up:'<path d="M12 19V5M6 11l6-6 6 6"/>',glo:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',today:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/><circle cx="12" cy="15.5" r="1.6"/>',ud:'<path d="M7 10l5-5 5 5M7 14l5 5 5-5"/>',dark:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z" fill="currentColor" fill-opacity=".28"/><path d="M17.5 3v4M15.5 5h4"/>',glass:'<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="currentColor" fill-opacity=".14"/><path d="M7.5 11.5l4-4M8.5 16l7.5-7.5M13 16.5l3.5-3.5"/>',pin:'<rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',undo:'<path d="M4 5v5h5"/><path d="M4.7 14.5a8 8 0 1 0 .8-7L4 10"/>',out:'<path d="M14 4H7a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 0 7 20h7M10.5 12H21M17.5 8.5L21 12l-3.5 3.5"/>',grid:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9.5h18M3 14.7h18M9 4v16M15 4v16"/>',bars:'<path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',vib:'<rect x="8" y="4" width="8" height="16" rx="2.5"/><path d="M4.5 9v6M1.8 10.5v3M19.5 9v6M22.2 10.5v3"/>',an:'<path d="M10.5 4l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L3.5 11l5.1-1.9zM18.5 15.5v5M16 18h5"/>',inst:'<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',col:'<path d="M12 3.5s6.5 6.4 6.5 11a6.5 6.5 0 0 1-13 0c0-4.6 6.5-11 6.5-11z"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4"/>',get doc(){return DOC_IC},get plan(){return PLAN_IC},get calp(){return CAL_PLUS},get share(){return SHARE_SVG},get img(){return IMG_SVG},get ref(){return REF_SVG}};
+const SIC={log:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="3"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',glo:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',today:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/><circle cx="12" cy="15.5" r="1.6"/>',ud:'<path d="M7 10l5-5 5 5M7 14l5 5 5-5"/>',dark:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z" fill="currentColor" fill-opacity=".28"/><path d="M17.5 3v4M15.5 5h4"/>',glass:'<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="currentColor" fill-opacity=".14"/><path d="M7.5 11.5l4-4M8.5 16l7.5-7.5M13 16.5l3.5-3.5"/>',pin:'<rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',undo:'<path d="M4 5v5h5"/><path d="M4.7 14.5a8 8 0 1 0 .8-7L4 10"/>',out:'<path d="M14 4H7a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 0 7 20h7M10.5 12H21M17.5 8.5L21 12l-3.5 3.5"/>',grid:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9.5h18M3 14.7h18M9 4v16M15 4v16"/>',bars:'<path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',vib:'<rect x="8" y="4" width="8" height="16" rx="2.5"/><path d="M4.5 9v6M1.8 10.5v3M19.5 9v6M22.2 10.5v3"/>',an:'<path d="M10.5 4l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L3.5 11l5.1-1.9zM18.5 15.5v5M16 18h5"/>',inst:'<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',col:'<path d="M12 3.5s6.5 6.4 6.5 11a6.5 6.5 0 0 1-13 0c0-4.6 6.5-11 6.5-11z"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4"/>',get doc(){return DOC_IC},get plan(){return PLAN_IC},get calp(){return CAL_PLUS},get share(){return SHARE_SVG},get img(){return IMG_SVG},get ref(){return REF_SVG}};
 const sIco=k=>{const x=SIC[k];return `<span class="stg-ic">${x.startsWith('<svg')?x:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x}</svg>`}</span>`};
 const sRow=(ic,t,fn,o={})=>`<button type="button" class="stg-i${o.c?' '+o.c:''}" ${o.a||''} onclick="${fn}">${sIco(ic)}<span class="stg-x">${t}${o.s?`<small>${o.s}</small>`:''}</span>${o.r||''}</button>`;
 function renderSet(){const s=document.getElementById('ssh');if(!s)return;const b=s.querySelector('.stg-b');if(!b)return;
@@ -1437,159 +1435,13 @@ function renderSet(){const s=document.getElementById('ssh');if(!s)return;const b
   sRow('bell','Upozornenie pred službou',"setOpt('al',SET.al?0:60)",{r:tg(!!SET.al),a:`role="switch" aria-checked="${!!SET.al}"`})+
   (SET.al?`<div class="stg-i st alr">${[[30,'30 min'],[60,'1 hod'],[120,'2 hod'],[180,'3 hod']].map(x=>`<button type="button" class="stg-pl${SET.al===x[0]?' on':''}" onclick="setOpt('al',${x[0]})">${x[1]}</button>`).join('')}</div>`:'')+
   sRow('calp','Exportovať do kalendára','addCal(this)')+sRow('share','Zdieľať ako text','shareMonth(this)')+sRow('img','Zdieľať ako obrázok','shareImg(this)'))}}
- h+=G('Zdroje údajov',sRow('ref','Obnoviť všetko','srcAll()',{c:'src-all'+((_sb.all||0)>Date.now()?' spn':''),a:'aria-label="Obnoviť všetky zdroje"'})+srcRows().map(r=>`<div class="stg-i st src-r"><span class="stg-ic"><i class="src-d" style="background:${r[1]?'var(--g)':'var(--mut)'}"></i></span><span class="stg-x">${r[0]}<small style="color:${r[4]?'var(--g)':'var(--mut)'}">${r[4]?'Aktualizované '+fmtSrcT(r[4]):(r[3]==='plan'&&window._cmpErr&&r[3]!=='desk'?'Chyba: '+String(window._cmpErr).slice(0,70):'zatiaľ nenačítané')}</small></span>${r[2]?'<em class="src-e">aktívny</em>':''}<button type="button" class="src-b${r[5]?' spn':''}" onclick="srcRef('${r[3]}')" aria-label="Obnoviť ${r[0]}">${REF_SVG}</button></div>`).join(''))+`<div class="stg-bt">${BR_TV}</div><div class="stg-ver">Verzia ${VERSION}</div>`;
+ h+=G('Zdroje údajov',sRow('ref','Obnoviť všetko','srcAll()',{c:'src-all'+((_sb.all||0)>Date.now()?' spn':''),a:'aria-label="Obnoviť všetky zdroje"'})+srcRows().map(r=>`<div class="stg-i st src-r"><span class="stg-ic"><i class="src-d" style="background:${r[1]?'var(--g)':'var(--mut)'}"></i></span><span class="stg-x">${r[0]}<small style="color:${r[4]?'var(--g)':'var(--mut)'}">${r[4]?'Aktualizované '+fmtSrcT(r[4]):(r[3]==='plan'&&window._cmpErr&&r[3]!=='desk'?'Chyba: '+String(window._cmpErr).slice(0,70):'zatiaľ nenačítané')}</small></span>${r[2]?'<em class="src-e">aktívny</em>':''}<button type="button" class="src-b${r[5]?' spn':''}" onclick="srcRef('${r[3]}')" aria-label="Obnoviť ${r[0]}">${REF_SVG}</button></div>`).join(''))+G('O appke',sRow('log','Zoznam zmien',"setAct('log')",{r:chv}))+`<div class="stg-bt">${BR_TV}</div><div class="stg-ver">Verzia ${VERSION}</div>`;
  b.innerHTML=h}
 function openSettings(){if(document.getElementById('ssh'))return;
  const s=document.createElement('div');s.id='ssh';s.className='psh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Nastavenia');
  s.innerHTML=`<div class="pbd" onclick="closeSet()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3>Nastavenia</h3></div><span class="stg-br">${BR_TV}</span><button class="pcl" aria-label="Zavrieť" onclick="closeSet()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="stg-b"></div></div>`;
  document.body.appendChild(s);document.body.style.overflow='hidden';renderSet();requestAnimationFrame(()=>s.classList.add('on'));setTimeout(wpThumbs,RM?0:420);
  s.addEventListener('keydown',e=>{if(e.key==='Escape'&&[...document.querySelectorAll('.psh.on')].pop()===s)closeSet()})}
-const CHANGELOG=[
-['0.8.243','Tlačidlá Predošlá a Ďalšia sú predvolene vľavo dole, symetricky s Dnes a Hore.'],
-['0.8.242','Zbalená hlavička: názov mesiaca je výrazrnejší (väčší, tučný, biely).'],
-['0.8.241','Potiahnutie prstom doprava a doľava prepína mesiace (nie zobrazenie).'],
-['0.8.240','Obsadenie dňa z JOJ 24: väčšia medzera medzi službami a sekciou funkcií 24ky.'],
-['0.8.239','Obsadenie dňa z JOJ 24: červená pri Analýzy 24 / Politika 24 je jemnejšia.'],
-['0.8.238','Obsadenie dňa z JOJ 24: za Analýzy 24 a Politika 24 je „moderuje“ a celá sekcia je kompaktnejšia.'],
-['0.8.237','Obsadenie dňa z JOJ 24: nová funkcia Analýzy 24 (červeným), pri Lukášovi Dzivom sa volá Politika 24.'],
-['0.8.236','Obsadenie dňa: Booker 24 sa volá len Booker.'],
-['0.8.235','Klasické zobrazenie: animácia naskakovania dní a služieb je vrátená na pôvodnú z verzie 0.8.233.'],
-['0.8.234','Klasické zobrazenie: plýnulejšie naskakovanie dní a služieb – bez odrazu, jeden jemný nájazd zdola, služby nasledujú až po karte dňa.'],
-['0.8.233','Kontakt: e-mail sa po ťuknutí otvorí v e-mailovej aplikácii (nová správa) namiesto kopírovania.'],
-['0.8.232','Kontakt: pod menom je e-mail z hárka Strihači, po ťuknutí sa skopíruje.'],
-['0.8.231','Kontakt: odstránený pomocný text pod možnosťami.'],
-['0.8.230','Kontakt: všetky riadky ponuky majú rovnakú výšku a každá možnosť má ikonu.'],
-['0.8.229','Kontakt: WhatsApp je opäť obyčajný odkaz cez wa.me (otvára sa vo WhatsAppe). Volanie a SMS prehliadač v artifacte blokuje, pomôcka je skopírovať číslo.'],
-['0.8.228','Kontakt: volanie, SMS aj WhatsApp sa snažia otvoriť priamo (WhatsApp rovno v aplikácii); ak to prehliadač zablokuje, zobrazí sa pomocka s číslom.'],
-['0.8.227','Kontakty: telefónne čísla sa čítajú z hárka Strihači v dokumente JOJ rozpis strihači, nie sú zapísané v aplikácii.'],
-['0.8.226','Klasické zobrazenie: po ťuknutí na službu iného strihača sa ponúkne kontakt – zavolať, SMS, WhatsApp alebo skopírovať číslo.'],
-['0.8.225','Nastavenia: v sekcii Účet je zobrazené celé meno aj priezvisko.'],
-['0.8.224','Mini kalendár: obsadenie 24ky (editori, helferi…) je v rozkliknutom dni až dole.'],
-['0.8.223','Obsadenie dňa z JOJ 24: Booker je hneď za Vedúcim vydania, v jednom riadku.'],
-['0.8.222','Obsadenie dňa z JOJ 24: skupina s tromi ľuďmi (napr. Redaktori) sa zmestí do jedného riadku.'],
-['0.8.221','Obsadenie dňa z JOJ 24: aj pri Editoroch je uvedený ranný / večerný.'],
-['0.8.220','Obsadenie dňa z JOJ 24: pri viacerých ľudích je názov funkcie v množnom čísle (Helferi 24…); pri Helferovi a Redaktorovi je uvedený ranný / stredný / večerný.'],
-['0.8.219','Obsadenie dňa z JOJ 24: za názvom každej funkcie je „24“ (Helfer 24, Editor 24…). Číslovanie pozícií je odstránené.'],
-['0.8.218','Obsadenie dňa z JOJ 24: pri skupinách s viac pozíciami je za názvom číslo pozície (Helfer 1, Helfer 2, Editor 1, Redaktor 1…3).'],
-['0.8.217','Obsadenie dňa z JOJ 24: skupiny sú Vedúci vydania, Editor, Helfer, Redaktor a Booker, zobrazujú sa len priezviská.'],
-['0.8.216','Nový zdroj: tabuľka JOJ 24 rozpis služieb. V každom dni (zoznam aj rozkliknutý deň v mini kalendári) je decentne vidieť, kto robí vedúceho vydania, editora, helfera a domáceho redaktora. V nastaveniach je pod zdrojom údajov uvedený aj tento súbor.'],
-['0.8.215','Offline režim: posledné načítané údaje sa ukladajú do telefónu, rozpis sa zobrazí hneď aj bez signálu. Nové upozornenie „Zmeny v tvojom rozpise“ ukáže pridané a zrušené služby od poslednej návštevy.'],
-['0.8.214','Optimalizácia: rýchlejší štart (mesiace sa načítavajú len v okolí vybraného), obrazovka sa neprekresľuje, ak sa údaje nezmenili, animácie sa na pozadí zastavia.'],
-['0.8.213','Plánovacia tabuľka: doplnené 24R #1/#2, 24S a 24P, takže deň má opäť všetkých 10 služieb.'],
-['0.8.212','Admin panel: Zdroj dokumentu načíta údaje iba z plánovacej tabuľky (PLANOVANIE_STRIH_AUTOv51_LIGHT) a vie ju správne prečítať – služby a mená zo stlˇpcov RN/TS, SP1, SP2, SP3, SP/RN a TS/SP/RN. Späť sa dá na pôvodný dokument.'],
-['0.8.211','Admin panel: pri načítaní iného dokumentu sa najprv skontroluje, či má štruktýru rozpisu. Ak nie, pôvodný dokument ostáva a ukáže sa jasná chyba.'],
-['0.8.210','Admin panel: Zdroj dokumentu – možnosť načítať údaje z iného Google dokumentu (odkaz alebo ID) a vrátiť sa na pôvodný. Dokument sa len číta. Vidia to len Pevný a Benkovská.'],
-['0.8.209','Karta Dnes a zajtra bola odstránená (aj prepínač v nastaveniach).'],
-['0.8.208','Karta Dnes a zajtra je súčasťou pripnutej časti hore (pod štatistikami); v zbalenom režime sa skryje.'],
-['0.8.207','Nová karta Dnes a zajtra nad zoznamom: ukazuje tvoje služby dnes a zajtra (časy, farebné štítky, prebiehajúca služba svieti). Dá sa vypnúť v Nastaveniach (Zobrazenie a odozva).'],
-['0.8.206','Zažiarenie služby pri posune na ňu (Dnes, ďalšia/predošlá služba, voľné služby) je vo farbe danej služby, ako pri najbližšej službe v pripnutom paneli.'],
-['0.8.205','Nastavenia: sekcie Zobrazenie a Odozva sú spojené do jednej – Zobrazenie a odozva.'],
-['0.8.204','Nastavenia: sekcia Kalendár sa volá Export, Farba exportu sa volá Farba služieb v kalendári a výber času upozornenia je v jednom riadku.'],
-['0.8.203','Nastavenia: Farba exportu a Upozornenie pred službou sú nad tlačidlami Exportovať do kalendára a zdieľať.'],
-['0.8.202','Zdieľaný text a obrázok: pri 24R sa už nepíše #1 a #2. V obrázku je opäť TS/SP/RN (skratka TSR platí len v texte).'],
-['0.8.201','Zdieľaný text a obrázok už neobsahujú súčet hodín. Zdieľať ako obrázok sa po kliknutí rovno ponúkne na stiahnutie.'],
-['0.8.200','Nastavenia: Zdieľať ako obrázok – vytvorí obrázok s tvojimi službami za vybraný mesiac (farebné štítky služieb, dátumy a časy) a otvorí zdieľanie v telefóne.'],
-['0.8.199','Nastavenia: tlačidlá sa volajú Exportovať do kalendára a Zdieľať ako text a majú rovnaké ikony. V zdieľanom texte je služba TS/SP/RN skrátená na TSR.'],
-['0.8.198','Zdieľaný rozpis: všetky časy sú v 24-hodinovom formáte (07:00–17:00) a dátumy jednotne (Po 06.12.).'],
-['0.8.197','Nastavenia: Zdieľať rozpis – vytvorí prehľadný text tvojich služieb za vybraný mesiac a otvorí zdieľanie v telefóne (alebo ho skopíruje).'],
-['0.8.196','Zbalený panel: žiara stredného obdĺžnika pulzuje výrazne viac – rýchlejšie a s väčším rozsahom.'],
-['0.8.195','Zbalený pripnutý panel: stredný obdĺžnik žiari farbou najbližšej služby s jemným pulzovaním.'],
-['0.8.194','Mini kalendár: zmena zvýrazňovania mojich služieb z predchádzajúcej verzie bola vrátená späť.'],
-['0.8.192','Nastavenia: možnosť Obnoviť pôvodné nastavenia (farba exportu, upozornenia, vibrácie, zobrazenie, pozície plávajúcich tlačidiel). Prihlásenie ostane.'],
-['0.8.191','Plavajúce tlačidlá sa zarovnajú na stranu, na ktorej sú: na ľavej doprava k ľavému okraju, na pravej k pravému.'],
-['0.8.190','Všetky plávajúce tlačidlá (predošlá/ďalšia služba, dnes, hore) sa dajú podržaním presunúť na ľubovoľné miesto na obrazovke. Pozícia sa zapamätá.'],
-['0.8.189','Tlačidlá predošlá/ďalší služba sa dajú presunúť na druhú stranu: podrž prst na tlačidle a potiahni ho k druhej strane, po pustení sa prichytí k okraju. Pozícia sa zapamätá.'],
-['0.8.188','Odstránené témy vzhľadu z nastavení, aplikácia používa len tmavý vzhľad.'],
-['0.8.187','Mini kalendár: soboty a nedeľe sú výrazne označené – názov dňa v hlavičke a číslo dna sú v akcentovej farbe a nad každým víkendovým dňom je tenká čiara.'],
-['0.8.186','Nová téma Príroda: svetlá zelená lúka so slnečným svetlom a trávou dole.'],
-['0.8.185','Sekcia Skin sa volá Témy vzhľadu. Nová téma Batman: čierno-žltá farebnosť s jemným žltým svetlom zhora.'],
-['0.8.184','Skin Tmavý je predvolený a v nastaveniach je označený ako predvolený.'],
-['0.8.183','Skiny premenované na Tmavý a Svetlý. Nový skin Podvodný: hlboká modro-tyrkysová farebnosť a stúpajúce bubliny.'],
-['0.8.182','Nový skin Vianočný: tmavozelené pozadie, červený akcent, vianočné farby a jemné sneženie.'],
-['0.8.181','Skin Windows 11 premenovaný na Default Light a skontrolovaný celý: svetlé pozadie pripnutej časti (aj okolo zbalenej kapsuly), jemné tiene, čitelný text na akcentových tlačidlách, svetlý výber mien, sviatok a voľné služby.'],
-['0.8.180','Nastavenia: výber skinu – Default Dark a nový svetlý moderný skin v štýle Windows 11.'],
-['0.8.179','Nastavenia: výber mesiaca pri exporte je jednoduchý prepínač so šípkami (‹ december 2026 ›).'],
-['0.8.178','Nastavenia: pri exporte do kalendára sa dá vybrať mesiac (zobrazujú sa mesiace, v ktorých máš služby).'],
-['0.8.177','Mini kalendár: zobrazuje aj voľné služby – v bunke dňa ako biely prerušovaný štítok a v detaile ako voľné služby s rovnakým vzhľadom ako v klasickom zobrazení.'],
-['0.8.175','Klasické zobrazenie: služby naskakujú s rýchlym jemným odrazom.'],
-['0.8.174','Klasické zobrazenie: animácia služieb je svižnejšia, rýchlejšia a ľahšia, so zachovaným odrazom.'],
-['0.8.173','Klasické zobrazenie: každá služba sa pri zobrazení na obrazovke vynáša postupne s jemným odrazom.'],
-['0.8.170','Mini kalendár: pri sviatku je v detaile len jeho názov, bez slova Sviatok.'],
-['0.8.169','Mini kalendár: názov sviatku v detaile dňa je biely.'],
-['0.8.168','Mini kalendár: farebný ľavý lem detailu má zaoblený tvar ako v klasickom zobrazení, označenie dňa (číslo, deň v týždni, dnes) je rovnaké ako v zozname a sviatok je značený bielou.'],
-['0.8.167','Mini kalendár: mriežka dní a detail vybraného dňa sú dve samostatné karty.'],
-['0.8.166','Mini kalendár: všetky dni sú vo vlastných bunkách a dá sa na ne kliknúť. Dni bez služby majú označený vzor ako neexistujúce služby v zozname a v detaile ukazujú, či ide o víkend alebo sviatok (s názvom). Karta detailu už nemá farebné pozadie.'],
-['0.8.165','Mini kalendár: dni sú kompaktné zaoblené štvorce namiesto vysokých obdĺžnikov.'],
-['0.8.164','Mini kalendár: odstránený súhrn počtu služieb a hodín; farby (karta, bunky služieb, víkendy, dnešok) sú zladené s klasickým zobrazením.'],
-['0.8.163','Mini kalendár: modernejší, jednoduchší a vzdušnejší vzhľad bez bodiek sviatkov – bez obalovej karty, väčšie bunky, jemné farebné podfarbenie služieb, dnešok s tenkým prstencom a mäkkšie tlačidlo detailu.'],
-['0.8.162','Mini kalendár: karta detailu dňa má vpravo farebný ľavý lem podľa služby; ak sú v deň dve služby, je pôl na pôl v ich farbách s plýnulym prechodom.'],
-['0.8.161','Mini kalendár: dlhý názov služby (TS/SP/RN) sa zmestí celý na deň.'],
-['0.8.160','Mini kalendár: deň s dvoma službami má farebný prechod oboch farieb s ľahko sa pohybujúcim okrajom.'],
-['0.8.159','Mini kalendár: v dni je len názov služby, bez hodín.'],
-['0.8.158','Mini kalendár: v každom dni so službou je názov služby aj hodiny (napr. 24R #2, 7–17).'],
-['0.8.157','Mini kalendár: vizuál sa vrátil na podobu z verzie 0.8.154 (farebné dlaždice). Rýchla a ľahká animácia dní zostáva.'],
-['0.8.156','Mini kalendár: rýchlejšia a ľahšia animácia dní a vizuál bližšie klasickému zobrazeniu (karta, bunky služieb s farebným okrajom).'],
-['0.8.155','Mini kalendár: dni nabiehajú po jednom, každý s priblížením a bublinkovým odrazom.'],
-['0.8.154','Mini kalendár: dni so službou sú farebné dlaždice, dnešok je výrazný so žiarou, minulé dni stímené, vybraný deň sa vynáša s odrazom, sviatky majú bodku, bunky pri otvorení postupne naskakujú a detail dňa je karta s farebným okrajom.'],
-['0.8.153','Zbalenie hlavičky: šípka sa počas animácie už neorežáva a animácia je výrazne ľahšia na výkon (bez prepočítavania rozloženia).'],
-['0.8.152','Zbalenie a rozbalenie hlavičky: plynulá zmena výšky, kapsula sa vynáša s odrazom, texty v nej naskakujú postupne a skryté prvky sa pri rozbalení postupne zasunú.'],
-['0.8.151','Mini kalendár: názov služby v detaile dňa je zobrazený ako štítok rovnako ako v pripnutom paneli najbližšej služby.'],
-['0.8.150','Oprava tlačidiel Predošlá a Ďalšia služba: už sa nezaseknú na rovnakej službe (napr. pri konci strany) a fungujú aj pri rýchlom klikaní za sebou.'],
-['0.8.149','Po automatickom posune na deň (dnes, najbližšia alebo voľná služba) je vždy vidieť celý horný okraj dňa.'],
-['0.8.148','Zbalená hlavička: tenký okraj kapsuly, väčšie texty v nej, ikony po stranách ďalej od stredu.'],
-['0.8.147','Zbalená hlavička: mesiac, služba a text sú vždy pod sebou, kapsula je užišia, výraznéjší text, farby a tieňovanie ako ostatné karty, ikony lepšie vycentrované.'],
-['0.8.146','Zbalená hlavička: kruh nahradila moderná zaoblená kapsula s čistejším usporiadaním textu.'],
-['0.8.145','Kruh v zbalenej hlavičke je pevne uprostred obrazovky, nezávisle od ikon po stranách.'],
-['0.8.144','Kruh v zbalenej hlavičke je presne vo vodorovnom strede.'],
-['0.8.143','Kruh v zbalenej hlavičke je presne uprostred, väčší a má rovnaký vizuál ako ostatné dlaždice.'],
-['0.8.142','Zbalená hlavička: mesiac, služba a text sú v kruhu uprostred, ktorý presahuje cez dlaždicu.'],
-['0.8.141','Pri zbalení a rozbalení hlavičky sa prvky plýnule presunuú na nové miesta.'],
-['0.8.140','Zbalená hlavička: v strede je názov mesiaca, pod ním štítok služby a pod tým text Pracuješ o X dní.'],
-['0.8.139','Po prihlásení prepína swipe doprava a dostava medzi zoznamom a mini kalendárom (mesiace sa prepínajú šípkami). V zbalenej hlavičke sú na stranách šípky mesiacov a štítok služby je v strede, bez textu.'],
-['0.8.137','Oprava: ikona obnovenia v nastaveniach sa už netočí donekonečna (pri načítaní je limit 30 s a na pozadí načítavané mesiace ju nespúšťajú).'],
-['0.8.136','Nastavenia: Zdroj údajov otvorí tabuľku JOJ rozpis strihači v prehliadači.'],
-['0.8.133','Nastavenia: pri Obnoviť údaje je ikona obnovenia namiesto šípky.'],
-['0.8.132','Nastavenia: po obnovení údajov sa zeleným zobrazí Aktualizované v čase.'],
-['0.8.131','Po zbalení pripnutej časti sa skryje aj riadok s mesiacom, ostane len riadok najbližšej služby.'],
-['0.8.130','Kruhový výber mien pri prihlasovaní sa pri otvorení zatočí a zastaví.'],
-['0.8.129','Služby v zozname: čas začiatku a konca je v riadku s menom zarovnaný vpravo, meno je o niečo väčšie a bunky sú nižšie.'],
-['0.8.126','Karty dní v zozname sú mierne kompaktnejšie.'],
-['0.8.125','V zozname dní sa po klepnutí na svoju službu objaví tlačidlo Do kalendára.'],
-['0.8.124','V mini kalendári má každá služba v detaile dňa tlačidlo na pridanie do kalendára.'],
-['0.8.122','Dolný rad je jedna dlaždica: kruh vyplnenia v percentách, počet vyplnených služieb a voľné služby. Všetko sa pri načítaní animýuje.'],
-['0.8.121','Počas načítavania sa už nezobrazuje prázdny riadok s textom Načítava sa.'],
-['0.8.120','Text o načítaní údajov a verzii je už len v nastaveniach. Pri načítavaní sa tam zobrazuje ikonka namiesto textu.'],
-['0.8.119','Dolný rad (vyplnené a voľné služby) má opäť vzhľad z verzie 0.8.54: veľké číslo, celý popis a ukazovateľ vyplnenia.'],
-['0.8.118','Po klepnutí na riadok najbližšej služby sa štítok služby rovnako animuje ako prepínač zobrazenia.'],
-['0.8.117','Prepínač zobrazenia je v riadku najbližšej služby namiesto ikony hodín. Dolný rad má dve dlaždice (vyplnené, voľné).'],
-['0.8.116','Pripnutú časť hore je možné zbaliť šípkou na jej spodnej hrane. Ostane mesiac a riadok najbližšej služby.'],
-['0.8.115','Čísla v štatistikách sa pri načítaní postupne napočítajú rovnako ako počet vyplnených služieb.'],
-['0.8.113 – 0.8.114','Štatistiky bez pozadia za bunkami a nižšie bunky.'],
-['0.8.112','Riadok so štatistikami je rozdelený na samostatné bunky.'],
-['0.8.111','Do nastavení pribudol zoznam zmien (Čo je nové).'],
-['0.8.110','Kapsuly v pripnutom páse majú jednotné tieňovanie, okraj a farbu ako vo verzii 0.8.54.'],
-['0.8.109','Farba exportu: odstránená oranžová a popisy farieb.'],
-['0.8.106 – 0.8.108','Služba po skoku zažiari a dvakrát sa odrazivo zväčší.'],
-['0.8.105','Po klepnutí na najbližšiu službu kalendár zoscrolluje a tvoja služba zažiari.'],
-['0.8.104','Klepnutie na počet voľných služieb prechádza všetky voľné služby mesiaca dokola.'],
-['0.8.103','Nastavenia exportu sa zobrazujú len po prihlásení.'],
-['0.8.102','Ikony hodín a nastavení majú rovnakú veľkosť.'],
-['0.8.96 – 0.8.101','Nastavenia: Admin panel (len Pevný a Benkovská) pod účtom, stručnejšie texty, „Zvýrazňovať moje služby“, zdroj údajov bez poznámky. V mini kalendári bez nápovedy.'],
-['0.8.93 – 0.8.95','Najbližšia služba začína krstným menom (Štefan, pracuješ o 3 dni). Ikona hodín má rovnaký vizuál ako nastavenia.'],
-['0.8.90 – 0.8.92','Prepínač zobrazenia je celá bunka s ikonou a animáciou. Šípky mesiaca a nastavenia majú rovnaký vizuál ako prepínač.'],
-['0.8.86 – 0.8.89','Hlavička v segmentoch s rovnakými medzerami, pevná mriežka riadku najbližšej služby, užšia bunka mesiaca, prepínač zobrazenia ako jedno tlačidlo.'],
-['0.8.74 – 0.8.85','Celá horná sekcia je pripnutá hore: mesiac, najbližšia služba (ikona hodín, dvojriadkový text, veľký štítok služby, nastavenia), štatistiky a dlaždice. Kompaktný a symetrický vzhľad kapsúl.'],
-['0.8.73','Nový výber mesiaca a prepracovaný riadok najbližšej služby (dni / dní).'],
-['0.8.72','Pri klepnutí na karty a tlačidlá sa už nezvýrazňuje celý prvok ani text.'],
-['0.8.67 – 0.8.71','Animácia pri prelistovaní mesiacov: vodorovný odraz, rýchlejší a jemnejší, funguje aj v zozname.'],
-['0.8.66','Mini kalendár predvolene označí tvoju najbližšiu službu.'],
-['0.8.62 – 0.8.65','Jednotný vzhľad tlačidiel a nový prepínač zobrazenia zoznam / kalendár.'],
-['0.8.61','Mini kalendár: víkendy decentne zvýraznené. Export: žltá farba a farby podľa služby.'],
-['0.8.60','24ky sú v mini kalendári červené.'],
-['0.8.58 – 0.8.59','Mini kalendár s tvojimi službami ako alternatívne zobrazenie hlavného kalendára.'],
-['0.8.57','Nastavenie: zvýrazňovanie mojich služieb (stmavenie služieb ostatných sa dá vypnúť).'],
-['0.8.56','Nastavenia cez ozubené koleso: účet, export do kalendára, farba exportu, upozornenie pred službou, vibrácie.']
-];
 (function(){const hb=document.querySelector('.hb');if(!hb)return;const b=document.createElement('button');b.id='hbt';b.type='button';b.setAttribute('aria-label','Zbaliť alebo rozbaliť hlavičku');b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>';hb.appendChild(b);
  const ap=()=>{hb.classList.toggle('hcol',!!SET.hc);if(SET.hc){const ml=document.getElementById('mlist');if(ml&&!ml.hidden){ml.hidden=true;if(window.updHead)updHead()}}b.setAttribute('aria-expanded',String(!SET.hc))};ap();
  b.onclick=()=>{const L=()=>[...hb.querySelectorAll('#nxs .nx.c>*,#nxs .nx.c>.ctr>*')];const first=new Map();const h0=hb.getBoundingClientRect().height;if(!RM)L().forEach(e=>first.set(e,e.getBoundingClientRect()));
@@ -1605,10 +1457,15 @@ const CHANGELOG=[
   const dx=o.left-r.left,dy=o.top-r.top;if(Math.abs(dx)>1||Math.abs(dy)>1)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],{duration:520,easing:'cubic-bezier(.2,1.2,.3,1)'})});
  setTimeout(()=>{window.updNav&&updNav();window.updTdb&&updTdb()},320)}})();
 function closeLog(){const s=document.getElementById('clg');if(!s)return;s.classList.remove('on');shBack();setTimeout(()=>s.remove(),RM?0:260)}
+// zoznam zmien sa číta z CHANGELOG.md: bez úvodu, dátumov a odkazov na kód
+function logParse(t){const E=x=>x.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';').replace(/ \(naposledy v kóde [^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/`/g,'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+ return t.replace(/\r/g,'').split(/^## /m).slice(1).map(v=>{const L=v.split('\n'),h=L.shift().split(' – ')[0].trim(),X=L.filter(x=>x.trim()&&!/^\[kód/.test(x)),li=X.filter(x=>/^- /.test(x));return `<div class="cle"><h4>${E(h)}</h4>${X.filter(x=>!/^- /.test(x)).map(x=>`<p>${E(x)}</p>`).join('')}<ul>${li.map(x=>`<li>${E(x.slice(2))}</li>`).join('')}</ul></div>`}).join('')}
+async function logFill(){const b=()=>document.querySelector('#clg .clg'),W=t=>{const e=b();if(e)e.innerHTML=t};W(window._log||'<p class="cl0">Načítavam…</p>');
+ try{const r=await fetch('CHANGELOG.md',{cache:'no-store'}),h=r.ok?logParse(await r.text()):'';if(!h.includes('<li>'))throw 0;if(h!==window._log||!b()?.querySelector('.cle'))W(window._log=h)}catch(e){if(!window._log)W('<p class="cl0">Zmeny sa nepodarilo načítať. Skús to neskôr.</p>')}}
 function openLog(){if(document.getElementById('clg'))return;
- const s=document.createElement('div');s.id='clg';s.className='psh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Čo je nové');
- s.innerHTML=`<div class="pbd" onclick="closeLog()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3>Čo je nové</h3><p>Verzia ${VERSION}</p></div><button class="pcl" aria-label="Zavrieť" onclick="closeLog()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="clg">${CHANGELOG.map(x=>`<div class="cle"><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')}</div></div>`;
- document.body.appendChild(s);document.body.style.overflow='hidden';requestAnimationFrame(()=>s.classList.add('on'));
+ const s=document.createElement('div');s.id='clg';s.className='psh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Zoznam zmien');
+ s.innerHTML=`<div class="pbd" onclick="closeLog()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3>Zoznam zmien</h3><p>Verzia ${VERSION}</p></div><button class="pcl" aria-label="Zavrieť" onclick="closeLog()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="clg" aria-live="polite"></div></div>`;
+ document.body.appendChild(s);document.body.style.overflow='hidden';logFill();requestAnimationFrame(()=>s.classList.add('on'));
  s.addEventListener('keydown',e=>{if(e.key==='Escape')closeLog()})}
 // ---- Kontakt na kolegu: po ťuknutí na cudziu službu v zozname ----
 let PHONES={},MAILS={},PHS=0;try{PHONES=JSON.parse(LS('kal_ph')||'{}')||{};MAILS=JSON.parse(LS('kal_ml')||'{}')||{}}catch(e){PHONES={};MAILS={}}
@@ -2455,7 +2312,7 @@ new MutationObserver(l=>l.forEach(q=>q.addedNodes.forEach(n=>{if(n.classList&&n.
 function cmpGo(d){const k=PD.k,go=n=>{if(k!==cur)return;if(document.getElementById('d-'+d))scrollToDay(d,0);else if(n&&SET.view==='list')setTimeout(go,250,n-1)};pdClose();setTimeout(()=>{if(k!==cur){setMonth(k);setTimeout(go,RM?50:500,30)}else go(0)},RM?0:280)}
 {const _rd=renderDays;renderDays=function(){const r=_rd.apply(this,arguments);try{cmpPaint()}catch(e){}return r};const _rh=renderHero;renderHero=function(){const r=_rh.apply(this,arguments);try{cmpPaint()}catch(e){}return r}}
 
-;(()=>{const BUILD='20261231T003631';let busy=0,last=0;
+;(()=>{const BUILD='20261231T005711';let busy=0,last=0;
 async function chk(){if(busy||BUILD.indexOf('__')===0)return;const n=Date.now();if(n-last<20000)return;last=n;busy=1;
  try{const r=await fetch('index.html?v='+n,{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/BUILD='([0-9T]+)'/);
   if(m&&m[1]!==BUILD){let c=0;try{c=+sessionStorage.getItem('kal_rl')||0}catch(e){}

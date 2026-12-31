@@ -2,6 +2,10 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.277 – 31. 12. 2026
+
+- **Zoznam zmien:** úplne dole v Nastaveniach, v sekcii O appke. Ukazuje, čo je nové v jednotlivých verziách, najnovšia je hore.
+
 ## 0.8.276 – 31. 12. 2026
 [kód 61a4823](https://github.com/kalendar-sluzieb/rozpis/tree/61a4823)
 
