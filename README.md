@@ -19,6 +19,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Frost s farebnými bunkami](#frost-farebne-bunky)
 - [Material so štítkami a žiarou](#material-stitky-ziara)
 - [Pozadia Rainbow, Blossom a Python](#pozadia-rainbow-blossom-python)
+- [Vzhľad Glass](#vzhlad-glass)
 
 **Hlavička**  
 - [Plochý kruh](#hlavicka-kruh)
@@ -201,6 +202,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** shader dúhy, obrázky v `bg/` aj s rozmazanými kópiami v `BGB`
 
 ![Rainbow, Blossom a Python](obrazky/pozadia-rainbow-blossom-python.jpg)
+
+<a id="vzhlad-glass"></a>
+### Vzhľad Glass
+
+- **Vetva:** [`archiv/vzhlad-glass`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/vzhlad-glass), krok `f36d9b8`
+- **Dátum:** 31. 12. 2026
+- **Čo to je:** Priesvitné karty s farebnými bunkami služieb nad pohyblivým pozadím, svietiaci stredný blok v zbalenej hlavičke. V appke bol do verzie 0.8.278, predtým sa volal Sklenený.
+- **Prečo skončila:** Vlastník nechal len dva vzhľady, Klasický (predtým Dark) a Moderný (predtým Material).
+- **Dá sa z nej vytiahnuť:** farebné sklené bunky, žiara služieb, stredný blok na skle
+
+![Vzhľad Glass – zoznam, zbalená hlavička, kalendár a pozadie Space](obrazky/vzhlad-glass.jpg)
 
 ## Hlavička
 
