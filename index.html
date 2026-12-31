@@ -808,27 +808,15 @@ a.stg-r{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transpare
 @media(max-width:350px){.mc-l{gap:6px}.mc-l .sl{padding:4px 6px;font-size:13.5px}.mc-l .mc-as{gap:0}.mc-l .mct{font-size:11px}}
 /* 0.8.122 jedna dlaždica */
 .hb .hcard .hero{grid-template-columns:1fr}
-.hb .hcard #hero{display:block;width:100%}
+.hb .hcard #hero{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}.hb .hcard #hero:empty{display:none}
 .hb .hcard #hero>.hq{width:100%;max-width:none;justify-self:stretch;margin:0}
-.hb .hcard .hero>.hq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;height:auto;min-height:72px;box-sizing:border-box;padding:10px 14px;text-align:left}
-.hq .rg{position:relative;width:52px;height:52px;flex:none}
-.hq .rg svg{width:52px;height:52px;transform:rotate(-90deg);display:block}
-.hq .rg circle{fill:none;stroke-width:5;stroke-linecap:round}
-.hq .rg .t{stroke:color-mix(in srgb,var(--fg) 10%,transparent)}
-.hq .rg .v{stroke:var(--acc);transition:stroke-dasharray .9s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--acc) 55%,transparent))}
-.hq .rg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--fg)}
-.hq .rg b i{font-style:normal;font-size:9px;font-weight:600;color:var(--mut);margin-left:1px;margin-top:1px}
-.hq .hl2{min-width:0;display:flex;flex-direction:column}
-.hq .hl2 b{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--fg);white-space:nowrap}
-.hq .hl2 b em{font-style:normal;font-size:16px;font-weight:600;color:var(--mut)}
-.hq .hl2 span{font-size:12px;color:var(--mut);margin-top:2px;font-weight:500}
-.hq .hf2{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;min-width:64px;padding:0 0 0 14px;margin:2px 0;border:0;border-left:1px solid color-mix(in srgb,var(--line) 90%,transparent);border-radius:0;background:none;box-shadow:none;color:var(--fg);font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
-.hq .hf2:active{transform:scale(.92)}
-.hq .hf2 b{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--mut)}
-.hq .hf2 span{font-size:12px;color:var(--mut);margin-top:2px;font-weight:500}
-.hq .hf2.on b{color:var(--fg)}.hq .hf2.on .fd{background:var(--fg)}
-.hq .hf2 .fd{position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pu 1.6s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.hq .rg .v{transition:none}.hq .hf2 .fd{animation:none}}
+.hb .hcard .hero>.hq{grid-column:span 5;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:56px;box-sizing:border-box;padding:7px 12px;border-radius:14px;font:inherit;color:var(--fg);text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s}.hb .hcard .hero.adm>.hq{grid-column:span 4}.hb .hcard .hero>.hq:active{transform:scale(.98)}.hb .hcard .hero>.hq:disabled{cursor:default;transform:none}
+.hq .rg{position:relative;width:40px;height:40px;flex:none}.hq .rg svg{width:40px;height:40px;transform:rotate(-90deg);display:block}
+.hq .rg circle{fill:none;stroke-width:5;stroke-linecap:round}.hq .rg .t{stroke:color-mix(in srgb,var(--fg) 14%,transparent)}.hq .rg .v{stroke:var(--acc);transition:stroke-dasharray .9s cubic-bezier(.2,.7,.2,1)}
+.hq .rg b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:700;letter-spacing:-.02em}.hq .rg b svg{width:18px;height:18px;transform:none;color:var(--acc)}
+.hq .hl2{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.hq .hl2 b{font-size:15px;font-weight:700;line-height:1.2}.hq .hl2 span{font-size:12px;color:var(--mut);line-height:1.2}.hq .hl2 :is(b,span){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hq>.hch{flex:none;width:16px;height:16px;color:var(--mut)}
+.hb .hcard .hero>.hq.hco{grid-column:span 1;flex-direction:column;justify-content:center;gap:3px;padding:4px 1px;color:var(--acc)}.hq.hco svg{width:24px;height:24px;display:block}.hq.hco span{font-size:10px;line-height:1.1;color:var(--mut);letter-spacing:-.01em}
+@media(prefers-reduced-motion:reduce){.hq .rg .v{transition:none}}
 /* 0.8.120 stav údajov len v nastaveniach */
 header{display:none!important}
 .hb .hcard>:empty{display:none}
@@ -997,15 +985,7 @@ html body .sa.gl,html body .sa.gr{animation:nbP .42s cubic-bezier(.3,.7,.3,1.2)}
 .nb.gl::after,.nb.gr::after,.sa.gl::after,.sa.gr::after{content:"";position:absolute;left:var(--rx,50%);top:var(--ry,50%);width:150%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--acc) 0%,transparent 68%);pointer-events:none;animation:nbRip .55s ease-out forwards}
 }
 html body .day .dots{display:flex;flex-direction:column;align-items:flex-end;gap:2px;max-width:none;flex-wrap:nowrap}html body .day .dots .dr{display:flex;gap:2px;justify-content:flex-end}
-.hb .hcard .hero>.hq.hc4{grid-template-columns:auto minmax(0,1fr) 44px 44px 49px 49px;gap:0}
-.hq.hc4 .rg,.hq.hc4 .rg svg{width:44px;height:44px}.hq.hc4 .rg b{font-size:11.5px}.hq.hc4 .hl2 b{font-size:20px}.hq.hc4 .hl2 span{font-size:11px}
-.hq.hc4>.hl2{margin:0 8px}
-.hq.hc4 .hcm{display:contents}
-.hq.hc4 .hf2,.hq .hcm .hco{width:auto;overflow:hidden;min-width:0;box-sizing:border-box;padding:0;margin:2px 0;align-self:stretch;border:0;border-left:1px solid color-mix(in srgb,var(--line) 90%,transparent);border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.hq.hc4 .hf2 b{height:28px;line-height:28px;font-size:22px}
-.hq.hc4 .hf2 span{font-size:10.5px;letter-spacing:-.01em;margin-top:2px;line-height:14px;height:14px}
-.hq .hcm .hco{font:inherit;color:var(--acc);cursor:pointer;-webkit-tap-highlight-color:transparent}.hq .hcm .hco svg{display:block;flex:none;transition:transform .15s}.hq .hcm .hco:active svg{transform:scale(.86)}
-.hq .hcm .hco span{font-size:10.5px;font-weight:500;line-height:12px;letter-spacing:-.01em;color:var(--mut);margin-top:3px;white-space:nowrap;text-align:center}
+
 .cpl{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow:auto;padding:2px 2px 4px}
 .cpd{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px 12px 8px}
 .cph{display:flex;align-items:baseline;gap:8px;width:100%;background:none;border:0;color:var(--fg);font:inherit;padding:6px 0;cursor:pointer;text-align:left}
@@ -1024,6 +1004,7 @@ html body .day .dots{display:flex;flex-direction:column;align-items:flex-end;gap
 .dsn{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0 21px}.dsn span{font-size:13.5px;padding:4px 10px;border-radius:10px;background:color-mix(in srgb,var(--dc) 14%,transparent);color:var(--fg)}.dsn span.mine{box-shadow:inset 0 0 0 1.5px var(--acc)}.dsg.q .dsn span{color:var(--mut)}.dsw{margin:0;font-size:12.5px;line-height:1.4;color:var(--mut)}
 .stg-two.sbt{grid-template-columns:minmax(0,1fr)!important;padding-top:12px!important}.stg-two.sbt .stg-x{flex:1;min-width:0}.stg-two.sbt button:has(small){padding-top:8px!important;padding-bottom:8px!important}.stg-two.sbt small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stg-two.sbt small i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:7px;vertical-align:1px}.stg-two.dcb{padding-top:14px!important}
 .cps2 .cpr span:last-child{white-space:normal;line-height:1.3}.cps2 :is(.cpr,.cpf){grid-template-columns:minmax(0,1.15fr) 62px 14px minmax(0,1fr)}@media(max-width:350px){html .cps2 :is(.cpr,.cpf){grid-template-columns:minmax(0,1fr) 50px 12px minmax(0,1.15fr);gap:4px}}.cps2 .cpf{padding:0 13px}.cps2 .cpf span{white-space:nowrap}.cps2 .cpr em{color:var(--fg);font-size:13px}.cps2 .cpr u{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.pdt{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 14px;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--fg) 8%,transparent);touch-action:manipulation}.pdt>i{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:9px;background:color-mix(in srgb,var(--fg) 18%,transparent);transform:translateX(calc(var(--i,0)*100%));transition:transform .32s cubic-bezier(.32,.72,0,1)}.noan .pdt>i{transition:none}.pdt button{position:relative;min-height:36px;padding:0 2px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--mut);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}.pdt button[aria-selected=true]{color:var(--fg)}@media(max-width:350px){.pdt button{font-size:11.5px}}
 .cpf{display:grid;grid-template-columns:54px 1fr 14px 1fr;gap:6px;margin:-2px 0 8px;font-size:11.5px;color:var(--mut)}
 .cpf span:first-child{grid-column:2}.cpf span:last-child{grid-column:4}.cpf i{display:none}.cps2 .cpf span:first-child{grid-column:1}
 .stg-src{flex-direction:column;align-items:stretch!important;gap:8px}.src-l{display:flex;flex-direction:column;gap:7px}.src-l{gap:2px!important}.src-r{display:flex;align-items:center;gap:10px;min-height:48px}.src-r>i{flex:none;width:8px;height:8px;border-radius:50%}.src-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.src-n{font-size:14px;color:var(--fg);display:flex;align-items:center;gap:8px}.src-n em{font-style:normal;font-size:11px;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);padding:0 6px;border-radius:8px;line-height:16px}.src-m small{font-size:12px}.src-all{padding:4px 14px 4px 32px}.src-all.spn svg{animation:spn .9s linear infinite}.src-b{flex:none;width:44px;height:44px;margin-right:-8px;border:0;background:none;display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer}.src-b:active{background:color-mix(in srgb,var(--fg) 8%,transparent)}.src-b.spn svg{animation:spn .9s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}html.noan *,html.noan *::before,html.noan *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}html.noan :is(.lb i,.src.ld,.spn2,.src-all.spn svg,.src-b.spn svg){animation-duration:1.4s!important;animation-iteration-count:infinite!important}html.noan .s.fpulse{animation-duration:1.5s!important}.stg-sh{display:flex;align-items:baseline;gap:8px;padding:12px 14px 6px;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}.stg-sh small{font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;opacity:.85}.stg-two{display:grid;grid-template-columns:1fr;gap:8px;padding:10px 12px 12px}.stg-two button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:12px;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);font:inherit;font-size:14.5px;cursor:pointer}.stg-two .wide{grid-column:1/-1}.stg-two button:active{transform:scale(.97)}.stg-two .stg-x{flex:none;text-align:left}.stg-ver{text-align:center;font-size:12px;color:var(--mut);opacity:.7;padding:6px 0 18px;letter-spacing:.02em}.stg-two{padding:8px 16px 14px!important;gap:6px!important}.stg-two button{justify-content:flex-start!important;min-height:42px!important;padding:0 14px!important;font-size:14px!important;gap:12px!important}
@@ -1109,8 +1090,7 @@ html body #snv button{position:relative;height:43px;padding:0;justify-content:ce
 html.jb body :is(#fab,#snv){border-color:rgba(255,255,255,.13);background:var(--gle),rgba(20,23,33,.72);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:var(--glr),0 8px 24px rgba(0,0,0,.38)}
 /* vypnuté pulzovanie: stredný panel len jemne svieti */
 html.nog .hb.hcol #nxs .nx.c:not(.pk)>.ctr{animation:none}
-@media(max-width:380px){.hq.hc4 .hl2 b{font-size:17px}.hq.hc4>.hl2{margin:0 6px}}
-@media(max-width:350px){.hq.hc4 .rg,.hq.hc4 .rg svg{width:40px;height:40px}.hq.hc4 .rg b{font-size:10.5px}.hq.hc4 .hl2 b{font-size:18px}.hq.hc4 .hl2 b em{display:none}.hq.hc4 .hl2 span{font-size:9.5px}.hq.hc4>.hl2{margin:0 3px 0 5px}.hb .hcard .hero>.hq.hc4{grid-template-columns:auto minmax(0,1fr) 38px 37px 42px 42px}.hq .hcm .hco span{font-size:9.5px}.hq.hc4 .hf2 span{font-size:9.5px}}
+
 /* pozadie Liquid má ostré línie: karty pod sebou nesú jeho rozmazanú kópiu --mbg, posúva ju mtSync, preto netreba backdrop-filter */
 .mtb{display:none;position:absolute;inset:0;overflow:hidden;border-radius:inherit;z-index:-1;pointer-events:none}.mtb>img{transform-origin:0 0;position:absolute;left:0;top:0;max-width:none;display:block}.mtb::after{content:"";position:absolute;inset:0;background:var(--fm,rgba(17,20,28,.6))}
 html.lq .mtb{display:block}html.lq:not(.fr) .mtb::after{background:rgba(14,16,24,calc(var(--fa,.5) + .1))}html.lq :is(#days,.jsg) :is(.day,.mc-g):not(.mc-fr){position:relative;isolation:isolate;background:none}html.lq .mc-b.mc-b .mc-i.mc-i::after{background:none!important}html.lq body :is(#days,.jsg) .mc-b.mc-b.mc-b .mc-g{background:none}
@@ -1133,13 +1113,14 @@ html.fr:not(#_#_#_#_){
  &.lq .hb .jbh{background:rgba(0,0,0,calc(var(--fa,.5)*.6))}
  & .hb .mnav.mnav{background:none;border:0;box-shadow:none}& .mnav h1{font-size:19px;font-weight:600;letter-spacing:-.02em}& .car{color:var(--mut)}
  & .hb .hcard :is(#nxs .nx.c:not(.pk),.hq,.st2 .sx){background:var(--f1);border:0;box-shadow:none;border-radius:14px}& .hb .hcard .st2 .sx{border-radius:12px}
- & .hb .nx.c .nn b{font-weight:600}& .st2 .sx b{font-weight:500;font-size:17px;letter-spacing:-.02em}& .st2 .sx span{font-weight:400}& .hq .hl2 b{font-weight:500;letter-spacing:-.03em}& .hq .hl2 em{font-weight:400}& .hq .hf2 b{font-weight:500}& .rg b{font-weight:600}
+ & .hb .nx.c .nn b{font-weight:600}& .st2 .sx b{font-weight:500;font-size:17px;letter-spacing:-.02em}& .st2 .sx span{font-weight:400}& .hq .hl2 b{font-weight:600}& .rg b{font-weight:600}
  & :is(.hb .ibtn,.nb,.hco,.dt)>svg,& .hb .vt svg{color:#fff}& .rg svg circle{stroke-linecap:round}
  & .hb .nx.c .sl{border:0;border-radius:99px;box-shadow:none;font-weight:600;font-size:16px;padding:6px 13px;color:#fff;background:var(--cf);text-shadow:none}
  & .nx.c .lvt{color:#fff}& .nxp{--g:#fff;background:rgba(255,255,255,.2)}
- & #hbt{background:rgba(120,122,130,.42);-webkit-backdrop-filter:var(--jbt);backdrop-filter:var(--jbt);border:0;box-shadow:none;color:#fff}
+ /* namiesto šípky úchyt ako na oknách v iOS, reaguje na ťuknutie aj potiahnutie */
+ & #hbt#hbt{bottom:0;width:120px;height:18px;border-radius:0;background:none;border:0;box-shadow:none}& #hbt svg{display:none}& #hbt::after{content:"";width:36px;height:5px;border-radius:3px;background:rgba(255,255,255,.4);transition:transform .3s var(--sp),background .2s}& #hbt:active::after,& .hb.hdr #hbt::after{transform:scaleX(1.25);background:rgba(255,255,255,.7)}
  /* zbalená: ten istý riadok s mesiacom a službou, len bez dlaždíc a štatistík */
- & .hb.hcm{padding-bottom:18px}& .hb.hcm :is(#nxs2,#hero){max-height:0;opacity:0;margin-top:-8px!important;overflow:hidden;pointer-events:none;border:0}& .hb.hcm #hbt svg{transform:rotate(180deg)}
+ & .hb.hcm{padding-bottom:18px}& .hb.hcm :is(#nxs2,#hero){max-height:0;opacity:0;margin-top:-8px!important;overflow:hidden;pointer-events:none;border:0}
  & .hb.hcm .hcard #nxs{margin-top:0}& .hb.hcm .hcard #nxs .nx.c{background:none;min-height:44px;padding-top:2px;padding-bottom:2px}& .hb.hcm .nxp{bottom:-4px}
  /* karty dní */
  & body :is(#days,.jsg) .day:not(.mc-fr){border:0;border-radius:18px;box-shadow:none;background:var(--fm)}&.lq body :is(#days,.jsg) .day:not(.mc-fr){background:none}
@@ -1541,7 +1522,9 @@ function openSettings(){if(document.getElementById('ssh'))return;
  const R=e=>e.getBoundingClientRect(),T=460,E='cubic-bezier(.32,.72,0,1)',upd=()=>{window.updNav&&updNav();window.updTdb&&updTdb()};
  const pick=()=>{const c=hb.classList.contains('hcol'),o={v:'#nxs .vsg .vt svg',g:'#nxs .nx.c>.ibtn:not(.sa):not(.vsg):not(.pav) svg',s:'#nxs .ctr .sl',p:c?'#nxs .sa.pv svg':'#prev svg',n:c?'#nxs .sa.nx svg':'#next svg',...(SET.bg===2?{t:'#mtitle',w:'#nxs .nn'}:{})},m={};for(const k in o){const e=hb.querySelector(o[k]),r=e&&R(e);if(r&&r.width)m[k]=[e,r]}return m};
  const snap=e=>{const g=e.cloneNode(true),A=[e,...e.querySelectorAll('*')],B=[g,...g.querySelectorAll('*')];A.forEach((x,i)=>{const c=getComputedStyle(x);let t='';for(const k of c)if(i||!/^(inset|inline|block|margin|min-|max-|left|right|top|bottom|width|height|justify|align|place|grid|transform|translate|position|float)/.test(k))t+=k+':'+c.getPropertyValue(k)+';';B[i].style.cssText=t+'animation:none;transition:none'});return g};
- b.onclick=()=>{if(hb._e)hb._e();hap(6);SET.hc=SET.hc?0:1;setSave();if(RM||!hb.animate){ap();upd();return}
+ // tog() prehrá celý pohyb, tog(1) ho zastaví na začiatku a vráti ovládanie pre prst: at(0–1), go(dokončiť)
+ const inv=p=>{let a=0,z=1;for(let i=0;i<16;i++){const m=(a+z)/2;(3*(1-m)*(1-m)*m*.72+3*(1-m)*m*m+m*m*m<p)?a=m:z=m}return 3*(1-a)*(1-a)*a*.32+a*a*a};
+ const tog=dr=>{if(hb._e)hb._e();const y0=scrollY;if(!dr)hap(6);SET.hc=SET.hc?0:1;setSave();if(RM||!hb.animate){ap();upd();return}
   const M0=pick(),r0=R(hb),b0=R(b),cs=getComputedStyle(hb),dy=document.getElementById('days'),K=[...dy.querySelectorAll('.day,.mc-g')].find(e=>R(e).bottom>r0.bottom),k0=K?R(K).top:0;
   const P=document.createElement('i');P.className='hbp';P.style.cssText=`height:${r0.height}px;background:${cs.background.replace(/"/g,"'")};border-bottom:${cs.borderBottom};border-radius:${cs.borderRadius};box-shadow:${cs.boxShadow};-webkit-backdrop-filter:${cs.backdropFilter};backdrop-filter:${cs.backdropFilter}`;
   Object.values(M0).forEach(([e])=>e.dataset.f=1);const G=hb.cloneNode(true);Object.values(M0).forEach(([e])=>delete e.dataset.f);G.querySelectorAll('.jbh,#hbt,.mlist').forEach(e=>e.remove());
@@ -1555,7 +1538,18 @@ function openSettings(){if(document.getElementById('ssh'))return;
   run(G,{opacity:[1,0]},{duration:170,easing:'ease-out'});if(dl>0)run(G,{clipPath:['inset(0 0 0 0)',`inset(0 0 ${dl}px 0)`]});
   run(H,{opacity:[0,1]},{duration:270,delay:110,easing:'ease-out'});if(dl<0)run(H,{clipPath:[`inset(-60px -40px ${R(H).bottom-r1.top-r0.height}px)`,`inset(-60px -40px ${R(H).bottom-r1.bottom}px)`]});
   if(K)run(dy,{transform:[`translateY(${k0-R(K).top}px)`,'none']});if(window.mtRun)mtRun();
-  const end=hb._e=()=>{if(hb._e!==end)return;hb._e=null;clearTimeout(tm);G.remove();L.remove();P.remove();Object.values(M1).forEach(([e])=>e.style.visibility='');hb.classList.remove('hba');A.forEach(a=>a.cancel());void hb.offsetHeight;hb.classList.remove('nt');upd()},tm=setTimeout(end,T+300);Promise.all(A.map(a=>a.finished)).then(end,()=>{})}})();
+  const end=hb._e=()=>{if(hb._e!==end)return;hb._e=null;clearTimeout(tm);G.remove();L.remove();P.remove();Object.values(M1).forEach(([e])=>e.style.visibility='');hb.classList.remove('hba');A.forEach(a=>a.cancel());void hb.offsetHeight;hb.classList.remove('nt');upd()},tm=dr?0:setTimeout(end,T+300);if(!dr){Promise.all(A.map(a=>a.finished)).then(end,()=>{});return}
+  // obsah sa prelína podľa prsta, nie podľa času
+  let P0=0;const at=p=>{P0=p;const t=Math.min(T-1,inv(p)*T);A.forEach(a=>{const d=a.effect.getTiming().duration;a.currentTime=d===170?Math.min(1,p*2)*170:d===270?110+269*Math.max(0,(p-.3)/.7):t});if(window.mtRun)mtRun()};A.forEach(a=>a.pause());at(0);
+  return{h:Math.max(60,Math.abs(dl)),at,go:ok=>{const f=P0,z=ok?1:0,D=Math.max(140,340*Math.abs(z-f)),s=performance.now(),st=()=>{if(hb._e!==end)return;const x=Math.min(1,(performance.now()-s)/D);at(f+(z-f)*(1-Math.pow(1-x,3)));if(x<1){requestAnimationFrame(st);return}if(ok)hap(6);else{SET.hc=SET.hc?0:1;setSave();ap()}end();if(!ok)scrollTo({top:y0,behavior:'instant'})};st()}}};
+ b.onclick=()=>tog();
+ // potiahnutie hore zasunie, dole vysunie; opačný smer ostáva posúvaniu stránky
+ hb.addEventListener('touchstart',e=>{const q=e.target,t0=e.touches[0];if(e.touches.length>1||q.closest('.mlist')||!document.getElementById('mlist').hidden)return;let m=0,c=null,y=t0.clientY,V=[],s=0;const x0=t0.clientX,
+  off=()=>{hb.classList.remove('hdr');q.removeEventListener('touchmove',mv);q.removeEventListener('touchend',up);q.removeEventListener('touchcancel',up)},
+  mv=e=>{const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y;if(!m){if(Math.max(Math.abs(dx),Math.abs(dy))<5)return;s=SET.hc?1:-1;if(e.touches.length>1||!e.cancelable||Math.abs(dx)>Math.abs(dy)||dy*s<0){off();return}m=1;y=t.clientY;hb.classList.add('hdr');if(!RM)c=tog(1)}
+   e.preventDefault();const d=(t.clientY-y)*s,n=e.timeStamp;V.push([n,d]);while(V.length>2&&n-V[0][0]>120)V.shift();m=1+Math.max(0,d);if(c)c.at(Math.max(0,Math.min(1,d/c.h)))},
+  up=e=>{off();if(!m)return;const d=m-1,z=V[V.length-1],v=V.length>1&&e.timeStamp-z[0]<90?(z[1]-V[0][1])/Math.max(1,z[0]-V[0][0]):0,ok=e.type==='touchend'&&(v>.25||v>-.25&&d>(c?c.h*.38:24));if(c)c.go(ok);else if(ok)tog()};
+  q.addEventListener('touchmove',mv,{passive:false});q.addEventListener('touchend',up);q.addEventListener('touchcancel',up)},{passive:true})})();
 function closeLog(){const s=document.getElementById('clg');if(!s)return;s.classList.remove('on');shBack();shGone(s)}
 // zoznam zmien sa číta z CHANGELOG.md: bez úvodu, dátumov a odkazov na kód
 function logParse(t){const E=x=>x.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';').replace(/ \(naposledy v kóde [^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/`/g,'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
@@ -1989,10 +1983,10 @@ function renderDays(D,VR,mode){if(SET.view==='cal'&&ja){if(MC.k!==D.key)MC={k:D.
  tlWatch(dc,D.key,cv0);
  if(window.VIO)window.VIO.disconnect();if('IntersectionObserver' in window&&!RM){const v=window.VIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('ofs',!e.isIntersecting)),{rootMargin:'80px'});dc.querySelectorAll('.day').forEach(d=>d.querySelector('.s.me')&&v.observe(d))}}
 const ADMINS=['Pevný','Benkovská'];const canDetail=()=>{const r=ADMINS.includes(ja);if(r&&!PLAN_REAL&&PLAN_V)PLAN_REAL=PLAN_V;return r};
-function renderHero(D){if(!D||!D.rows)return;const free=D.total-D.filled,pct=Math.round(100*D.filled/D.total),cd=!!ja,sig=cur+'|'+D.filled+'|'+D.total+'|'+cd;
+function renderHero(D){if(!D||!D.rows)return;const free=D.total-D.filled,pct=free?Math.min(98,Math.round(100*D.filled/D.total)):100,cd=!!ja,sig=cur+'|'+D.filled+'|'+D.total+'|'+cd;
  if(sig===heroSig)return;heroSig=sig;const hr=$('hero');hr.classList.add('h2');
- hr.innerHTML=`<div class="hq"><div class="rg"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="t" cx="28" cy="28" r="23"/><circle class="v" cx="28" cy="28" r="23" pathLength="100" style="stroke-dasharray:${RM?pct:0} 100" data-p="${pct}"/></svg><b><u class="cu" data-to="${pct}">${RM?pct:0}</u><i>%</i></b></div><div class="hl2"><b><u class="cu" data-to="${D.filled}">${RM?D.filled:0}</u><em>/${D.total}</em></b><span>vyplnených</span></div><button class="hf2${free?' on':''}" type="button" onclick="goFree()" aria-label="Preskočiť na najbližšiu voľnú službu">${free?'<i class="fd"></i>':''}<b class="cu" data-to="${free}">${RM?free:0}</b><span>voľných</span></button></div>`;
- hr.querySelectorAll('.cu').forEach(countUp);growBars(hr);const rv=hr.querySelector('.rg .v');if(rv)requestAnimationFrame(()=>requestAnimationFrame(()=>{rv.style.strokeDasharray=rv.dataset.p+' 100'}))}
+ hr.innerHTML=`<button class="hq" type="button"${free?` onclick="goFree()" aria-label="Voľné služby: ${free}, prejsť na najbližšiu"`:' disabled'}><span class="rg"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="t" cx="28" cy="28" r="25"/><circle class="v" cx="28" cy="28" r="25" pathLength="100" style="stroke-dasharray:${RM?pct:0} 100" data-p="${pct}"/></svg><b>${free||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'}</b></span><span class="hl2"><b>${free?free===1?'Voľná služba':free<5?'Voľné služby':'Voľných služieb':'Všetko obsadené'}</b><span>${D.filled} z ${D.total} obsadených</span></span>${free?'<svg class="hch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>':''}</button>`;
+ const rv=hr.querySelector('.rg .v');if(rv)requestAnimationFrame(()=>requestAnimationFrame(()=>{rv.style.strokeDasharray=rv.dataset.p+' 100'}))}
 const noMonth=k=>emptyHTML(k>todayKey&&navigator.onLine!==false?'new':'err',k);
 function draw(){const D=ALL[cur];updHead();
  if(!D){if(failed[cur])showEmpty(noMonth(cur));else if(API&&MLIST.some(m=>m.key===cur&&!m.title))showEmpty();else showEmpty(LOADER);heroSig='';renderNext();return}
@@ -2343,21 +2337,27 @@ function cmpDiffD(D,O){const old=!Object.values(O.by).some(l=>l.some(c=>c!=='1'&
  D.rows.forEach(a=>{const q=O.by[a.d];if(!q)return;const l=[];a.items.forEach(it=>{const i=it.off||!it.n?-1:O.dnm.indexOf(it.n);if(i<0)return;const c=q[i]||'.';if(c==='1'||c.includes(DPS[it.slot]))return;
   l.push({slot:it.slot,p:it.n,c,s:c==='.'?(old?'Nevyplnené':'Nezadané'):[...c].map(x=>(DPG.find(g=>g[0]===x)||[])[1]).join(' / ')})});if(l.length)out.push({d:a.d,dn:a.dn,l})});return out}
 const CMPS='<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h14M4 10.5h5M4 15.5h3"/><circle cx="15" cy="14.5" r="4"/><path d="M18 17.5l3 3"/></svg>';
-function cmpPaint(){const D=ALL[cur],hq=document.querySelector('#hero .hq'),b=document.getElementById('cmpc');if(!canDetail()||!D||!D.rows){if(b)b.remove();if(hq)hq.classList.remove('hc4');return}
- if(!hq||b)return;hq.classList.add('hc4');hq.insertAdjacentHTML('beforeend',`<div class="hcm" id="cmpc">${[[1,'Rozpis','vs Plán','rozpis s plánom'],[2,'Rozpis','vs Dispo','rozpis s dispozíciami'],[0,'Plán','vs Dispo','plán s dispozíciami']].map(x=>`<button type="button" class="hco" onclick="hap(8);pdOpen(${x[0]})" aria-label="Porovnať ${x[3]}">${CMPS}<span>${x[1]}<br>${x[2]}</span></button>`).join('')}</div>`)}
+function cmpPaint(){const D=ALL[cur],h=$('hero'),b=document.getElementById('cmpc'),ok=canDetail()&&D&&D.rows&&h.firstChild;h.classList.toggle('adm',!!ok);if(!ok){if(b)b.remove();return}
+ if(!b)h.insertAdjacentHTML('beforeend',`<button type="button" class="hq hco" id="cmpc" onclick="hap(8);pdOpen(SET.pdt??1)" aria-label="Porovnať rozpis, plán a dispozície">${CMPS}<span>Porovnať</span></button>`)}
 // jedno okno pre všetky rozdiely, má vlastný mesiac PD.k; PD.t: 0 plán ↔ dispozície, 1 plán ↔ rozpis, 2 rozpis ↔ dispozície, vždy rovnako bez ohľadu na čítaný dokument
 const PD={t:0,k:'',K:[],e:''};
 const pdDoc=(id,k)=>id===DOC_ID?ALL[k]:CMP[id+'|'+k];
 // dispozície sú priamo v mesiaci rozpisu, inak sa dočítajú zvlášť
 const pdDO=k=>{const P=pdDoc(PLAN_ID,k),R=pdDoc(DOC_DEFAULT,k);return PD.t===1?[P,R]:PD.t?[R,R&&R.dnm?{dnm:R.dnm,by:Object.fromEntries(R.rows.map(r=>[r.d,r.dispo]))}:CMP['dispo|'+k]]:[P,CMP['dispo|'+k]]};
 function pdClose(){const s=document.getElementById('pds');if(!s)return;s.classList.remove('on');shBack();shGone(s)}
-async function pdOpen(t){if(!canDetail()||document.getElementById('pds'))return;let lk=0;if(t!==2&&!PLAN_REAL&&!await planPin()){if(VAULT&&VAULT.a&&VAULT.a.u&&VAULT.a.u[ja])return;lk=1}
- const dm=t!==1,pl=!t,tt=t===1?'Plán vs rozpis':pl?'Plán vs dispozície':'Rozpis vs dispozície',ch=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`,s=document.createElement('div');s.id='pds';s.className='psh'+(dm?' cps2':'');s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Rozdiely: '+tt);
- s.innerHTML=`<div class="pbd" onclick="pdClose()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3>${tt}</h3><p></p></div><div class="dtn"><button type="button" aria-label="Predošlý mesiac" onclick="pdGo(-1)">${ch('M15 6l-6 6 6 6')}</button><button type="button" aria-label="Ďalší mesiac" onclick="pdGo(1)">${ch('M9 6l6 6-6 6')}</button></div><button class="pcl" aria-label="Zavrieť" onclick="pdClose()">${ch('M6 6l12 12M18 6L6 18')}</button></div><div class="cpf">${dm?`<span>Meno</span><span>${pl?'V pláne':'V rozpise'}</span><i></i><span>Dispozícia</span>`:`<span>${CMPN[0]}</span><i></i><span>${CMPN[1]}</span>`}</div><div class="dtc cpl"></div></div>`;
- document.body.appendChild(s);document.body.style.overflow='hidden';requestAnimationFrame(()=>s.classList.add('on'));s.querySelector('.pcl').focus({preventScroll:true});s.addEventListener('keydown',e=>{if(e.key==='Escape')pdClose()});dtSwipe(s.querySelector('.dtc'),pdGo);
- PD.t=t;PD.k=cur;PD.K=[];PD.e=lk?'Plánovacia tabuľka nie je odomknutá. Otvor ju raz v Nastaveniach cez Zdroj dokumentu.':'';pdPaint();if(lk)return;const M=MLIST.filter(m=>m.title).map(m=>m.key);let K=[];
+// plán treba odomknúť PIN-om: 0 v poriadku, 1 nedá sa odomknúť, 2 PIN sa nezadal
+async function pdLock(t){if(t===2||PLAN_REAL||await planPin())return 0;return VAULT&&VAULT.a&&VAULT.a.u&&VAULT.a.u[ja]?2:1}
+async function pdOpen(t){if(!canDetail()||document.getElementById('pds'))return;let lk=await pdLock(t);if(lk===2){t=2;lk=0}if(document.getElementById('pds'))return;
+ const ch=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`,s=document.createElement('div');s.id='pds';s.className='psh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Porovnanie');
+ s.innerHTML=`<div class="pbd" onclick="pdClose()"></div><div class="ppn dpn"><div class="pgr"></div><div class="dth"><div><h3>Porovnanie</h3><p></p></div><div class="dtn"><button type="button" aria-label="Predošlý mesiac" onclick="pdGo(-1)">${ch('M15 6l-6 6 6 6')}</button><button type="button" aria-label="Ďalší mesiac" onclick="pdGo(1)">${ch('M9 6l6 6-6 6')}</button></div><button class="pcl" aria-label="Zavrieť" onclick="pdClose()">${ch('M6 6l12 12M18 6L6 18')}</button></div><div class="pdt" role="tablist"><i></i>${[[1,'Rozpis a plán'],[2,'Rozpis a dispo'],[0,'Plán a dispo']].map(x=>`<button type="button" role="tab" data-t="${x[0]}" onclick="pdTab(${x[0]})">${x[1]}</button>`).join('')}</div><div class="cpf"></div><div class="dtc cpl"></div></div>`;
+ document.body.appendChild(s);document.body.style.overflow='hidden';requestAnimationFrame(()=>s.classList.add('on'));s.querySelector('.pcl').focus({preventScroll:true});s.addEventListener('keydown',e=>{if(e.key==='Escape')pdClose()});dtSwipe(s.querySelector('.dtc'),pdGo);PD.k=cur;pdRun(t,lk)}
+async function pdTab(t){if(t===PD.t)return;hap(6);const lk=await pdLock(t);if(lk!==2)pdRun(t,lk)}
+async function pdRun(t,lk){const s=document.getElementById('pds'),q=PD.q=(PD.q||0)+1;if(!s)return;if(SET.pdt!==t){SET.pdt=t;setSave()}
+ s.classList.toggle('cps2',t!==1);s.querySelector('.cpf').innerHTML=t!==1?`<span>Meno</span><span>${t?'V rozpise':'V pláne'}</span><i></i><span>Dispozícia</span>`:`<span>${CMPN[0]}</span><i></i><span>${CMPN[1]}</span>`;
+ s.querySelectorAll('.pdt button').forEach((b,i)=>{const on=+b.dataset.t===t;b.setAttribute('aria-selected',on);if(on)s.querySelector('.pdt').style.setProperty('--i',i)});s.querySelector('.dtc').scrollTop=0;
+ PD.t=t;PD.K=[];PD.e=lk?'Plánovacia tabuľka nie je odomknutá. Otvor ju raz v Nastaveniach cez Zdroj dokumentu.':'';pdPaint();if(lk)return;const M=MLIST.filter(m=>m.title).map(m=>m.key);let K=[];
  try{const T=dtList(),L=async id=>{if(id===DOC_ID)return M;window._ov=id;const pm=STANDALONE.months();window._ov=null;return buildList((await pm).filter(x=>parseMonthTitle(x))).filter(m=>m.title).map(m=>m.key)},A=await Promise.all((t===1?[PLAN_ID,DOC_DEFAULT]:[t?DOC_DEFAULT:PLAN_ID]).map(L));K=A[0].filter(k=>t===1?A[1].includes(k):T[k])}catch(e){window._ov=null}
- if(!document.body.contains(s))return;if(t&&!K.includes(cur))K.push(cur);PD.K=K.sort();
+ if(q!==PD.q||!document.body.contains(s))return;if(t&&!K.includes(cur))K.push(cur);PD.K=K.sort();
  if(!K.length){PD.e='Plán alebo dispozície sa nepodarilo načítať';pdPaint();return}
  if(!K.includes(PD.k))PD.k=K.find(k=>k>PD.k)||K[K.length-1];pdLoad()}
 function pdGo(n){const k=PD.K[PD.K.indexOf(PD.k)+n];if(!k)return;hap(6);PD.k=k;const c=document.querySelector('#pds .dtc');c.classList.remove('slr','sll');void c.offsetWidth;c.classList.add(n>0?'slr':'sll');c.scrollTop=0;pdLoad()}
