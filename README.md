@@ -20,6 +20,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Material so štítkami a žiarou](#material-stitky-ziara)
 - [Pozadia Rainbow, Blossom a Python](#pozadia-rainbow-blossom-python)
 - [Vzhľad Glass](#vzhlad-glass)
+- [Pozadia Ambient, Dusk, Alps, Mosaic a Vortex](#pozadia-ambient-a-obrazky)
 
 **Hlavička**  
 - [Plochý kruh](#hlavicka-kruh)
@@ -213,6 +214,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** farebné sklené bunky, žiara služieb, stredný blok na skle
 
 ![Vzhľad Glass – zoznam, zbalená hlavička, kalendár a pozadie Space](obrazky/vzhlad-glass.jpg)
+
+<a id="pozadia-ambient-a-obrazky"></a>
+### Pozadia Ambient, Dusk, Alps, Mosaic a Vortex
+
+- **Vetva:** [`archiv/pozadia-ambient-a-obrazky`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/pozadia-ambient-a-obrazky), krok `753b9e8`
+- **Dátum:** 31. 12. 2026
+- **Čo to je:** Pohyblivé tekuté farby s neónmi a otáčajúcim sa logom (Ambient) a štyri obrázky na pozadie. V appke boli do verzie 0.8.278.
+- **Prečo skončila:** Vlastník ich v ponuke nechcel.
+- **Dá sa z nej vytiahnuť:** shader `BGS`, kreslenie loga `bgLogo`, obrázky v `bg/` aj s rozmazanými kópiami v `BGB`
+
+![Ambient, Dusk, Alps, Mosaic a Vortex](obrazky/pozadia-ambient-a-obrazky.jpg)
 
 ## Hlavička
 
