@@ -2,6 +2,17 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.279 – 31. 12. 2026
+
+- Vzhľady sú dva: Klasický (predtým Dark) a Moderný (predtým Material). Predvolený je Moderný. Ak chceš Klasický, vyber si ho v Nastaveniach a ostane ti.
+- Prihlásení majú v rozbalenej hlavičke dlaždicu Dispozície.
+- Predvolené pozadie v Modernom je Space, vlastný výber sa pamätá.
+- Moderný má nové načítavanie mesiaca a nové prepínače v Nastaveniach.
+- Plávajúce tlačidlá sú zreteľne oddelené od kariet pod nimi.
+- Lepšia ochrana farieb v prehliadačoch, ktoré si stránky samy stmavujú (napríklad Samsung Internet).
+- Oprava: v 24ke sa namiesto mena už neukážu samotné hodiny.
+- **Preč:** vzhľad Glass, pozadia Ambient, Dusk, Alps, Mosaic a Vortex.
+
 ## 0.8.278 – 31. 12. 2026
 [kód e82b6f3](https://github.com/kalendar-sluzieb/rozpis/tree/e82b6f3)
 
