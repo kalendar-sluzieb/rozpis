@@ -144,4 +144,5 @@ Pri zmene, ktorá sa netýka appky (napr. tento súbor), sa verzia nezvyšuje.
 - ID plánu je známe až po `vaultOpen`, skôr sa plán načítať nedá. Pri chybách typu „funguje až po vypnutí a zapnutí" hľadaj najprv poradie udalostí.
 - `window._ov` nastavuj len synchrónne tesne pred `months()`/`month()`.
 - Stále bežiace animácie (`infinite`) nikdy nerob cez `left`, `width` ani podobné vlastnosti, len cez `transform` a `opacity`. Inak sa celá stránka prepočítava pri každom snímku a všetko ostatné seká. Platí to aj pre `color`, `filter` a `box-shadow` (pulzovanie dnešku je preto priesvitnosť hotovej žiary). Svetielko na službách mimo displeja vypína trieda `ofs` (`VIO`).
+- Samsung Internet v tmavom režime prefarbuje aj tmavé stránky. Appka sa bráni označením `color-scheme: only dark` (meta aj `:root`), nemeň ho na obyčajné `dark`. Istý vypínač na strane stránky Samsung nemá, pri starších verziách pomôže len nastavenie prehliadača alebo Chrome.
 - Rôzni používatelia majú rôzne lokálne nastavenia a staršiu cache. Admin funkcie over pre viac účtov.
