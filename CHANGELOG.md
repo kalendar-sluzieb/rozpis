@@ -4,6 +4,8 @@ Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej ve
 
 ## 0.8.279 – 31. 12. 2026
 
+[kód 5001696](https://github.com/kalendar-sluzieb/rozpis/tree/5001696)
+
 - Vzhľady sú dva: Klasický (predtým Dark) a Moderný (predtým Material). Predvolený je Moderný. Ak chceš Klasický, vyber si ho v Nastaveniach a ostane ti.
 - Prihlásení majú v rozbalenej hlavičke dlaždicu Dispozície.
 - Predvolené pozadie v Modernom je Space, vlastný výber sa pamätá.
