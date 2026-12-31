@@ -3,6 +3,7 @@
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
 ## 0.8.278 – 31. 12. 2026
+[kód e82b6f3](https://github.com/kalendar-sluzieb/rozpis/tree/e82b6f3)
 
 - **Nový vzhľad Material:** matné sklo v štýle iPhonu, nové bunky služieb s farebnou ikonkou, okná odsadené od okrajov a Nastavenia v skupinách (Nastavenia → Vzhľad).
 - **Nové pozadia pre Glass a Material:** Liquid a desať obrázkov, výber je prehľadná mriežka.
