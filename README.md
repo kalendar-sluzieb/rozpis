@@ -15,6 +15,8 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Pozadia Farebný sprej a Tehlová stena](#pozadie-sprej-a-tehly)
 - [Efekty skla v Sklenenom](#efekty-sklo)
 - [Pozadia Strižňa, Zvuková vlna a Svetlá štúdia](#pozadia-strizna-zvuk-svetla)
+- [Pozadie Aurora](#pozadie-aurora)
+- [Frost s farebnými bunkami](#frost-farebne-bunky)
 
 **Hlavička**  
 - [Plochý kruh](#hlavicka-kruh)
@@ -151,6 +153,28 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** každé pozadie zvlášť, je to jeden riadok v zozname `BGW`
 
 ![Pozadia Strižňa, Zvuková vlna a Svetlá štúdia](obrazky/pozadia-strizna-zvuk-svetla.jpg)
+
+<a id="pozadie-aurora"></a>
+### Pozadie Aurora
+
+- **Vetva:** [`archiv/pozadie-aurora`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/pozadie-aurora), krok `be2415d`
+- **Dátum:** 31. 12. 2026
+- **Čo to je:** Pohyblivé pozadie so zeleno-modrou polárnou žiarou (riadok `Aurora` v `BGW`), v appke bolo do verzie 0.8.277.
+- **Prečo skončila:** Majiteľ ho dal odstrániť, nahradili ho obrázkové pozadia.
+- **Dá sa z nej vytiahnuť:** shader polárnej žiary
+
+![Pozadie Aurora vo vzhľade Glass](obrazky/pozadie-aurora.jpg)
+
+<a id="frost-farebne-bunky"></a>
+### Frost s farebnými bunkami
+
+- **Vetva:** [`archiv/frost-farebne-bunky`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/frost-farebne-bunky), krok `962cf3f`
+- **Dátum:** 31. 12. 2026
+- **Čo to je:** Prvá podoba vzhľadu Frost: celé bunky služieb zafarbené, akcent v odtieni pozadia (žltkastý pri Liquid), tmavý stredný blok zbalenej hlavičky.
+- **Prečo skončila:** Farby textov a buniek nesedeli s Apple Materials, stredný blok nebol priesvitný.
+- **Dá sa z nej vytiahnuť:** akcent podľa pozadia, zafarbené bunky
+
+![Frost s farebnými bunkami, zoznam, kalendár a zbalená hlavička](obrazky/frost-farebne-bunky.jpg)
 
 ## Hlavička
 
