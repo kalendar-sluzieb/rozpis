@@ -2,6 +2,12 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.281 – 31. 12. 2026
+
+- Samsung Internet: karty, bunky, okná a pozadie majú v oboch vzhľadoch plný jas, predtým boli stlmené asi na polovicu.
+- Samsung Internet: biele ikonky už nie sú zošednuté a logá TV JOJ a 24 majú správne farby.
+- Samsung Internet: v Klasickom sa vrátilo šrafovanie dní bez služby, okraje kariet sú jemnejšie a okolo hlavičky a tlačidiel už nie je sivá žiara.
+
 ## 0.8.280 – 31. 12. 2026
 [kód 94c8501](https://github.com/kalendar-sluzieb/rozpis/tree/94c8501)
 
