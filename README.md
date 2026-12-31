@@ -17,6 +17,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Pozadia Strižňa, Zvuková vlna a Svetlá štúdia](#pozadia-strizna-zvuk-svetla)
 - [Pozadie Aurora](#pozadie-aurora)
 - [Frost s farebnými bunkami](#frost-farebne-bunky)
+- [Material so štítkami a žiarou](#material-stitky-ziara)
 
 **Hlavička**  
 - [Plochý kruh](#hlavicka-kruh)
@@ -175,6 +176,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** akcent podľa pozadia, zafarbené bunky
 
 ![Frost s farebnými bunkami, zoznam, kalendár a zbalená hlavička](obrazky/frost-farebne-bunky.jpg)
+
+<a id="material-stitky-ziara"></a>
+### Material so štítkami a žiarou
+
+- **Vetva:** [`archiv/material-stitky-ziara`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/material-stitky-ziara), krok `f221195`
+- **Dátum:** 31. 12. 2026
+- **Čo to je:** Vzhľad Material (vtedy Frost) s farebným štítkom služby nad menom, žiarou okolo stredného bloku a veľkými ukážkami pozadí s popismi.
+- **Prečo skončila:** Žiara a usporiadanie bunky nesedeli s Apple Materials, výber pozadí bol príliš dlhý.
+- **Dá sa z nej vytiahnuť:** farebné štítky služieb, výber pozadí s popismi
+
+![Zoznam, zbalená hlavička so žiarou a Nastavenia](obrazky/material-stitky-ziara.jpg)
 
 ## Hlavička
 
