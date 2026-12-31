@@ -18,6 +18,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Pozadie Aurora](#pozadie-aurora)
 - [Frost s farebnými bunkami](#frost-farebne-bunky)
 - [Material so štítkami a žiarou](#material-stitky-ziara)
+- [Pozadia Rainbow, Blossom a Python](#pozadia-rainbow-blossom-python)
 
 **Hlavička**  
 - [Plochý kruh](#hlavicka-kruh)
@@ -28,6 +29,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Riadok s logami](#hlavicka-loga-riadok)
 - [Logo pri počte služieb](#hlavicka-logo-pocty)
 - [Celé logo pri mesiaci](#hlavicka-logo-mesiac)
+- [Stredový blok v zbalenej hlavičke Material](#hlavicka-material-stredovy-blok)
 
 **Drobnosti**  
 - [Ikonky: káva, slnko, oblak, mesiac](#ikonky-kava-slnko)
@@ -188,6 +190,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 
 ![Zoznam, zbalená hlavička so žiarou a Nastavenia](obrazky/material-stitky-ziara.jpg)
 
+<a id="pozadia-rainbow-blossom-python"></a>
+### Pozadia Rainbow, Blossom a Python
+
+- **Vetva:** [`archiv/pozadia-rainbow-blossom-python`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/pozadia-rainbow-blossom-python), krok `fcc0419`
+- **Dátum:** 31. 12. 2026
+- **Čo to je:** Pohyblivá dúha a dva obrázky na pozadie (kvety a zelený had).
+- **Prečo skončila:** Vlastník ich v ponuke nechcel.
+- **Dá sa z nej vytiahnuť:** shader dúhy, obrázky v `bg/` aj s rozmazanými kópiami v `BGB`
+
+![Rainbow, Blossom a Python](obrazky/pozadia-rainbow-blossom-python.jpg)
+
 ## Hlavička
 
 <a id="hlavicka-kruh"></a>
@@ -293,6 +306,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 ![Celé logo pri mesiaci – detail](obrazky/hlavicka-logo-mesiac-detail.jpg)
 
 ![Celé logo pri mesiaci – prehľad obrazoviek](obrazky/hlavicka-logo-mesiac.jpg)
+
+<a id="hlavicka-material-stredovy-blok"></a>
+### Stredový blok v zbalenej hlavičke Material
+
+- **Vetva:** [`archiv/hlavicka-material-stredovy-blok`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-material-stredovy-blok), krok `fcc0419`
+- **Dátum:** 31. 12. 2026
+- **Čo to je:** Zbalená hlavička so svetlejším obdĺžnikom v strede, v ňom mesiac, služba a zostávajúci čas, po bokoch ikonky.
+- **Prečo skončila:** Obdĺžnik navyše bol zbytočný a celok pôsobil tmavo, nahradil ho riadok s mesiacom a služba priamo na skle.
+- **Dá sa z nej vytiahnuť:** rozloženie do jedného riadku
+
+![Zbalená hlavička so stredovým blokom](obrazky/hlavicka-material-stredovy-blok.jpg)
 
 ## Drobnosti
 
