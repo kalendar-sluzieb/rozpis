@@ -2,6 +2,16 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.282 – 31. 12. 2026
+[kód 2f7df82](https://github.com/kalendar-sluzieb/rozpis/tree/2f7df82)
+
+- Prechod medzi zoznamom a kalendárom je plynulý, hlavička a plávajúce tlačidlá už neuskočia a kalendár sa na konci nerozsvieti druhýkrát.
+- Po prvom otvorení sa neukáže nesprávny text, že ďalšia služba nie je naplánovaná, kým sa ďalší mesiac načítava.
+- V Modernom je čitateľný názov mesiaca na kresbe prázdneho mesiaca.
+- Samsung Internet: moje služby, dni so službou v kalendári, Dnes a farby pri exporte majú správne farby.
+- Samsung Internet: svetielko na časovej osi a žiara pri dnešku už nie sú čierne, vybraný mesiac v ponuke je zvýraznený.
+- Samsung Internet: v Klasickom je znova vidno šrafovanie dní bez služby, ukážky pozadí a náhľad exportovaného obrázka nie sú stlmené.
+
 ## 0.8.281 – 31. 12. 2026
 [kód d9e01a2](https://github.com/kalendar-sluzieb/rozpis/tree/d9e01a2)
 
