@@ -2,6 +2,18 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.278 – 31. 12. 2026
+
+- **Nový vzhľad Material:** matné sklo v štýle iPhonu, nové bunky služieb s farebnou ikonkou, okná odsadené od okrajov a Nastavenia v skupinách (Nastavenia → Vzhľad).
+- **Nové pozadia pre Glass a Material:** Liquid a desať obrázkov, výber je prehľadná mriežka.
+- **Hlavička sa vysúva a zasúva aj potiahnutím prstom,** uchopiť sa dá kdekoľvek, vo všetkých vzhľadoch. Pri tom sa plynule prelína a karty pod ňou stoja.
+- **Jednoduchší štvrtý riadok hlavičky:** krúžok s počtom voľných služieb, ťuknutie skočí na najbližšiu voľnú.
+- **Porovnať (admin):** jedno tlačidlo v hlavičke otvorí okno s prepínačom Rozpis a plán, Rozpis a dispo, Plán a dispo.
+- **Posun mesiacov:** potiahnutím a šípkami len na mesiace, ktoré už majú rozpis. Keď ďalší nie je, obsah sa len trochu posunie a pružne sa vráti.
+- **Rýchlejšia appka:** plynulejšie posúvanie, rýchlejšia zmena mesiaca, prepnutie na zoznam aj otvorenie Nastavení.
+- Hlavička má zreteľnejší spodný okraj, v texte o najbližšej službe už nie je meno.
+- **Preč:** pozadia Aurora a Rainbow, tri lupy a pôvodný štvrtý riadok v hlavičke, meno v texte „pracuješ o…“.
+
 ## 0.8.277 – 31. 12. 2026
 [kód 9c3b129](https://github.com/kalendar-sluzieb/rozpis/tree/9c3b129)
 
