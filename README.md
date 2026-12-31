@@ -30,6 +30,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Logo pri počte služieb](#hlavicka-logo-pocty)
 - [Celé logo pri mesiaci](#hlavicka-logo-mesiac)
 - [Stredový blok v zbalenej hlavičke Material](#hlavicka-material-stredovy-blok)
+- [Štvrtý riadok s tromi lupami](#hlavicka-tri-lupy)
 
 **Drobnosti**  
 - [Ikonky: káva, slnko, oblak, mesiac](#ikonky-kava-slnko)
@@ -317,6 +318,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** rozloženie do jedného riadku
 
 ![Zbalená hlavička so stredovým blokom](obrazky/hlavicka-material-stredovy-blok.jpg)
+
+<a id="hlavicka-tri-lupy"></a>
+### Štvrtý riadok s tromi lupami
+
+- **Vetva:** [`archiv/hlavicka-tri-lupy`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-tri-lupy), krok `402e933`
+- **Dátum:** 31. 12. 2026
+- **Čo to je:** V rozbalenej hlavičke percentá v krúžku, počet vyplnených, počet voľných s bodkou a tri lupy na porovnanie, každá otvárala vlastné okno. V Material šípka na zasúvanie.
+- **Prečo skončila:** Riadok bol preplnený a drobný, nahradila ho dlaždica voľných služieb a jedno tlačidlo Porovnať.
+- **Dá sa z nej vytiahnuť:** percentá v krúžku, priame lupy na každé porovnanie
+
+![Štvrtý riadok s tromi lupami](obrazky/hlavicka-tri-lupy.jpg)
 
 ## Drobnosti
 
