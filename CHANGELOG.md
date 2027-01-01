@@ -2,6 +2,11 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.287 – 1. 1. 2027
+
+- Karty dní v Modernom už neostanú priehľadné a nečitateľné. Stávalo sa to pri posúvaní s pozadím Underwater.
+- Keby karte podklad predsa chýbal alebo sa posunul, appka ho do pol sekundy sama opraví.
+
 ## 0.8.286 – 1. 1. 2027
 [kód d2a9781](https://github.com/kalendar-sluzieb/rozpis/tree/d2a9781)
 
