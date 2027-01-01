@@ -2,6 +2,21 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.288 – 1. 1. 2027
+[kód 6a5807c](https://github.com/kalendar-sluzieb/rozpis/tree/6a5807c)
+
+- Prepnutie do mini kalendára ide vždy na dnešný deň a zbalí horný panel. Karta dňa pod ním je stále otvorená, aj s 24kou.
+- Výber mesiaca aj všetky okná ponúkajú len mesiace, ktoré naozaj existujú. Pri potiahnutí ďalej obsah všade rovnako zapruží.
+- Zoznam aj mini kalendár sú bližšie k hornému panelu. Po skoku na deň sa predošlý deň celý skryje.
+- Kým v Modernom nie sú na obrazovke karty, napríklad pri otvorení appky, pozadie je rozmazané ako matné sklo.
+- Horný panel v Modernom má stále rovnaký tmavší odtieň, aj keď je pod ním len pozadie.
+- Okno otvorené nad iným oknom už pozadie nerozmazáva a nestmavuje dvakrát.
+- Porovnanie má nové názvy: Výmeny, Kontrola plánu a Všetky zmeny, s krátkym vysvetlením pod nimi. Vždy sa otvorí na Výmenách a stĺpce majú nové názvy aj poradie.
+- Detail mesiaca zvýrazní prihláseného človeka.
+- Nastavenia sa dajú zavrieť aj potiahnutím hore, keď sú posunuté celkom dole.
+- Prepínač Animácie sa volá Pohyblivé pozadia a zastaví už len pozadie.
+- **Preč:** prepínač na vypnutie všetkých animácií, v Modernom pôvodné logo 24 pri dni (v zozname je z neho kapsula so šípkou, v mini kalendári nie je) a zatvorenie karty dňa pod mini kalendárom.
+
 ## 0.8.287 – 1. 1. 2027
 [kód b171d3f](https://github.com/kalendar-sluzieb/rozpis/tree/b171d3f)
 
