@@ -2,6 +2,14 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.291 – 1. 1. 2027
+
+- V prehliadači Samsung Internet majú mať ikonky, fajky, krúžky a svetlé okraje rovnaké farby ako v ostatných prehliadačoch, v oboch vzhľadoch.
+- Karty dní sú odolnejšie proti chybe, pri ktorej občas chýbal kus karty a ostal po ňom tmavý obdĺžnik.
+- Jazyk sa prepne priamo na mieste. Appka sa pri tom znova nenačíta a Nastavenia ostanú otvorené tam, kde boli.
+- Tlačidlo Dnes má stále rovnaký symbol.
+- **Preč:** šípka na tlačidle Dnes, ktorá ukazovala smer k dnešku.
+
 ## 0.8.290 – 1. 1. 2027
 [kód 65c5084](https://github.com/kalendar-sluzieb/rozpis/tree/65c5084)
 
