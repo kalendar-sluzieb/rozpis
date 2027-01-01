@@ -40,6 +40,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Ikonky: káva, slnko, oblak, mesiac](#ikonky-kava-slnko)
 - [Ikonky: prázdne slnko, plné slnko, mesiac](#ikonky-slnko-mesiac)
 - [Dnes a Hore v jednom tlačidle](#tlacidlo-dnes-hore-spolu)
+- [Šípka smeru na tlačidle Dnes](#tlacidlo-dnes-sipka)
 - [Sunset podľa hodiny](#pozadie-sunset-podla-hodiny)
 - [Značky rozdielov pri dňoch](#porovnanie-znacky-pri-dnoch)
 - [Prepínač porovnávania a počet rozdielov](#porovnanie-prepinac-a-pocet)
@@ -417,6 +418,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** prepínanie textu a ikonky s oneskorením, aby druhé ťuknutie netrafilo iné tlačidlo (`#tdb`, `set`, `upd`)
 
 ![Dnes a Hore v jednom tlačidle, štyri stavy](obrazky/tlacidlo-dnes-hore-spolu.jpg)
+
+<a id="tlacidlo-dnes-sipka"></a>
+### Šípka smeru na tlačidle Dnes
+
+- **Vetva:** [`archiv/tlacidlo-dnes-sipka`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/tlacidlo-dnes-sipka), krok `40a8d07`
+- **Dátum:** 1. 1. 2027
+- **Čo to je:** Ikonka na tlačidle Dnes ukazovala šípkou, ktorým smerom je dnešok. Terčík bol len vtedy, keď bol dnešok na displeji.
+- **Prečo skončila:** Vlastník chce stále ten istý symbol.
+- **Dá sa z nej vytiahnuť:** zistenie smeru k dnešku (`dirT`), otáčanie šípky (`#tdb.up`)
+
+![Šípka smeru na tlačidle Dnes v Modernom a Klasickom: na dnešku, pod ním, v inom mesiaci](obrazky/tlacidlo-dnes-sipka.jpg)
 
 <a id="pozadie-sunset-podla-hodiny"></a>
 ### Sunset podľa hodiny
