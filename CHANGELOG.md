@@ -2,6 +2,15 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.289 – 1. 1. 2027
+
+- Plávajúce tlačidlá sa po 1,5 sekundy bez pohybu samy skryjú. Ukážu sa pri posúvaní alebo po ťuknutí na obrazovku. Vypnúť sa to dá v Nastaveniach prepínačom Automaticky skrývať.
+- Presunuté plávajúce tlačidlá pri rýchlom posúvaní stoja na mieste. Hore sa vysunie nad Dnes a nepohne ním.
+- Hore a Dnes majú v Nastaveniach jeden spoločný prepínač.
+- Ikonka prepínania zobrazenia ukazuje to, na čo prepne: v zozname dní kalendár, v mini kalendári zoznam.
+- Ukážky pozadí v Nastaveniach sú malé a v jednom riadku.
+- **Preč:** pozadia Dark a Bliss v Modernom a samostatné prepínače Hore a Dnes. Kto mal Dark alebo Bliss, má teraz Space.
+
 ## 0.8.288 – 1. 1. 2027
 [kód 6a5807c](https://github.com/kalendar-sluzieb/rozpis/tree/6a5807c)
 
