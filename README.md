@@ -21,6 +21,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Pozadia Rainbow, Blossom a Python](#pozadia-rainbow-blossom-python)
 - [Vzhľad Glass](#vzhlad-glass)
 - [Pozadia Ambient, Dusk, Alps, Mosaic a Vortex](#pozadia-ambient-a-obrazky)
+- [Pozadia Sunset, Neon a tmavé Underwater](#pozadia-sunset-neon)
 
 **Hlavička**  
 - [Plochý kruh](#hlavicka-kruh)
@@ -225,6 +226,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** shader `BGS`, kreslenie loga `bgLogo`, obrázky v `bg/` aj s rozmazanými kópiami v `BGB`
 
 ![Ambient, Dusk, Alps, Mosaic a Vortex](obrazky/pozadia-ambient-a-obrazky.jpg)
+
+<a id="pozadia-sunset-neon"></a>
+### Pozadia Sunset, Neon a tmavé Underwater
+
+- **Vetva:** [`archiv/pozadia-sunset-neon`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/pozadia-sunset-neon), krok `445c9e0`
+- **Dátum:** 1. 1. 2027
+- **Čo to je:** Stály západ slnka s pomalými oblakmi, obrázok neónových trubíc a pôvodné tmavé Underwater. V appke boli do verzie 0.8.284, obrázkové pozadia vtedy ešte stáli.
+- **Prečo skončila:** Vlastník Sunset a Neon v ponuke nechcel, Underwater chcel oveľa svetlejšie a azúrové, ostatné v pohybe.
+- **Dá sa z nej vytiahnuť:** shadery v `BGW` (Sunset, Underwater), `bg/neon.webp` s kópiou v `BGB`, stojace obrázky cez `bgImg`, príklon farby pozadia k službe (`bgTint`)
+
+![Sunset, Neon a tmavé Underwater](obrazky/pozadia-sunset-neon.jpg)
 
 ## Hlavička
 
