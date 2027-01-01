@@ -144,9 +144,92 @@ Pri zmene, ktorá sa netýka appky (napr. tento súbor), sa verzia nezvyšuje.
 - ID plánu je známe až po `vaultOpen`, skôr sa plán načítať nedá. Pri chybách typu „funguje až po vypnutí a zapnutí" hľadaj najprv poradie udalostí.
 - `window._ov` nastavuj len synchrónne tesne pred `months()`/`month()`.
 - Stále bežiace animácie (`infinite`) nikdy nerob cez `left`, `width` ani podobné vlastnosti, len cez `transform` a `opacity`. Inak sa celá stránka prepočítava pri každom snímku a všetko ostatné seká. Platí to aj pre `color`, `filter` a `box-shadow` (pulzovanie dnešku je preto priesvitnosť hotovej žiary). Svetielko na službách mimo displeja vypína trieda `ofs` (`VIO`).
-- Samsung Internet v tmavom režime prefarbuje svetlé plochy na čierne, stlmuje obrázky a ikonky a `color-scheme` ignoruje (merané na telefóne vlastníka, verzia 31), aj `only dark`, ktoré tu ostáva pre ostatné prehliadače. Presné farby nechá len pri `<canvas>`, WebGL, bielom texte, `paint()` a prechode ako výplni v SVG. Presné je len ako jediná vrstva; dve vrstvy, `padding-box` a rámik spolu s oblými rohmi ju stlmia presne na polovicu. Prvky s rámikom preto kreslí s dvojnásobným jasom (`--pk` 2, podľa pravidiel s `border` ho nastavuje `bk`). Logá `.brl` a `.wlg` nahrádza plátnom (`svC`), 24 v `.dkb` kreslí `paint(l24)` (je v každom dni, plátna spomaľovali), veľké tvary v SVG prefarbí aj s prechodom. Kópie prvkov s vypočítanými štýlmi (`SNP`, `VMP`, `dkTog`, `.hbp`) musia preberať aj `--pb` a `--pk`, inak počas animácie stratia výplň; podklad `.hbp` je plátno. Aj jediná vrstva `paint()` bez rámika býva stlmená na polovicu podľa polohy na displeji (ľavý stĺpec áno, pravý nie), kruhové prechody obracia na čierne a tmavý text na bielej prefarbí. Vlastné služby, dni so službou v mini kalendári, štítok Dnes, dnešný deň (aj s textom) a krúžky farieb pri exporte majú preto výplň z malých plátien (`sf`, `sfT`, trieda `sfc`) a svetielko na osi je plátno `sfk`. Kruhové prechody kreslí tiež `paint(pb)`. **Čo letí cez displej, musí byť na plátne:** `paint()` počas pohybu mení jas a farebný text nie je presný. Celé prihlásenie (koleso `.pit`, stred `.wc`, kruh `.lga` aj s fajkou, klávesy, bodky PIN-u) a skratku `.sl` v hlavičke preto kreslí `sfG`, farebné mená a písmeno `sfX`, letiaci kruh `lgCv`, guličky v `dpFly` sú tiež plátna. Plátno sa vkladá ako prvé dieťa, v štýloch preto používaj `:first-of-type`, nie `:first-child`. Kontrola: zostava, v ktorej `paint()` kreslí s jasom 0,12, hneď ukáže, čo na plátne nie je. Klon s vypočítanými štýlmi z práve prekresleného obsahu si najprv vypýtaj cez `_sf(prvok)`. Do plátna sa prekresľujú aj ukážky pozadí, náhľad exportovaného obrázka a kresba prázdneho mesiaca (`sfV`). Vybraný mesiac v ponuke a vybrané meno majú v Samsungu tmavšiu výplň s bielym textom. Tmavé tiene a okraje zosvetľuje: čierne tiene sa vynechajú (`sd`) a v Klasickom je `--line` priesvitná. Pozadie `body` sa cez `paint()` na celú stránku neprenesie, kreslí ho `html`. Preto sa len preň (`SI`, blok nad `hap`) všetky pozadia v štýloch prepíšu na `paint(pb)` s pôvodnou hodnotou v `--pb`, obrázky pozadia sú plátna (`siC`, `cloneNode` ich dokreslí aj do kópií) a biele ikonky majú prechod `#siw` (len od verzie 31, staršie by ho mohli stmaviť na čierno). Svetlá plocha s tmavým textom musí mať `color` v tom istom pravidle, vtedy sa vynechá, inak by bol biely text na bielej. Chromium s núteným stmavením (`--enable-features=WebContentsForceDark --blink-settings=forceDarkModeEnabled=true,forceDarkBackgroundBrightnessThreshold=60`, `colorScheme:'light'`, `only dark` nahradené za `dark`) to napodobní len približne, stlmenie nie.
+- **Samsung Internet** v tmavom režime prefarbuje stránku po svojom. Pred každou zmenou farieb, pozadí, kariet, ikoniek alebo animácií si prečítaj časť 12. Pozadie `body` sa cez `paint()` na celú stránku neprenesie, kreslí ho `html`.
 - Nič nesmie pri animácii presiahnuť šírku displeja: prehliadač na telefóne dočasne roztiahne stránku (`innerWidth` narastie) a hlavička aj plávajúce tlačidlá uskočia. Letiacu kartu preto oreže `#days` roztiahnutý po okraje displeja (`jsEdge`, trieda `jso`, spoločné pre zmenu mesiaca aj zobrazenia). Orezanie nikdy nedávaj na rodiča `.app`, je užší než karty a hlavička a odreže im okraje. Po jej skončení sa nabiehacie animácie kalendára hneď ukončia (`finish`), inak by sa prehrali druhýkrát.
 - Na vysokom displeji sa stránka s mini kalendárom nedá posúvať a `ScrollTimeline` vtedy nepôsobí. Podklad karty (`mtSync`) preto musí mať rovnakú polohu aj v `style.transform`, inak ostane karta jednoliato tmavá. Mini kalendár testuj aj na výške 1000 px.
 - Pri zmene mesiaca sa hýbe priame dieťa `#days` (v mini kalendári `#mcv`), nie karta v ňom, polohu podkladu rátaj od neho. Úvodné rozsvietenie kalendára (`vfade`) má len trieda `anim`, inak ho prehrajú aj kópie. Kópie pri prepnutí zobrazenia (`vmCal`, `vmDays`) sú `position:fixed`, lebo výška dní sa po prvej snímke mení a stránka sa posunie.
 - Karty mini kalendára v Modernom majú stmavenie len 0,7 z kariet v zozname (chce to vlastník).
 - Rôzni používatelia majú rôzne lokálne nastavenia a staršiu cache. Admin funkcie over pre viac účtov.
+
+## 12. Samsung Internet: ako obísť stmavovanie
+
+Samsung Internet v tmavom režime sám prefarbuje stránky, aj keď sú už tmavé. Bez ochrany má appka čierne bunky, stlmené farby a šedé ikonky. Všetko tu je zistené z testov a snímok na telefóne vlastníka (Samsung Internet 31, jadro Chrome 148). **Postup pri každej zmene vzhľadu: 12.4 a 12.5.**
+
+### 12.1 Čo prehliadač robí
+
+| Čo je v CSS alebo HTML | Čo s tým spraví |
+|---|---|
+| `color-scheme`, aj `only dark` | Ignoruje. V kóde ostáva pre ostatné prehliadače, ochranu nenahrádza. |
+| `background-color`, CSS prechody, kruhové prechody | Svetlé a sýte plochy stmaví alebo obráti na čierne, priesvitná biela (sklo) zmizne. |
+| `<img>`, `url()` v pozadí, `data:` obrázky | Stlmí, biela má asi polovičný jas. |
+| `box-shadow` | Čierny tieň zosvetlí na sivú žiaru, biely krúžok (`inset 0 0 0 1.5px`) zošedivie. |
+| `border-color` | Tmavé okraje zosvetlí, preto je `--line` v Klasickom priesvitná. |
+| Text | Biely nechá. Tmavý zosvetlí, farebný mierne posunie. Tmavý text na bielej ploche je preto nečitateľný. |
+| SVG `stroke` a `fill` farbou | Stlmí aj biele ikonky, veľké tvary prefarbí vrátane prechodov. |
+
+### 12.2 Čo nechá na pokoji
+
+1. **`<canvas>`** (2D aj WebGL). Jediný spôsob, ktorý je presný vždy: pri každej veľkosti, polohe aj počas pohybu.
+2. **Čistý biely text.**
+3. **Prechod ako výplň malej ikonky v SVG** (`stroke:url(#siw)`), len od verzie 31. Staršie ho môžu zmeniť na čierny, preto sa pre ne nezapína.
+4. **CSS `paint()`** (Paint Worklet) len s podmienkami:
+   - musí byť jediná vrstva pozadia. Dve vrstvy alebo `padding-box` majú presne polovičný jas,
+   - s rámikom a oblými rohmi má presne polovičný jas, preto sa kreslí dvojnásobným (`--pk:2`),
+   - bez rámika býva tiež polovičný: pri vysokých kartách (asi od 150 px, nižšie vedľa nich sú v poriadku) a niekedy podľa polohy na displeji. Dopredu sa to určiť nedá,
+   - počas pohybu cez displej mení jas.
+
+Preto platí: **drobné stojace plochy cez `paint()` (rieši sa samo), všetko veľké, výrazné, susediace s rovnakými kartami alebo pohyblivé cez `<canvas>`.**
+
+### 12.3 Ako je to urobené v `index.html`
+
+Všetko beží len pri `SI` (rozpoznaný Samsung Internet). V ostatných prehliadačoch sa nesmie zmeniť nič.
+
+- **Automatický prepis štýlov** (blok s `registerPaint('pb')`): `all` prejde všetky pravidlá a `fix` zmení `background` na `paint(pb)`, pôvodná hodnota ide do `--pb`. Platí aj pre štýly v atribúte `style` (`inl`, aj pri prvkoch pridaných neskôr). `bk` nastaví `--pk` podľa rámika, `sd` vyhodí čierne tiene. Bežné nové CSS teda netreba upravovať.
+- **Čo `fix` vynechá** (`no`, `dk`): `url()`, `conic-gradient`, `currentcolor`, opakovanie a `center`, pozadie s veľkosťou za lomkou a pravidlá s tmavým textom. Také pozadie ostane prehliadaču, treba ho riešiť plátnom.
+- **Plátna pre vybrané prvky** (`sfA` ich hľadá podľa `MQ`, sleduje pribúdanie prvkov aj zmeny tried):
+
+| Funkcia, zoznam | Na čo je |
+|---|---|
+| `sf` (`.s.me`, `.mc-d.h`, `.stg-dot`) | Vlastné služby, dni so službou, krúžky farieb. Svetielko na osi je `.sfk`. |
+| `sfT` (`MT`) | Štítok Dnes a dnešný deň: biela plocha aj s tmavým textom na jednom plátne, pôvodný text je priehľadný. |
+| `sfW` (`WQ`) | Karty v oknách: plátno 2×2, v Klasickom zvislý prechod 2×64, roztiahnuté na celú kartu. |
+| `sfR` (`RQ`) | Krúžok okolo môjho mena v dispozíciách. |
+| `sfG` (`GQ`), `sfX` (`TQ`) | Celé prihlásenie a skratka služby v hlavičke, farebné mená a písmená v nich. |
+| `sfV` | Ukážky pozadí, náhľad exportovaného obrázka, kresba prázdneho mesiaca. |
+| `siC` | Obrázok pozadia a jeho rozmazaná kópia v kartách ako plátno. |
+| `svC` | Logá `.brl` a `.wlg`. Logo 24 v dňoch kreslí `paint(l24)`, plátien by bolo priveľa. |
+| `lgCv`, `dpFly`, podklad `.hbp` | Letiaci kruh po prihlásení, letiace guličky, hlavička pri zasúvaní. |
+
+- **Kópie prvkov:** `cloneNode` je upravený, aby skopíroval aj obsah plátien. Kópie s vypočítanými štýlmi (`SNP`, `VMP`) musia preberať `--pb` a `--pk`.
+
+### 12.4 Postup pri novom alebo zmenenom prvku
+
+1. **Malá stojaca plocha** (čip, tlačidlo, bunka do asi 100 px výšky): obyčajné CSS, jedna vrstva pozadia. Nič viac netreba.
+2. **Karta alebo plocha, ktorá môže byť vysoká, alebo viac rovnakých kariet pod sebou:** pridaj selektor do `WQ`.
+3. **Sýta alebo svetlá plocha, na ktorej záleží** (farba služby, vybraný stav): plátno cez `sf`, teda do `MQ` s vlastnou vetvou.
+4. **Čokoľvek, čo letí cez displej:** celé na plátne, aj farebný text (`GQ`, `TQ`). `paint()` ani CSS farba nestačia.
+5. **Tmavý text na svetlej ploche:** v Samsungu radšej tmavšia výplň s bielym textom (ako vybraný mesiac), inak plocha aj text na jednom plátne (`sfT`). `color` daj do toho istého pravidla ako `background`, podľa toho to spozná `dk`.
+6. **Obrázok:** `siC(adresa)` alebo `sfV`, nikdy len `<img>` či `url()`.
+7. **Biela ikonka v Modernom:** pridaj jej rodiča k pravidlu so `stroke:url(#siw)`. Priesvitnosť rieš cez `stroke-opacity`, nie farbou. Väčšie logo cez `svC`.
+8. **Krúžok alebo obrys:** nie cez `box-shadow`, ale plátno (`sfR`, `cvF`).
+
+Zásady pre plátna:
+
+- Jednofarebná výplň stačí ako plátno 2×2 roztiahnuté cez CSS, rohy oreže `border-radius:inherit`. Plátno v plnej veľkosti rob len pre text, okraj a tvary.
+- Trieda `sfc`, `position:absolute`, `z-index:-1`, rodič má `position:relative` a `isolation:isolate` a vypnuté pôvodné pozadie.
+- Vkladá sa ako prvé dieťa. V štýloch preto používaj `:first-of-type`, nie `:first-child`, a mysli na to pri `children[0]` a `firstElementChild`.
+- Musí sa prekresliť pri zmene vzhľadu, stavu a veľkosti (kľúč `e._sf`, `RO`). Farbu čítaj z `--pb`, lebo `background` je už prepísaný.
+- Obsah, z ktorého sa hneď robí kópia, najprv spracuj cez `_sf(prvok)`.
+- Nedávaj plátno do každej bunky rozpisu, stovky plátien spomalia posúvanie. Mimo displeja sa dorábajú postupne.
+- Farby neladiť zosvetľovaním „od oka". Dvojnásobný jas patrí len plochám s rámikom (`--pk`), inde by boli v časti prípadov presvietené.
+
+### 12.5 Ako to otestovať
+
+Skutočné stmavenie sa mimo telefónu napodobniť nedá, over preto tri veci a na konci si vypýtaj snímku od vlastníka.
+
+1. **Zhoda s Chrome:** rovnaká obrazovka s bežným `userAgent` a s `SamsungBrowser/31.0` v ňom. Musia vyzerať rovnako, v oboch vzhľadoch (cez `http://localhost`, inak `paint()` nefunguje).
+2. **Zostava so stlmeným `paint()`**, najužitočnejšia kontrola: `sed "s/k=+P.get('--pk')||1/k=.12/" index.html > kópia/index.html`. Čo v nej stmavne, to kreslí `paint()` a Samsung to môže stlmiť. Veľké, výrazné a letiace prvky musia ostať rovnaké. Pri animáciách kontroluj snímky počas pohybu, nielen výsledok.
+3. **Nútené stmavenie v Chromiu** na hľadanie tmavého textu na tmavej ploche: `--enable-features=WebContentsForceDark --blink-settings=forceDarkModeEnabled=true,forceDarkBackgroundBrightnessThreshold=60`, `colorScheme:'light'` a `only dark` nahradené za `dark`. Je to len približné, stlmenie na polovicu neukáže.
+4. **Snímka z telefónu:** porovnaj farbu karty a medzery vedľa nej. Ak je rozdiel medzi nimi polovičný oproti susednej karte, je to stlmený `paint()` a prvok patrí na plátno.
+
+Pri novej neznámej chybe nehádaj po jednej verzii: urob testovaciu stránku s viacerými spôsobmi kreslenia tej istej farby vedľa seba, vlastník ju otvorí v Samsung Internete a pošle snímku.
