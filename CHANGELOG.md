@@ -2,6 +2,11 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.284 – 1. 1. 2027
+
+- Samsung Internet: karty v dispozíciách, Porovnaní, Detaile mesiaca, Nastaveniach a Zozname zmien majú rovnaké pozadie bez ohľadu na výšku.
+- Samsung Internet: krúžok okolo tvojho mena v dispozíciách, krížik a šípky v oknách majú správnu farbu.
+
 ## 0.8.283 – 31. 12. 2026
 [kód 2456496](https://github.com/kalendar-sluzieb/rozpis/tree/2456496)
 
