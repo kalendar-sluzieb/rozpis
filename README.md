@@ -42,6 +42,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Sunset podľa hodiny](#pozadie-sunset-podla-hodiny)
 - [Značky rozdielov pri dňoch](#porovnanie-znacky-pri-dnoch)
 - [Prepínač porovnávania a počet rozdielov](#porovnanie-prepinac-a-pocet)
+- [Logo 24 v Modernom a prepínač Animácie](#drobnosti-logo-24-a-animacie)
 - [Text pri prihlásení](#text-prihlasenia)
 - [Nové ikony appky](#ikona-appky)
 
@@ -437,6 +438,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** skákanie po dňoch s rozdielom ťuknutím na počet (`cmpJump`), fajka pri zhode, preškrtnutý kruh, keď nie je s čím porovnať
 
 ![Prepínač porovnávania a počet rozdielov v hlavičke](obrazky/porovnanie-prepinac-a-pocet.jpg)
+
+<a id="drobnosti-logo-24-a-animacie"></a>
+### Logo 24 v Modernom a prepínač Animácie
+
+- **Vetva:** [`archiv/drobnosti-logo-24-a-animacie`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/drobnosti-logo-24-a-animacie), krok `b171d3f`
+- **Dátum:** 1. 1. 2027
+- **Čo to je:** Posledná verzia (0.8.287) s malým logom 24 pri dni v Modernom aj pod mini kalendárom, s prepínačom Animácie, ktorý vypol všetky animácie, a s kartou dňa pod mini kalendárom, ktorá sa dala zavrieť.
+- **Prečo skončila:** Logo neladilo s Moderným vzhľadom a pod mini kalendárom nebolo na čo ťukať. Prepínač teraz zastaví len pozadie a karta dňa má byť stále otvorená.
+- **Dá sa z nej vytiahnuť:** logo 24 v sivej (`--br24j`), vypnutie všetkých animácií (`applyAn`), zatvorenie karty dňa (`mcSel`)
+
+![Logo 24 v Modernom a prepínač Animácie](obrazky/drobnosti-logo-24-a-animacie.jpg)
 
 <a id="text-prihlasenia"></a>
 ### Text pri prihlásení
