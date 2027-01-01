@@ -70,7 +70,7 @@ Používa sa hlavne na telefóne (Android Chrome, iPhone Safari, PWA na ploche).
 ## 7. Funkcie
 
 - **Otvorenie:** vždy dnešný mesiac a deň. Neexistujúci, nedohľadaný a nenačítaný mesiac má vlastnú obrazovku `emptyHTML(t,k)` (kalendár so skutočným rozložením dní), spoločnú pre rozpis aj Detail mesiaca.
-- **Zobrazenia:** kalendár a zoznam dní, pripnutá hlavička, mini kalendár.
+- **Zobrazenia:** kalendár a zoznam dní, pripnutá hlavička, mini kalendár. Ikonka prepínača ukazuje to zobrazenie, na ktoré prepne (chce to vlastník).
 - **Medzera pod hlavičkou:** v zozname aj v mini kalendári 12 px ako medzi kartami, v Klasickom 20 px kvôli šípke (`#days` `margin-top`), väčšiu vlastník nechce. Po skoku na deň je ešte menšia (`dGap`, `hbOff`), aby sa predošlý deň celý skryl pod hlavičku. Keď vlastník povie „klasické zobrazenie“, myslí zoznam dní, nie vzhľad Klasický.
 - **Karta dňa pod mini kalendárom** je vždy otvorená (chce to vlastník): `mcSel` výber nikdy neruší, mesiac bez mojich služieb má vybraný prvý deň. 24ka je v nej vždy vysunutá a logo nie je tlačidlo (`deskFix`, trieda `fx`).
 - **Voľná služba v mini kalendári:** svietiaca bodka v rohu dňa (`.mc-t em.fr`). Text v rámiku do bunky nepatrí, nezmestí sa.
