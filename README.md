@@ -22,6 +22,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Vzhľad Glass](#vzhlad-glass)
 - [Pozadia Ambient, Dusk, Alps, Mosaic a Vortex](#pozadia-ambient-a-obrazky)
 - [Pozadia Sunset, Neon a tmavé Underwater](#pozadia-sunset-neon)
+- [Pozadia Dark a Bliss](#pozadia-dark-bliss)
 
 **Hlavička**  
 - [Plochý kruh](#hlavicka-kruh)
@@ -238,6 +239,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** shadery v `BGW` (Sunset, Underwater), `bg/neon.webp` s kópiou v `BGB`, stojace obrázky cez `bgImg`, príklon farby pozadia k službe (`bgTint`)
 
 ![Sunset, Neon a tmavé Underwater](obrazky/pozadia-sunset-neon.jpg)
+
+<a id="pozadia-dark-bliss"></a>
+### Pozadia Dark a Bliss
+
+- **Vetva:** [`archiv/pozadia-dark-bliss`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/pozadia-dark-bliss), krok `6a5807c`
+- **Dátum:** 1. 1. 2027
+- **Čo to je:** Jednofarebné tmavé pozadie a zelená lúka s plávajúcimi oblakmi, vlniacou sa trávou a tieňmi. V Modernom boli do verzie 0.8.288.
+- **Prečo skončila:** Vlastník ich vo výbere pozadí nechcel.
+- **Dá sa z nej vytiahnuť:** shader Bliss v `BGW` (miesto 16), obrázky `bg/bliss.webp` a `bg/bliss-s.webp`, kópia v `BGB`, Dark je miesto 0 vo `WP()`
+
+![Dark a Bliss](obrazky/pozadia-dark-bliss.jpg)
 
 ## Hlavička
 
