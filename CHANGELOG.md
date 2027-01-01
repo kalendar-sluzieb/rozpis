@@ -2,6 +2,12 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.290 – 1. 1. 2027
+
+- Appka je aj po anglicky. Jazyk sa prepína v Nastaveniach v sekcii Jazyk, predvolená ostáva slovenčina. Zoznam zmien je len po slovensky.
+- Symbol 24 s čiarou, ktorý zasúva redakciu 24ky, je presne v strede spodnej časti karty dňa a už sa netlačí na službu nad ním.
+- Tlačidlo Hore a Dnes má stále rovnaký plný tvar. Kým si celkom hore, je v ňom len Dnes, po posunutí sa plynule presunie nižšie a pribudne Hore.
+
 ## 0.8.289 – 1. 1. 2027
 [kód 796b869](https://github.com/kalendar-sluzieb/rozpis/tree/796b869)
 
