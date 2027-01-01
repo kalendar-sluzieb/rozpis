@@ -1208,7 +1208,7 @@ html.fr:not(.noan):not(#_#_#_#_){
 </div>
 <script>
 const ALL={};
-const VERSION='0.8.285';setTimeout(()=>{document.getElementById('ver').textContent='verzia '+VERSION});const SC={'RN/TS':'b','SP1':'g','SP2':'g','SP3':'g','SP/RN':'p','TS/SP/RN':'p','24R #1':'rd','24R #2':'rd','24S':'rd','24P':'rd'};const slN=t=>String(t).replace(/ #\d$/,'');const DAYFULL={pi:'piatok',so:'sobota',ne:'nedeľa',po:'pondelok',ut:'utorok',st:'streda','št':'štvrtok'};let cur=null,who=null;const CC={b:'var(--b)',g:'var(--g)',y:'var(--y)',p:'var(--p)',w:'var(--w)',o:'var(--o)',r:'var(--r)'};
+const VERSION='0.8.286';setTimeout(()=>{document.getElementById('ver').textContent='verzia '+VERSION});const SC={'RN/TS':'b','SP1':'g','SP2':'g','SP3':'g','SP/RN':'p','TS/SP/RN':'p','24R #1':'rd','24R #2':'rd','24S':'rd','24P':'rd'};const slN=t=>String(t).replace(/ #\d$/,'');const DAYFULL={pi:'piatok',so:'sobota',ne:'nedeľa',po:'pondelok',ut:'utorok',st:'streda','št':'štvrtok'};let cur=null,who=null;const CC={b:'var(--b)',g:'var(--g)',y:'var(--y)',p:'var(--p)',w:'var(--w)',o:'var(--o)',r:'var(--r)'};
 const $=id=>document.getElementById(id);
 const LDW=`<div class="ldw"><span>Načítava sa…</span><div class="lb" aria-hidden="true">${"<i></i>".repeat(8)}</div></div>`,LOADER=`<div class="ldr" role="status" aria-label="Načítava sa"><div class="lb">${"<i></i>".repeat(8)}</div></div>`;
 const CAL_SVG='<svg class="ci" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4.5"/><path d="M3 10.5h18M8 3v4M16 3v4"/></svg>';
@@ -1498,12 +1498,47 @@ async function shareMonth(btn){const K=window.EXM&&ALL[window.EXM]?window.EXM:cu
  if(lb){lb.textContent=done?'Skopírované ✓':'Nepodarilo sa skopírovať';setTimeout(()=>{lb.textContent=old},1800)}hap(8)}
 const IMG_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;color:var(--acc)" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>';
 function closeImg(){const s=document.getElementById('imgov');if(!s)return;s.classList.remove('on');shBack();setTimeout(()=>{const i=s.querySelector('img');if(i)URL.revokeObjectURL(i.src);s.remove()},RM?0:340)}
+// obrázok vo vzhľade Moderný: vybrané pozadie, matné karty dní a bunky ako v zozname
+async function imgFr(D,t24){const mk=(w,h)=>{const q=document.createElement('canvas');q.width=Math.max(1,Math.round(w));q.height=Math.max(1,Math.round(h));return q},de=document.documentElement,cs=getComputedStyle(de),v=n=>cs.getPropertyValue('--'+n).trim(),
+  dn=['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'],F=getComputedStyle(document.body).fontFamily,wp=WP(),G=[];
+ for(const r of D.rows){const S=r.items.filter(s=>!s.off&&s.n===ja);if(S.length)G.push([r.d,S])}
+ const W=1080,M=36,CH=104,CG=12,PD=14,GP=14,HD=232,ho=S=>2*PD+S.length*(CH+CG)-CG,n=G.reduce((a,g)=>a+g[1].length,0),FT=132,H=HD+40+G.reduce((a,g)=>a+ho(g[1])+GP,0)+FT+M,
+  q=mk(W,H),c=q.getContext('2d'),cover=(i,w,h)=>{const k=Math.max(W/w,H/h);c.drawImage(i,(W-w*k)/2,(H-h*k)/2,w*k,h*k)},
+  rr=(x,y,w,h,r)=>{r=Array.isArray(r)?r:[r,r,r,r];c.beginPath();c.moveTo(x+r[0],y);c.arcTo(x+w,y,x+w,y+h,r[1]);c.arcTo(x+w,y+h,x,y+h,r[2]);c.arcTo(x,y+h,x,y,r[3]);c.arcTo(x,y,x+w,y,r[0]);c.closePath()},
+  tx=(t,x,y,f,col,al)=>{c.font=f+' '+F;c.fillStyle=col||'#fff';c.textAlign=al||'left';c.fillText(t,x,y)},W6='rgba(255,255,255,.6)',
+  load=async u=>{const i=new Image();i.src=u;await i.decode();return i};
+ try{await Promise.all(['300','400','600','700'].map(w=>document.fonts.load(w+' 40px '+F,'Služby 0123 ľščťž')))}catch(e){}
+ c.imageSmoothingQuality='high';c.fillStyle='#000';c.fillRect(0,0,W,H);
+ let fa=+v('fa')||.5;const b=BGW[wp],lq=de.classList.contains('lq');
+ if(b[3]){const [u,,f]=BGB[b[3]];fa=f;let i;try{i=await load(`bg/${b[3]}.webp`)}catch(e){i=await load('data:image/webp;base64,'+u)}cover(i,i.naturalWidth,i.naturalHeight)}
+ else if(wp){const N=bgGL.length<6,g=window._bgNo?null:N?bgGL(W,H,[1,1],null,b[1]):bgGL(W,H,null,.5,.56,b[1]);if(g){g.draw(N?_bgt:_bgM?_bgM.t:20,wp===6?[0,0,0,0]:typeof _bgC>'u'?[0,0,0,0]:_bgC);c.drawImage(g.C,0,0);g.g.getExtension('WEBGL_lose_context')?.loseContext()}else for(const e of document.querySelectorAll('#jbg canvas')){c.globalAlpha=+getComputedStyle(e).opacity;cover(e,e.width,e.height);c.globalAlpha=1}}
+ // rozmazaná kópia pozadia pod karty: postupné zmenšenie a zväčšenie, Safari nemá filter v plátne
+ let B=q;if(wp){const st=(s,w,h)=>{const d=mk(w,h),x=d.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,d.width,d.height);return d},z=[];for(let w=W;w>16;w/=2)z.push(w);for(const w of z.slice(1))B=st(B,w,H*w/W);for(const w of z.slice(0,-1).reverse())B=st(B,w,H*w/W)}
+ const gl=(x,y,w,h,r,k,e)=>{c.save();rr(x,y,w,h,r);c.clip();if(wp)c.drawImage(B,0,0,W,H);c.fillStyle=!wp?'rgba(255,255,255,.085)':lq?`rgba(0,0,0,${fa*k})`:`rgba(30,32,38,${.5*k})`;c.fillRect(x,y,w,h);if(e){c.fillStyle='rgba(255,255,255,.09)';c.fillRect(x,y,w,h)}c.restore()};
+ c.textBaseline='alphabetic';if('letterSpacing' in c)c.letterSpacing='-.5px';
+ // hlavička
+ c.save();c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=60;c.shadowOffsetY=16;c.fillStyle='#000';rr(0,0,W,HD,[0,0,76,76]);c.fill();c.restore();gl(0,0,W,HD,[0,0,76,76],lq?1:.6,1);
+ tx('Moje služby',M+28,82,'400 36px',W6);tx(MONTH_NOM[D.m]+' '+D.y,M+28,170,'700 78px');
+ c.font='600 34px '+F;const nm=String(ja),nw=c.measureText(nm).width+60;rr(W-M-20-nw,40,nw,66,33);c.fillStyle='rgba(255,255,255,.16)';c.fill();tx(nm,W-M-20-nw/2,85,'600 34px','#fff','center');
+ const X=M+306,CW=W-M-PD-X;let y=HD+40;
+ for(const [d,S] of G){const h=ho(S);gl(M,y,W-2*M,h,46,1);const m=y+h/2;
+  tx(String(d),M+40,m+10,'300 70px');tx(dn[new Date(D.y,D.m,d).getDay()],M+42,m+45,'400 28px',W6);
+  S.forEach((s,i)=>{const Y=y+PD+i*(CH+CG),a=/^24/.test(s.slot)?'#ff4245':v(SC[s.slot]||s.col||'acc')||'#8e8e93',t=t24(s.t),p=t.match(/(\d+):(\d+)\D+(\d+):(\d+)/);
+   rr(X,Y,CW,CH,34);c.fillStyle=a;c.fill();c.fillStyle='rgba(0,0,0,.2)';c.fill();
+   let x=X+30;if(p){const cx=X+62,cy=Y+CH/2,o=(g,r)=>{c.moveTo(cx,cy);c.lineTo(cx+r*Math.sin(g*Math.PI/180),cy-r*Math.cos(g*Math.PI/180))};rr(cx-33,cy-33,66,66,18);c.fillStyle='rgba(255,255,255,.24)';c.fill();c.strokeStyle='#fff';c.lineWidth=4.4;c.lineCap='round';c.beginPath();c.arc(cx,cy,19,0,7);o(p[1]%12*30+p[2]/2,9);o(p[2]*6,14);c.stroke();x=X+118}
+   const by=p?Y+58:Y+65;tx(slN(s.slot),x,by,'600 40px');tx(t,X+CW-28,by,'400 36px','rgba(255,255,255,.9)','right');
+   if(p){const w=X+CW-28-x,bar=(f,g,o)=>{if(g-f<.002)return;rr(x+w*f,Y+77,Math.max(8,w*(g-f)),8,4);c.fillStyle=`rgba(255,255,255,${o})`;c.fill()};bar(0,1,.22);for(const k of tlBar(t).matchAll(/left:([\d.]+)%;width:([\d.]+)%/g))bar(k[1]/100,(+k[1]+ +k[2])/100,1)}});
+  y+=h+GP}
+ gl(M,y,W-2*M,FT,50,1);tx('Spolu: '+n+' '+(n===1?'služba':n>=2&&n<=4?'služby':'služieb'),M+40,y+FT/2+14,'600 40px');
+ try{c.drawImage(await load(brUri(BR_TV)),W-M-40-241,y+(FT-60)/2,241,60)}catch(e){}
+ return new Promise(r=>q.toBlob(r,'image/png'))}
 async function shareImg(btn){const K=window.EXM&&ALL[window.EXM]?window.EXM:cur;await liveFor(K);const D=ALL[K];if(!D||!D.rows||!ja)return;const lb=btn&&btn.querySelector('.stg-x'),old=lb?lb.textContent:'';if(lb)lb.textContent='Vytváram obrázok…';
  const dn=['Ne','Po','Ut','St','Št','Pi','So'],p2=x=>String(x).padStart(2,'0'),cs=getComputedStyle(document.documentElement),cv=(n,f)=>(cs.getPropertyValue('--'+n)||'').trim()||f,
   t24=t=>{const m=String(t).match(/(\d+):(\d+)\D+(\d+):(\d+)/);return m?p2(m[1])+':'+p2(m[2])+'–'+p2(m[3])+':'+p2(m[4]):String(t)};
  const L=[];let hs=0;for(const r of D.rows)for(const s of r.items){if(s.off||s.n!==ja)continue;hs+=+s.h||0;const l=/^24/.test(s.slot)?'r':(SC[s.slot]||s.col||'acc');L.push({d:dn[new Date(D.y,D.m,r.d).getDay()]+' '+p2(r.d)+'.'+p2(D.m+1)+'.',slot:String(s.slot).replace(/\s*#\d+/g,''),t:t24(s.t),c:cv(l,'#8b8cff')})}
  if(!L.length){if(lb)lb.textContent=old;return}
- const W=1080,P=64,RH=104,TOP=230,FOOT=170,H=TOP+L.length*RH+FOOT,cv2=document.createElement('canvas');cv2.width=W;cv2.height=H;const c=cv2.getContext('2d'),F='Inter,"Segoe UI",system-ui,-apple-system,sans-serif';
+ let blob=null;if(SET.bg)try{blob=await imgFr(D,t24)}catch(e){}
+ if(!blob){const W=1080,P=64,RH=104,TOP=230,FOOT=170,H=TOP+L.length*RH+FOOT,cv2=document.createElement('canvas');cv2.width=W;cv2.height=H;const c=cv2.getContext('2d'),F='Inter,"Segoe UI",system-ui,-apple-system,sans-serif';
  const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
  const bg=cv('bg','#0d1017'),card=cv('card','#171b25'),fg=cv('fg','#eceff7'),mut=cv('mut','#8f98ae'),acc=cv('acc','#8b8cff'),line=cv('line','#262c3a');
  c.fillStyle=bg;c.fillRect(0,0,W,H);
@@ -1517,7 +1552,7 @@ async function shareImg(btn){const K=window.EXM&&ALL[window.EXM]?window.EXM:cur;
   c.fillStyle=mut;c.font='600 36px '+F;c.textAlign='right';c.fillText(x.t,W-P-32,y+58);c.textAlign='left'});
  const n=L.length;c.fillStyle=fg;c.font='700 40px '+F;c.fillText('Spolu: '+n+' '+(n===1?'služba':n>=2&&n<=4?'služby':'služieb'),P,TOP+n*RH+70);
  try{const im=new Image();im.src=brUri(BR_TV);await im.decode();c.drawImage(im,W-P-241,TOP+n*RH+28,241,60)}catch(e){}
- const blob=await new Promise(r=>cv2.toBlob(r,'image/png'));if(lb)lb.textContent=old;if(!blob)return;
+ blob=await new Promise(r=>cv2.toBlob(r,'image/png'))}if(lb)lb.textContent=old;if(!blob)return;
  const f=new File([blob],'moje-sluzby-'+K+'.png',{type:'image/png'});
  try{const dl=window.claude&&claude.use?await claude.use('downloads'):null;if(dl){await dl.save({filename:f.name,data:blob});hap(8);return}}catch(e){if(e&&e.code==='declined')return}
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Moje služby'});hap(8);return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -2567,7 +2602,7 @@ new MutationObserver(l=>l.forEach(q=>q.addedNodes.forEach(n=>{if(n.classList&&n.
 function cmpGo(d){const k=PD.k,go=n=>{if(k!==cur)return;if(document.getElementById('d-'+d))scrollToDay(d,0);else if(n&&SET.view==='list')setTimeout(go,250,n-1)};pdClose();setTimeout(()=>{if(k!==cur){setMonth(k);setTimeout(go,RM?50:500,30)}else go(0)},RM?0:280)}
 {const _rd=renderDays;renderDays=function(){const r=_rd.apply(this,arguments);try{cmpPaint()}catch(e){}return r};const _rh=renderHero;renderHero=function(){const r=_rh.apply(this,arguments);try{cmpPaint()}catch(e){}return r}}
 
-;(()=>{const BUILD='20270101T053914';let busy=0,last=0;
+;(()=>{const BUILD='20270101T055249';let busy=0,last=0;
 async function chk(){if(busy||BUILD.indexOf('__')===0)return;const n=Date.now();if(n-last<20000)return;last=n;busy=1;
  try{const r=await fetch('index.html?v='+n,{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/BUILD='([0-9T]+)'/);
   if(m&&m[1]!==BUILD){let c=0;try{c=+sessionStorage.getItem('kal_rl')||0}catch(e){}
