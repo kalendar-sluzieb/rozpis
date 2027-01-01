@@ -2002,7 +2002,7 @@ let _mb=null;const mtC=()=>{const c=document.createElement('canvas');c.width=_mb
 mtPut=()=>{ldPut();document.querySelectorAll('.day.nr>.mtb>canvas,.mc-b .mtb>canvas,.jsg .mtb>canvas,.vmg .mtb>canvas').forEach(c=>{if(c.width===_mb.c.width&&c.height===_mb.c.height)c.getContext('2d').drawImage(_mb.c,0,0)})};
 // kým na obrazovke nie sú karty (otvorenie appky, načítavanie, prázdny mesiac, chyba), celé pozadie je z toho istého matného skla ako ony
 function ldPut(){const H=document.documentElement,c=document.querySelector('#jbl>canvas');if(!_mb||!c||!H.classList.contains('ldg'))return;if(c.width!==_mb.c.width||c.height!==_mb.c.height){c.width=_mb.c.width;c.height=_mb.c.height}const g=c.getContext('2d');g.drawImage(_mb.c,0,0);g.fillStyle=`rgba(0,0,0,${(+H.style.getPropertyValue('--fa')||.5)*.55})`;g.fillRect(0,0,c.width,c.height)}
-function ldBg(){const on=!document.querySelector('#days :is(.day,.mc-g)');if(document.documentElement.classList.toggle('ldg',on))ldPut()}
+function ldBg(){const on=!document.querySelector('#days :is(.day,#mcv,.mc-g)');if(document.documentElement.classList.toggle('ldg',on))ldPut()}
 new MutationObserver(ldBg).observe(document.getElementById('days'),{childList:true});ldBg();
 function mtSet(W,H){const c=document.createElement('canvas');c.width=MW;c.height=Math.round(MW*H/W);_mb={c,w:W,h:H,x:0,y:0};document.querySelectorAll('.mtb').forEach(e=>e.remove())}
 // A sú body zdola nahor (ako ich dáva WebGL), výsledok je rozmazaný a o štvrtinu sýtejší
