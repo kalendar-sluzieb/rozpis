@@ -42,6 +42,9 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Dnes a Hore v jednom tlačidle](#tlacidlo-dnes-hore-spolu)
 - [Šípka smeru na tlačidle Dnes](#tlacidlo-dnes-sipka)
 - [Stála os služieb pri okraji](#ovladanie-os-pri-okraji)
+- [Posúvač s osou v sklenej kapsule](#ovladanie-posuvac-os-v-kapsule)
+- [Posúvač so zúženými kartami](#ovladanie-posuvac-zuzene-karty)
+- [Môj profil v Nastaveniach](#nastavenia-moj-profil)
 - [Sunset podľa hodiny](#pozadie-sunset-podla-hodiny)
 - [Značky rozdielov pri dňoch](#porovnanie-znacky-pri-dnoch)
 - [Prepínač porovnávania a počet rozdielov](#porovnanie-prepinac-a-pocet)
@@ -441,6 +444,39 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** užšie karty a natesnané texty (trieda `rl`), posunuté plávajúce tlačidlá (`--rw`), lesk po odpracovaných službách
 
 ![Stála os služieb v Modernom a Klasickom, v pokoji a pod prstom](obrazky/ovladanie-os-pri-okraji.jpg)
+
+<a id="ovladanie-posuvac-os-v-kapsule"></a>
+### Posúvač s osou v sklenej kapsule
+
+- **Vetva:** [`archiv/ovladanie-posuvac-os-v-kapsule`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/ovladanie-posuvac-os-v-kapsule), krok `8a1c370` (návrh, nevydané)
+- **Dátum:** 2. 1. 2027
+- **Čo to je:** Po chytení úchytu sa pri okraji vysunula os mesiaca v sklenej kapsule s orámovaním.
+- **Prečo skončila:** Kapsula zakrývala služby v pravom stĺpci a pôsobila ťažko. Ostala len biela čiara s pásikmi.
+- **Dá sa z nej vytiahnuť:** sklenená kapsula osi s rozmazaním (`#rlp`, `gl`)
+
+![Posúvač s osou v sklenej kapsule v Modernom a Klasickom](obrazky/ovladanie-posuvac-os-v-kapsule.jpg)
+
+<a id="ovladanie-posuvac-zuzene-karty"></a>
+### Posúvač so zúženými kartami
+
+- **Vetva:** [`archiv/ovladanie-posuvac-zuzene-karty`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/ovladanie-posuvac-zuzene-karty), krok `7d77493` (návrh, nevydané)
+- **Dátum:** 2. 1. 2027
+- **Čo to je:** Počas ťahania posúvača sa karty zúžili a spravili osi miesto, kapsula služby bola nad palcom.
+- **Prečo skončila:** Zúžené služby sa nepáčili.
+- **Dá sa z nej vytiahnuť:** zúženie kariet pri displeji bez zmeny výšky (`rlNar`, `rlWid`), kapsula nad palcom
+
+![Posúvač so zúženými kartami v Modernom a Klasickom](obrazky/ovladanie-posuvac-zuzene-karty.jpg)
+
+<a id="nastavenia-moj-profil"></a>
+### Môj profil v Nastaveniach
+
+- **Vetva:** [`archiv/nastavenia-moj-profil`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/nastavenia-moj-profil), krok `8a1c370` (návrh, nevydané)
+- **Dátum:** 2. 1. 2027
+- **Čo to je:** Ťuknutie na meno v Nastaveniach otvorilo okno s odpracovanými a zostávajúcimi hodinami a osou mesiaca.
+- **Prečo skončila:** Rozklikávanie mena sa zrušilo, os a hodiny sú priamo v rozbalenej hlavičke.
+- **Dá sa z nej vytiahnuť:** odpracované a zostávajúce hodiny, listovanie mesiacov na osi (`PRF`, `renderProf`, `prDraw`)
+
+![Môj profil v Nastaveniach v Modernom a Klasickom](obrazky/nastavenia-moj-profil.jpg)
 
 <a id="pozadie-sunset-podla-hodiny"></a>
 ### Sunset podľa hodiny
