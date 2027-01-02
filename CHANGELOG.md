@@ -3,6 +3,7 @@
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
 ## 0.8.295 – 2. 1. 2027
+[kód a8aa9d7](https://github.com/kalendar-sluzieb/rozpis/tree/a8aa9d7)
 
 - Panel dňa pod mini kalendárom už pri prepínaní dní neprebliká. Podklad stojí a obsah sa plynule vymení v smere posunu.
 - Faktúra: Dodávateľ a Odberateľ sa ťuknutím rozbalia a ďalším zbalia. Vyberajú sa len zo zoznamu z verejného registra.
