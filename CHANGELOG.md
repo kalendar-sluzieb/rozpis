@@ -2,6 +2,17 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.299 – 2. 1. 2027
+[kód b367fdf](https://github.com/kalendar-sluzieb/rozpis/tree/b367fdf)
+
+- Objednávka a faktúra majú pri odosielaní každá vlastné tlačidlo Poslať.
+- Keď hodiny alebo suma na faktúre nesedia s rozpisom, ukáže sa upozornenie s oboma číslami. Ťuknutím sa vrátia hodiny z rozpisu.
+- Okná Nastavenia, Objednávka a faktúra a Faktúra už pri ťukaní nepreblikávajú.
+- Opravené: v Samsung Internete sa náhľad faktúry kreslil cez riadok s mesiacom.
+- Appka sa už nedá približovať prstami.
+- Adresa a predmet e-mailu majú ikonky, predmet je prehľadnejšie v dvoch riadkoch.
+- **Preč:** spoločné tlačidlo na otváranie objednávky a faktúry, značka Otvorené s dátumom a vysvetľujúca veta pod nadpisom.
+
 ## 0.8.298 – 2. 1. 2027
 [kód 7ff3b88](https://github.com/kalendar-sluzieb/rozpis/tree/7ff3b88)
 
