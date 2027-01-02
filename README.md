@@ -35,6 +35,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Celé logo pri mesiaci](#hlavicka-logo-mesiac)
 - [Stredový blok v zbalenej hlavičke Material](#hlavicka-material-stredovy-blok)
 - [Štvrtý riadok s tromi lupami](#hlavicka-tri-lupy)
+- [Jemná os a počty s ikonkami v hlavičke](#hlavicka-os-a-ikonky)
 - [Prehľad mesiaca v dvoch riadkoch](#hlavicka-prehlad-dva-riadky)
 - [Os mesiaca s výberom služby v hlavičke](#hlavicka-os-interaktivna)
 
@@ -385,6 +386,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** percentá v krúžku, priame lupy na každé porovnanie
 
 ![Štvrtý riadok s tromi lupami](obrazky/hlavicka-tri-lupy.jpg)
+
+<a id="hlavicka-os-a-ikonky"></a>
+### Jemná os a počty s ikonkami v hlavičke
+
+- **Vetva:** [`archiv/hlavicka-os-a-ikonky`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-os-a-ikonky), krok `96843d9` (návrh, nevydané)
+- **Dátum:** 2. 1. 2027
+- **Čo to je:** Hodiny spolu a podľa oddelení v jednom riadku, pod nimi jemná os mesiaca a tri ikonky s počtom krátkych, víkendov a služieb na 24ke.
+- **Prečo skončila:** Os zaberala miesto a nevyzerala pekne, z ikoniek nebolo jasné, čo znamenajú.
+- **Dá sa z nej vytiahnuť:** kreslenie jemnej osi s leskom (`TM`, `tlUp`, `tlRun`, `tlDraw`)
+
+![Jemná os a počty s ikonkami v hlavičke v Modernom a Klasickom](obrazky/hlavicka-os-a-ikonky.jpg)
 
 <a id="hlavicka-prehlad-dva-riadky"></a>
 ### Prehľad mesiaca v dvoch riadkoch
