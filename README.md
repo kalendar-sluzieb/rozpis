@@ -52,6 +52,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Môj profil v Nastaveniach](#nastavenia-moj-profil)
 - [Zdroj dokumentu v Nastaveniach](#nastavenia-zdroj-dokumentu)
 - [Upozornenie pred službou v exporte](#export-upozornenie-pred-sluzbou)
+- [Spoločné tlačidlo na objednávku a faktúru](#export-spolocne-tlacidlo-odoslania)
 - [Sunset podľa hodiny](#pozadie-sunset-podla-hodiny)
 - [Značky rozdielov pri dňoch](#porovnanie-znacky-pri-dnoch)
 - [Prepínač porovnávania a počet rozdielov](#porovnanie-prepinac-a-pocet)
@@ -550,6 +551,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** okno s výberom dokumentu a prepnutie celej appky naň (`openDocSheet`, `switchDoc`, `docPlan`)
 
 ![Zdroj dokumentu v Modernom a Klasickom](obrazky/nastavenia-zdroj-dokumentu.jpg)
+
+<a id="export-spolocne-tlacidlo-odoslania"></a>
+### Spoločné tlačidlo na objednávku a faktúru
+
+- **Vetva:** [`archiv/export-spolocne-tlacidlo-odoslania`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/export-spolocne-tlacidlo-odoslania), krok `5db9cb4` (verzia 0.8.298)
+- **Dátum:** 2. 1. 2027
+- **Čo to je:** Dole v okne bolo jedno tlačidlo, ktoré sa prepínalo: najprv 1/2 Otvoriť objednávku, potom 2/2 Otvoriť faktúru. Pri každom e-maile bola ešte malá ikonka.
+- **Prečo skončila:** Bolo neohrabané a mätúce. Objednávka aj faktúra majú teraz každá vlastné tlačidlo Poslať.
+- **Dá sa z nej vytiahnuť:** postupné otváranie oboch e-mailov (`mlNx`)
+
+![Spoločné tlačidlo v Modernom a Klasickom](obrazky/export-spolocne-tlacidlo-odoslania.jpg)
 
 <a id="export-upozornenie-pred-sluzbou"></a>
 ### Upozornenie pred službou v exporte
