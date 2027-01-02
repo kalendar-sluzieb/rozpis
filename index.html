@@ -1686,7 +1686,7 @@ function ivDraw(c,s){const {f,me,to}=ivCur(),W=595,H=842,g=c.getContext('2d'),T=
  const t=(x,X,Y,z=9.5,w=400,a=0,o='#1c1d20',mx=0)=>{x=String(x??'').trim();if(!x)return 0;const F=q=>`${w} ${q}px "Inter Frost",Arial,sans-serif`;g.font=F(z);let n=g.measureText(x).width;if(mx&&n>mx){z*=mx/n;g.font=F(z);n=g.measureText(x).width}const l=a===1?X-n:a===2?X-n/2:X;g.fillStyle=o;g.fillText(x,l,Y);T.push({x,l,Y,z,n});return n},
   ln=(x,y,w,h,o)=>{g.fillStyle=o;g.fillRect(x,y,w,h)},wr=(x,X,Y,w,z,lh)=>{g.font=`400 ${z}px "Inter Frost",Arial,sans-serif`;let r='';for(const q of String(x).split(/\s+/)){if(r&&g.measureText(r+' '+q).width>w){t(r,X,Y,z);Y+=lh;r=q}else r=r?r+' '+q:q}t(r,X,Y,z,400,0,'#1c1d20',w);return Y+lh};
  const L=40,R=555,M=312,G='#6b6f78',h=ivN(f.h),r=ivN(me.r),S=Math.round(Math.round(h*100)*Math.round(r*100)/100)/100,sm=ivM(S)+' EUR',ids=(o,X,Y,w)=>t([['IČO',o.ico],['DIČ',o.dic],['IČ DPH',o.icd]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('    '),X,Y,9.5,400,0,'#1c1d20',w);
- t('FAKTÚRA '+f.no,R,56,17,700,1);ln(L,72,R-L,1.5,'#1c1d20');
+ t('FAKTÚRA '+f.no,R-87,56,17,700,1);ivLogo(g,R-76.4,40.3,19);ln(L,72,R-L,1.5,'#1c1d20');
  t('DODÁVATEĽ',L,100,8.5,700,0,G);t(me.n,L,118,11.5,600,0,'#1c1d20',245);t(me.a,L,134,9.5,400,0,'#1c1d20',245);t(me.c,L,148,9.5,400,0,'#1c1d20',245);t('Slovensko',L,162);ids({...me,icd:''},L,182,245);t('Nie je platiteľ DPH.',L,196);
  let y=216;if(me.te){t('Telefón:',L,y,9.5,400,0,G);t(ivTl(me.te),L+IVG[0],y,9.5,400,0,'#1c1d20',IVG[2]);y+=14}if(me.em){t('E-mail:',L,y,9.5,400,0,G);t(me.em,L+IVG[0],y,9.5,400,0,'#1c1d20',IVG[2])}
  t('ODBERATEĽ',M,100,8.5,700,0,G);t(to.n,M,118,11.5,600,0,'#1c1d20',243);t(to.a,M,134,9.5,400,0,'#1c1d20',243);t(to.c,M,148,9.5,400,0,'#1c1d20',243);t('Slovensko',M,162);ids(to,M,182,243);
@@ -1699,7 +1699,9 @@ function ivDraw(c,s){const {f,me,to}=ivCur(),W=595,H=842,g=c.getContext('2d'),T=
  g.fillStyle='#f1f2f4';g.beginPath();g.roundRect(M-12,y,R-M+12,32,6);g.fill();t('Spolu na úhradu',M,y+20.5,11.5,700);t(sm,R-8,y+21,13.5,700,1);
  if(me.rg)wr(/súd/i.test(me.ou)?`Zápis v Obchodnom registri, ${me.ou}, č. ${me.rg}`:`Zápis v Živnostenskom registri${me.ou?' Okresného úradu '+me.ou:''}, registrácia č. ${me.rg}`,L,y+13,230,9,13);
  ln(392,y+132,128,.8,'#1c1d20');t('Pečiatka a podpis',456,y+146,9,400,2);
- ln(L,800,R-L,.5,'#dfe1e5');t('Faktúra '+f.no,L,815,8,400,0,G);t('Strana 1/1',R,815,8,400,1,G);return T}
+ ln(L,800,R-L,.5,'#dfe1e5');t('Faktúra '+f.no,L,815,8,400,0,G);return T}
+// logo TV JOJ jednou farbou, v je výška
+function ivLogo(g,x,y,v){g.save();g.translate(x,y);g.scale(v/100,v/100);g.fillStyle='#1c1d20';for(const [p] of BR_TV.matchAll(/<path [^>]+>/g)){const k=+(p.match(/scale\(([\d.]+)/)||[])[1]||1;g.save();g.scale(k,k);g.fill(new Path2D(p.match(/ d="([^"]+)/)[1]));g.restore()}g.restore()}
 // hľadanie vo verejnom registri právnických osôb a podnikateľov (ŠÚ SR, CC BY 4.0), posiela sa len napísané meno, názov alebo IČO
 const ivRow=x=>{const c=L=>(L||[]).find(v=>!v.validTo)||{},a=c(x.addresses),R=x.sourceRegister||{},m=a.municipality?.value||'',z=String(a.postalCodes?.[0]||''),nr=[a.regNumber||'',a.buildingNumber||''].filter(Boolean).join('/');return{n:c(x.fullNames).value||'',ico:String(c(x.identifiers).value||''),a:((a.street||m)+' '+nr).trim(),c:(z.replace(/^(\d{3})(\d\d)$/,'$1 $2')+' '+m).trim(),ou:(c(R.registrationOffices).value||'').replace(/^Okresný úrad\s+/,''),rg:c(R.registrationNumbers).value||'',z:/živnost/i.test(R.value?.value||'')}};
 async function ivRpo(q,sg){const d=q.replace(/\s/g,''),G=async o=>{let ok=0;const u='https://api.statistics.sk/rpo/v1/search?'+new URLSearchParams(o),go=async w=>{if(w)await new Promise(r=>setTimeout(r,w));if(ok||sg.aborted)throw Error('rpo');const r=await fetch(u,{signal:sg,referrerPolicy:'no-referrer',credentials:'omit'});if(!r.ok)throw Error('rpo');const j=await r.json();ok=1;return j};
