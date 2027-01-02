@@ -35,6 +35,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Celé logo pri mesiaci](#hlavicka-logo-mesiac)
 - [Stredový blok v zbalenej hlavičke Material](#hlavicka-material-stredovy-blok)
 - [Štvrtý riadok s tromi lupami](#hlavicka-tri-lupy)
+- [Os mesiaca s výberom služby v hlavičke](#hlavicka-os-interaktivna)
 
 **Drobnosti**  
 - [Ikonky: káva, slnko, oblak, mesiac](#ikonky-kava-slnko)
@@ -383,6 +384,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** percentá v krúžku, priame lupy na každé porovnanie
 
 ![Štvrtý riadok s tromi lupami](obrazky/hlavicka-tri-lupy.jpg)
+
+<a id="hlavicka-os-interaktivna"></a>
+### Os mesiaca s výberom služby v hlavičke
+
+- **Vetva:** [`archiv/hlavicka-os-interaktivna`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-os-interaktivna), krok `09f17e5` (návrh, nevydané)
+- **Dátum:** 2. 1. 2027
+- **Čo to je:** Štatistiky a hodiny podľa oddelení v samostatných dlaždiciach, pod nimi os mesiaca. Ťahaním po osi sa vyberala služba a jej popis prekryl riadok oddelení.
+- **Prečo skončila:** Hodiny majú byť vidno stále, os má byť len ozdoba a hlavička zaberala takmer polovicu obrazovky.
+- **Dá sa z nej vytiahnuť:** výber služby ťahaním po osi so skokom na deň (`tlTouch`, `tlSel`), stĺpce s linkou priebehu
+
+![Os mesiaca s výberom služby v hlavičke v Modernom a Klasickom](obrazky/hlavicka-os-interaktivna.jpg)
 
 ## Drobnosti
 
