@@ -35,6 +35,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Celé logo pri mesiaci](#hlavicka-logo-mesiac)
 - [Stredový blok v zbalenej hlavičke Material](#hlavicka-material-stredovy-blok)
 - [Štvrtý riadok s tromi lupami](#hlavicka-tri-lupy)
+- [Farebný pruh s podielom oddelení v hlavičke](#hlavicka-pruh-oddeleni)
 - [Jemná os a počty s ikonkami v hlavičke](#hlavicka-os-a-ikonky)
 - [Prehľad mesiaca v dvoch riadkoch](#hlavicka-prehlad-dva-riadky)
 - [Os mesiaca s výberom služby v hlavičke](#hlavicka-os-interaktivna)
@@ -386,6 +387,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** percentá v krúžku, priame lupy na každé porovnanie
 
 ![Štvrtý riadok s tromi lupami](obrazky/hlavicka-tri-lupy.jpg)
+
+<a id="hlavicka-pruh-oddeleni"></a>
+### Farebný pruh s podielom oddelení v hlavičke
+
+- **Vetva:** [`archiv/hlavicka-pruh-oddeleni`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-pruh-oddeleni), krok `c296a52` (návrh, nevydané)
+- **Dátum:** 2. 1. 2027
+- **Čo to je:** Pod hodinami podľa oddelení tenký farebný pruh s ich podielom a rovnaká farebná bodka pri každom názve.
+- **Prečo skončila:** Nepáčila sa, hlavička sa vrátila k tenkej sivej čiare.
+- **Dá sa z nej vytiahnuť:** pruh s plynulým prechodom medzi mesiacmi (`dpBar`), farby oddelení (`dpCol`)
+
+![Farebný pruh s podielom oddelení v hlavičke v Modernom a Klasickom](obrazky/hlavicka-pruh-oddeleni.jpg)
 
 <a id="hlavicka-os-a-ikonky"></a>
 ### Jemná os a počty s ikonkami v hlavičke
