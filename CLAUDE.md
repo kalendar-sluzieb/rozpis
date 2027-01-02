@@ -234,7 +234,7 @@ Zásady pre plátna:
 
 - Jednofarebná výplň stačí ako plátno 2×2 roztiahnuté cez CSS, rohy oreže `border-radius:inherit`. Plátno v plnej veľkosti rob len pre text, okraj a tvary.
 - Trieda `sfc`, `position:absolute`, `z-index:-1`, rodič má `position:relative` a `isolation:isolate` a vypnuté pôvodné pozadie.
-- Vkladá sa ako prvé dieťa. V štýloch preto používaj `:first-of-type`, nie `:first-child`, a mysli na to pri `children[0]` a `firstElementChild`.
+- Vkladá sa ako prvé dieťa. V štýloch preto používaj `:first-of-type`, nie `:first-child`, a mysli na to pri `children[0]` a `firstElementChild`. Vlastné plátno nikdy nehľadaj len cez `querySelector('canvas')`, v karte sa nájde skôr to jej, píš aj rodiča (náhľad faktúry sa takto kreslil cez riadok s mesiacom).
 - Musí sa prekresliť pri zmene vzhľadu, stavu a veľkosti (kľúč `e._sf`, `RO`). Farbu čítaj z `--pb`, lebo `background` je už prepísaný.
 - Obsah, z ktorého sa hneď robí kópia, najprv spracuj cez `_sf(prvok)`.
 - Nedávaj plátno do každej bunky rozpisu, stovky plátien spomalia posúvanie. Mimo displeja sa dorábajú postupne.
