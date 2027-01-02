@@ -2,6 +2,14 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.297 – 2. 1. 2027
+
+- Faktúra: vľavo hore je čiernobiele logo TV JOJ.
+- Faktúra: keď register nedá číslo registrácie, appka na to upozorní a dá sa doplniť ručne. Inak sa vyplní samo.
+- Faktúra: dátum vystavenia je vždy posledný deň vybraného mesiaca.
+- **Preč:** časť Doklad v okne faktúry, teda aj ručná zmena dátumu vystavenia.
+- **Preč:** číslo strany dole na faktúre.
+
 ## 0.8.296 – 2. 1. 2027
 [kód b7a8206](https://github.com/kalendar-sluzieb/rozpis/tree/b7a8206)
 
