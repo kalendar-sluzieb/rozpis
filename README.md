@@ -50,6 +50,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Posúvač so zúženými kartami](#ovladanie-posuvac-zuzene-karty)
 - [Dátum pri posúvači](#ovladanie-posuvac-datum)
 - [Môj profil v Nastaveniach](#nastavenia-moj-profil)
+- [Zdroj dokumentu v Nastaveniach](#nastavenia-zdroj-dokumentu)
 - [Sunset podľa hodiny](#pozadie-sunset-podla-hodiny)
 - [Značky rozdielov pri dňoch](#porovnanie-znacky-pri-dnoch)
 - [Prepínač porovnávania a počet rozdielov](#porovnanie-prepinac-a-pocet)
@@ -537,6 +538,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** odpracované a zostávajúce hodiny, listovanie mesiacov na osi (`PRF`, `renderProf`, `prDraw`)
 
 ![Môj profil v Nastaveniach v Modernom a Klasickom](obrazky/nastavenia-moj-profil.jpg)
+
+<a id="nastavenia-zdroj-dokumentu"></a>
+### Zdroj dokumentu v Nastaveniach
+
+- **Vetva:** [`archiv/nastavenia-zdroj-dokumentu`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/nastavenia-zdroj-dokumentu), krok `4ea0f1e` (návrh, v appke do verzie 0.8.297)
+- **Dátum:** 2. 1. 2027
+- **Čo to je:** Admini mohli v Admin paneli prepnúť, či appka číta hlavný rozpis, alebo plánovaciu tabuľku.
+- **Prečo skončila:** Prepínať zdroj už netreba. Plán sa dá stále porovnať s rozpisom z hlavičky.
+- **Dá sa z nej vytiahnuť:** okno s výberom dokumentu a prepnutie celej appky naň (`openDocSheet`, `switchDoc`, `docPlan`)
+
+![Zdroj dokumentu v Modernom a Klasickom](obrazky/nastavenia-zdroj-dokumentu.jpg)
 
 <a id="pozadie-sunset-podla-hodiny"></a>
 ### Sunset podľa hodiny
