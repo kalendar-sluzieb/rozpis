@@ -35,6 +35,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Celé logo pri mesiaci](#hlavicka-logo-mesiac)
 - [Stredový blok v zbalenej hlavičke Material](#hlavicka-material-stredovy-blok)
 - [Štvrtý riadok s tromi lupami](#hlavicka-tri-lupy)
+- [Prehľad mesiaca v dvoch riadkoch](#hlavicka-prehlad-dva-riadky)
 - [Os mesiaca s výberom služby v hlavičke](#hlavicka-os-interaktivna)
 
 **Drobnosti**  
@@ -384,6 +385,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** percentá v krúžku, priame lupy na každé porovnanie
 
 ![Štvrtý riadok s tromi lupami](obrazky/hlavicka-tri-lupy.jpg)
+
+<a id="hlavicka-prehlad-dva-riadky"></a>
+### Prehľad mesiaca v dvoch riadkoch
+
+- **Vetva:** [`archiv/hlavicka-prehlad-dva-riadky`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/hlavicka-prehlad-dva-riadky), krok `db952de` (návrh, nevydané)
+- **Dátum:** 2. 1. 2027
+- **Čo to je:** Hodiny spolu cez dva riadky, vpravo hore počty služieb s popismi, pod nimi hodiny podľa oddelení a dole jemná os.
+- **Prečo skončila:** Krátke, víkendy a služby na 24ke nie sú také dôležité a hlavička bola stále vysoká.
+- **Dá sa z nej vytiahnuť:** rozloženie so spoločnou bunkou cez dva riadky (`.stc`, `.sth`, `.stq`)
+
+![Prehľad mesiaca v dvoch riadkoch v Modernom a Klasickom](obrazky/hlavicka-prehlad-dva-riadky.jpg)
 
 <a id="hlavicka-os-interaktivna"></a>
 ### Os mesiaca s výberom služby v hlavičke
