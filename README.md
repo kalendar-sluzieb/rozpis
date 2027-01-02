@@ -51,6 +51,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Dátum pri posúvači](#ovladanie-posuvac-datum)
 - [Môj profil v Nastaveniach](#nastavenia-moj-profil)
 - [Zdroj dokumentu v Nastaveniach](#nastavenia-zdroj-dokumentu)
+- [Upozornenie pred službou v exporte](#export-upozornenie-pred-sluzbou)
 - [Sunset podľa hodiny](#pozadie-sunset-podla-hodiny)
 - [Značky rozdielov pri dňoch](#porovnanie-znacky-pri-dnoch)
 - [Prepínač porovnávania a počet rozdielov](#porovnanie-prepinac-a-pocet)
@@ -549,6 +550,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** okno s výberom dokumentu a prepnutie celej appky naň (`openDocSheet`, `switchDoc`, `docPlan`)
 
 ![Zdroj dokumentu v Modernom a Klasickom](obrazky/nastavenia-zdroj-dokumentu.jpg)
+
+<a id="export-upozornenie-pred-sluzbou"></a>
+### Upozornenie pred službou v exporte
+
+- **Vetva:** [`archiv/export-upozornenie-pred-sluzbou`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/export-upozornenie-pred-sluzbou), krok `f28a1d9` (návrh, v appke do verzie 0.8.297)
+- **Dátum:** 2. 1. 2027
+- **Čo to je:** Do exportovaného kalendára sa k službám pridalo upozornenie 30 minút až 3 hodiny vopred.
+- **Prečo skončila:** V telefónoch nefungovalo.
+- **Dá sa z nej vytiahnuť:** prepínač s výberom času a zápis upozornenia do súboru (`SET.al`, `VALARM` v `buildIcs`)
+
+![Upozornenie pred službou v Modernom a Klasickom](obrazky/export-upozornenie-pred-sluzbou.jpg)
 
 <a id="pozadie-sunset-podla-hodiny"></a>
 ### Sunset podľa hodiny
