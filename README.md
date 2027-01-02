@@ -48,6 +48,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Stála os služieb pri okraji](#ovladanie-os-pri-okraji)
 - [Posúvač s osou v sklenej kapsule](#ovladanie-posuvac-os-v-kapsule)
 - [Posúvač so zúženými kartami](#ovladanie-posuvac-zuzene-karty)
+- [Dátum pri posúvači](#ovladanie-posuvac-datum)
 - [Môj profil v Nastaveniach](#nastavenia-moj-profil)
 - [Sunset podľa hodiny](#pozadie-sunset-podla-hodiny)
 - [Značky rozdielov pri dňoch](#porovnanie-znacky-pri-dnoch)
@@ -514,6 +515,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** zúženie kariet pri displeji bez zmeny výšky (`rlNar`, `rlWid`), kapsula nad palcom
 
 ![Posúvač so zúženými kartami v Modernom a Klasickom](obrazky/ovladanie-posuvac-zuzene-karty.jpg)
+
+<a id="ovladanie-posuvac-datum"></a>
+### Dátum pri posúvači
+
+- **Vetva:** [`archiv/ovladanie-posuvac-datum`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/ovladanie-posuvac-datum), krok `be1b8a2` (návrh, nevydané)
+- **Dátum:** 2. 1. 2027
+- **Čo to je:** Pri ťahaní posúvača bol pod názvom služby malý dátum, napríklad „Po 18.1.“, na dnešku „Dnes“.
+- **Prečo skončila:** Kapsula bola kvôli druhému riadku príliš hrubá.
+- **Dá sa z nej vytiahnuť:** text dátumu v kapsule (`ds` v `rlDraw`), slovensky aj anglicky
+
+![Dátum pod názvom služby pri posúvači v Modernom a Klasickom](obrazky/ovladanie-posuvac-datum.jpg)
 
 <a id="nastavenia-moj-profil"></a>
 ### Môj profil v Nastaveniach
