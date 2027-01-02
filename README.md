@@ -41,6 +41,7 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - [Ikonky: prázdne slnko, plné slnko, mesiac](#ikonky-slnko-mesiac)
 - [Dnes a Hore v jednom tlačidle](#tlacidlo-dnes-hore-spolu)
 - [Šípka smeru na tlačidle Dnes](#tlacidlo-dnes-sipka)
+- [Stála os služieb pri okraji](#ovladanie-os-pri-okraji)
 - [Sunset podľa hodiny](#pozadie-sunset-podla-hodiny)
 - [Značky rozdielov pri dňoch](#porovnanie-znacky-pri-dnoch)
 - [Prepínač porovnávania a počet rozdielov](#porovnanie-prepinac-a-pocet)
@@ -429,6 +430,17 @@ Odmietnuté a odložené podoby appky Rozpis služieb. Každá má vlastnú vetv
 - **Dá sa z nej vytiahnuť:** zistenie smeru k dnešku (`dirT`), otáčanie šípky (`#tdb.up`)
 
 ![Šípka smeru na tlačidle Dnes v Modernom a Klasickom: na dnešku, pod ním, v inom mesiaci](obrazky/tlacidlo-dnes-sipka.jpg)
+
+<a id="ovladanie-os-pri-okraji"></a>
+### Stála os služieb pri okraji
+
+- **Vetva:** [`archiv/ovladanie-os-pri-okraji`](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/ovladanie-os-pri-okraji), krok `795ccc5`
+- **Dátum:** 1. 1. 2027
+- **Čo to je:** Zvislá os mesiaca stále vidno pri pravom okraji zoznamu dní, prst po nej preskakoval po mojich službách. Karty boli o 22 px užšie.
+- **Prečo skončila:** Vlastník chce pri okraji len zasunutý úchyt, os sa má vysunúť až pod prstom.
+- **Dá sa z nej vytiahnuť:** užšie karty a natesnané texty (trieda `rl`), posunuté plávajúce tlačidlá (`--rw`), lesk po odpracovaných službách
+
+![Stála os služieb v Modernom a Klasickom, v pokoji a pod prstom](obrazky/ovladanie-os-pri-okraji.jpg)
 
 <a id="pozadie-sunset-podla-hodiny"></a>
 ### Sunset podľa hodiny
