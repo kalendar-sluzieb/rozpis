@@ -2,6 +2,13 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.294 – 2. 1. 2027
+
+- Nové v Nastaveniach, časť Export: Exportovať faktúru (beta). Z rozpisu pripraví faktúru za vybraný mesiac a uloží ju ako PDF. Zatiaľ sa na tom pracuje, údaje si pred odoslaním skontroluj.
+- Hodiny, suma, číslo faktúry, variabilný symbol, text aj splatnosť (14 dní od vystavenia) sa doplnia samy. Meno, adresa, IČO a odberateľ sa čítajú z verejného registra Štatistického úradu SR.
+- Ručne stačí raz vyplniť hodinovú sadzbu, DIČ a IBAN. Ostanú uložené len v tvojom zariadení a dajú sa vymazať.
+- Faktúra je len pre neplatiteľov DPH.
+
 ## 0.8.293 – 2. 1. 2027
 [kód fdc5468](https://github.com/kalendar-sluzieb/rozpis/tree/fdc5468)
 
