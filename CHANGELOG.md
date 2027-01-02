@@ -3,6 +3,7 @@
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
 ## 0.8.298 – 2. 1. 2027
+[kód 7ff3b88](https://github.com/kalendar-sluzieb/rozpis/tree/7ff3b88)
 
 - Nové v Nastaveniach pri exporte: Poslať objednávku a faktúru. Oba e-maily sa vyplnia z rozpisu, vidno ich vopred a otvoria sa v telefóne, odoslanie potvrdíš v nich.
 - Faktúra: dá sa pridať suma nad rámec.
