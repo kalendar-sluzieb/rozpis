@@ -2,6 +2,17 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.293 – 2. 1. 2027
+[kód fdc5468](https://github.com/kalendar-sluzieb/rozpis/tree/fdc5468)
+
+- Celkové hodiny v rozbalenej hlavičke sú väčšie a výraznejšie, od oddelení ich delí tenká čiara a medzery sú rovnomerné.
+- Hlavička sa pri prepnutí medzi zoznamom a mini kalendárom vždy zbalí, oboma smermi.
+- Admini majú v rozbalenej hlavičke vedľa seba Porovnať (lupa) aj Dispozície (mriežka).
+- Posúvač po službách má v Klasickom vzhľade rovnaký štýl ako plávajúce tlačidlá.
+- Počet obsadených služieb pri voľnej službe sa už na bežnom telefóne neorezáva.
+- **Preč:** položka Zobraziť dispozície v Nastaveniach. Dispozície sa otvárajú z rozbalenej hlavičky.
+- **Preč:** slovo „hodín“ pod celkovým počtom hodín.
+
 ## 0.8.292 – 2. 1. 2027
 [kód 452ccef](https://github.com/kalendar-sluzieb/rozpis/tree/452ccef)
 
