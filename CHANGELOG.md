@@ -2,6 +2,18 @@
 
 Prehľad verzií appky, najnovšia hore. **Preč** je to, o čo appka v danej verzii prišla. Hľadaj v texte „Preč": vec, ktorá zmizla vo verzii X, je naposledy v kóde verzie pred ňou. Odkaz „kód" otvorí celú appku v stave danej verzie. Veci, ktoré sa do appky nikdy nedostali, sú v [archíve](https://github.com/kalendar-sluzieb/rozpis/tree/archiv/prehlad).
 
+## 0.8.298 – 2. 1. 2027
+
+- Nové v Nastaveniach pri exporte: Poslať objednávku a faktúru. Oba e-maily sa vyplnia z rozpisu, vidno ich vopred a otvoria sa v telefóne, odoslanie potvrdíš v nich.
+- Faktúra: dá sa pridať suma nad rámec.
+- Faktúra: pri rýchlom otvorení sa vždy prepne na skončený mesiac.
+- Detail mesiaca je pre adminov v rozbalenej hlavičke vedľa porovnávania a dispozícií.
+- Pozadia majú vo výbere nové poradie.
+- Exportovať faktúru (beta) sa volá Exportovať faktúru ako PDF.
+- **Preč:** Admin panel v Nastaveniach, teda aj prepínanie zdroja dokumentu.
+- **Preč:** upozornenie pred službou v exporte do kalendára.
+- **Preč:** prepínač Zvýrazňovať moje služby v Modernom vzhľade, v Klasickom ostal.
+
 ## 0.8.297 – 2. 1. 2027
 [kód 3a3ac7b](https://github.com/kalendar-sluzieb/rozpis/tree/3a3ac7b)
 
