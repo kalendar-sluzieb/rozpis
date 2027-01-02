@@ -2368,7 +2368,7 @@ function isDark(hex){if(!hex)return false;const h=String(hex).replace('#','');if
  const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return r<0x50&&g<0x50&&b<0x50}
 function isGrey(hex){const h=String(hex||'').replace('#','');if(h.length<6)return false;
  const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return Math.abs(r-g)<6&&Math.abs(g-b)<6&&r>=0x70&&r<=0xd0}
-// Oddelenia: sp Spravodajstvo, k 24ka, rn Ranné, ts Topstar. Prechody sú v hlavičke hárku („od 14 SP, od 19 RN", „16:00 - 22:00 RN") alebo priamo pri mene, to má prednosť
+// Oddelenia: sp Spravodajstvo, k 24ka, rn Ranné, ts Topstar. Prechody sú v hlavičke hárku („od 14 SP, od 19 RN") alebo priamo pri mene, to má prednosť. SP/RN a TS/SP/RN sa v nedeľu a cez sviatky preklápajú v rovnaký čas ako cez týždeň, aj keď je v hlavičke len „16:00 - 22:00 RN" (potvrdil vlastník)
 const DPT={SP:'sp',RN:'rn',TS:'ts','24KA':'k'},DPR=/(\d{1,2})(?:[:.](\d{2}))?\s*-\s*(\d{1,2})(?:[:.](\d{2}))?\s*(?:\([^)]*\)\s*)?(SP|RN|TS|24ka)(?![\w/])/gi;
 // text -> {w oddelenie na začiatku alebo null, L [[minúta, oddelenie]], r zvyšok textu bez prechodov}
 function depParse(t){t=String(t||'').replace(/\u00a0/g,' ').replace(/–/g,'-');const D=x=>DPT[x.toUpperCase()],L=[];let w=null;const R=[...t.matchAll(DPR)];
@@ -2379,7 +2379,7 @@ function depParse(t){t=String(t||'').replace(/\u00a0/g,' ').replace(/–/g,'-');
  return{w,L,r:t.replace(/[\s,;]+$/,'')}}
 // hodiny služby po oddeleniach. hd riadky hlavičky pre daný deň, wk pre bežný týždeň (piatok si z neho berie prechody), c čo je pri mene
 function depSplit(code,s,e,h,hd,wk,c){if(s==null||e==null||e<=s)return null;const q=code===11?['rn',[[540,'ts']]]:code===32?['sp',[[1080,'rn']]]:code===41?['ts',[[840,'sp'],[1140,'rn']]]:[code>50?'k':'sp',[]],H=depParse((hd||[]).join('\n')),K=depParse((wk||[]).join('\n'));
- let b=q[0],L=q[1];if(c&&(c.w||c.L.length)){b=c.w||b;L=c.L}else if(H.w||H.L.length){b=H.w||b;L=H.L}else if(K.L.length)L=K.L;
+ let b=q[0],L=q[1];if(c&&(c.w||c.L.length)){b=c.w||b;L=c.L}else if(H.L.length||H.w&&code!==32&&code!==41){b=H.w||b;L=H.L}else if(K.L.length)L=K.L;
  const P=[[-1e9,b],...L.map(([t,d])=>[t<s&&t+1440<e?t+1440:t,d]).sort((x,y)=>x[0]-y[0])],o={},z=h/((e-s)/60);P.forEach(([t,d],i)=>{const m=Math.min(e,i+1<P.length?P[i+1][0]:1e9)-Math.max(s,t);if(m>0)o[d]=Math.round(((o[d]||0)+m/60*z)*100)/100});return o}
 const depOf=x=>{if(x.o)return x.o;const m=String(x.t).match(/(\d+):(\d+)\D+(\d+):(\d+)/),q=SLOT_DEF.find(z=>z[1]===x.slot);if(!m||!q)return{};const s=mins(m[1],m[2]);let e=mins(m[3],m[4]);if(e<=s)e+=1440;return depSplit(q[0],s,e,+x.h||0)||{}};
 // text bunky -> {name, s, e} (s,e v minútach alebo null)
